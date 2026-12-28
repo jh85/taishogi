@@ -388,16 +388,18 @@ GAMES = [
 ]
 
 
-def check_special():
+def check_special(special=None, name="special.txt", options=(),
+                  header="# Hand-picked positions for the special rules. Format: see README.md."):
     """Expected output for the hand-picked positions, from Lean, compared with Python."""
-    sfens = [START if pieces is None else sfen_of(turn, pieces) for (_, _, turn, pieces, _, _) in SPECIAL]
-    lean_g = cc.split_blocks(lean("golden", sfens), "sfen")
-    lean_s = cc.split_blocks(lean("strings", sfens), "sfen")
+    special = SPECIAL if special is None else special
+    sfens = [START if pieces is None else sfen_of(turn, pieces) for (_, _, turn, pieces, _, _) in special]
+    lean_g = cc.split_blocks(lean("golden", sfens, options=options), "sfen")
+    lean_s = cc.split_blocks(lean("strings", sfens, options=options), "sfen")
     out = io.StringIO()
-    out.write("# Hand-picked positions for the special rules. Format: see README.md.\n")
+    out.write(header + "\n")
     nmoves = 0
     wrong = []
-    for i, (pid, title, _turn, _pieces, accept, reject) in enumerate(SPECIAL):
+    for i, (pid, title, _turn, _pieces, accept, reject) in enumerate(special):
         mine_g, mine_s = cc.golden_block(sfens[i]), cc.strings_block(sfens[i])
         if lean_g[i] != mine_g or lean_s[i] != mine_s:
             diff = sorted(set(lean_g[i] + lean_s[i]) ^ set(mine_g + mine_s))
@@ -421,16 +423,18 @@ def check_special():
         out.write("end\n")
     if wrong:
         die("hand-picked positions:\n  " + "\n  ".join(wrong))
-    with open(os.path.join(OUT, "special.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write(out.getvalue())
-    return len(SPECIAL), nmoves
+    return len(special), nmoves
 
 
-def check_sfen_tests():
-    lines = [s for (_, _, s) in SFEN_TESTS]
-    blocks = cc.split_blocks(lean("golden", lines), "sfen")
-    out = ["# SFEN strings for the reader (spec 7.1, 7.3). Format: see README.md."]
-    for i, (text, verdict, sfen) in enumerate(SFEN_TESTS):
+def check_sfen_tests(tests=None, name="sfen.txt", options=(),
+                     header="# SFEN strings for the reader (spec 7.1, 7.3). Format: see README.md."):
+    tests = SFEN_TESTS if tests is None else tests
+    lines = [s for (_, _, s) in tests]
+    blocks = cc.split_blocks(lean("golden", lines, options=options), "sfen")
+    out = [header]
+    for i, (text, verdict, sfen) in enumerate(tests):
         lean_ok = not (len(blocks[i]) == 2 and blocks[i][1].startswith("error"))
         try:
             cc.load_sfen(sfen)
@@ -441,28 +445,237 @@ def check_sfen_tests():
             die("SFEN test %r: expected %s, Lean %s, Python %s" % (text, verdict, lean_ok, py_ok))
         out.append("# " + text)
         out.append("%s %s" % (verdict, sfen))
-    with open(os.path.join(OUT, "sfen.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
-    return len(SFEN_TESTS)
+    return len(tests)
 
 
-def check_games():
-    out = ["# Games. Format: see README.md."]
-    for (gid, title, start, limit, moves, expect) in GAMES:
-        options = ["--limit", str(limit)] if limit is not None else []
+def check_games(games=None, name="games.txt", base_options=(), header="# Games. Format: see README.md."):
+    games = GAMES if games is None else games
+    out = [header]
+    for (gid, title, start, limit, moves, expect) in games:
+        options = list(base_options) + (["--limit", str(limit)] if limit is not None else [])
         blocks = cc.split_blocks(lean("game", [start] + moves + [""], options=options), "start")
         mine = cc.game_block([start] + moves, limit)
         if len(blocks) != 1 or blocks[0] != mine:
             diff = sorted(set(blocks[0] if blocks else []) ^ set(mine))
             die("game %s: Lean and Python differ: %s" % (gid, [d[:80] for d in diff[:6]]))
         last = mine[-2]
-        if not last.endswith(" " + expect):
+        if expect is not None and not last.endswith(" " + expect):
             die("game %s: expected the last ply to end with %r, got %r" % (gid, expect, last[:120]))
         out += ["", "game " + gid, "title " + title]
         out += [mine[0]] + (["limit %d" % limit] if limit is not None else []) + mine[1:] + ["end"]
-    with open(os.path.join(OUT, "games.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
-    return len(GAMES)
+    return len(games)
+
+
+# ------------------------------------------------------------------ the English Wikipedia option
+#
+# Everything below belongs to the promotion table of spec 4, "Option": 36 kinds promote instead of 88,
+# and `+OR` is a Wizard stork. The files are written by enwiki_stage() and have `enwiki` in their name.
+
+SPECIAL_ENWIKI = [
+    ("enwiki-initial", "The initial position: the same 304 moves as under the default table", "b", None,
+     ["13s13r", "13y13m", "13t13r13q"], ["13s13r+", "13y13a"]),
+    ("enwiki-pawn-captures", "A Pawn does not promote under the option: the capture has no `+` and the Pawn "
+     "stays a Pawn", "b", {"13m": "PA", "13l": "pa"}, ["13m13l"], ["13m13l+"]),
+    ("enwiki-kinds-that-do-not-promote", "Captures by a Lance, a Gold general, a Soaring eagle, a Peacock, a "
+     "Great dragon and a Blind bear: none of them promotes under the option, and none of the moves has a `+`",
+     "b", {"1m": "LA", "1e": "pa", "5m": "GO", "5l": "pa", "9m": "SE", "9l": "pa", "13m": "PE", "12l": "pa",
+           "17m": "GD", "17l": "pa", "21m": "BB", "20l": "pa"},
+     ["1m1e", "5m5l", "9m9l", "13m12l", "17m17l", "21m20l"],
+     ["1m1e+", "5m5l+", "9m9l+", "13m12l+", "17m17l+", "21m20l+"]),
+    ("enwiki-kinds-that-promote", "Captures by a Rook, a Hook mover, a Lion, a Lion dog, a Kirin and a Drunk "
+     "elephant: they promote under the option as well, and capturing is compulsory promotion", "b",
+     {"1m": "RO", "1e": "pa", "5m": "HM", "5e": "pa", "9m": "LI", "9l": "pa", "13m": "LD", "13l": "pa",
+      "17m": "KR", "18l": "pa", "21m": "DE", "21l": "pa"},
+     ["1m1e+", "5m5e+", "9m9l+", "13m13l+", "17m18l+", "21m21l+"],
+     ["1m1e", "5m5e", "9m9l", "13m13l", "17m18l", "21m21l"]),
+    ("enwiki-old-rat", "`+OR` is a Wizard stork under the option (a Bat by default). The Old rat on 5m becomes "
+     "one by capturing; the `+OR` on 13m moves as one: one square backward and along all four diagonals, "
+     "which a Bat cannot do forward", "b", {"5m": "OR", "4l": "pa", "13m": "+OR"},
+     ["5m4l+", "13m13n", "13m12l", "13m1a", "13m13a", "13m14n"], ["5m4l", "13m13o", "13m12m"]),
+    ("enwiki-kirin", "`+KR` is a Great dragon with three squares along every diagonal, under both tables; the "
+     "initial Great dragon `GD` has no forward diagonal", "b",
+     {"5m": "KR", "4l": "pa", "13m": "+KR", "20m": "GD"},
+     ["5m4l+", "13m12l", "13m10j", "20m20k"], ["5m4l", "13m9i", "20m19l"]),
+    ("enwiki-conversion", "Conversion (5.6) applies to pieces that do not promote: a Pawn that captures a Deva "
+     "and a Gold general that captures a Teaching king become Teaching kings, a Pawn that captures a Dark "
+     "spirit and a Lance that captures a Buddhist spirit become Buddhist spirits. The moves have a `+`", "b",
+     {"13m": "PA", "13l": "dv", "10m": "PA", "10l": "ds", "7m": "GO", "7l": "+dv", "4m": "LA", "4e": "+ds"},
+     ["13m13l+", "10m10l+", "7m7l+", "4m4e+"], ["13m13l", "10m10l", "7m7l", "4m4e"]),
+    ("enwiki-royals-do-not-convert", "An Emperor, a Crown prince and a `+DE` that capture a Deva or a Dark "
+     "spirit stay what they are; a Drunk elephant promotes to Crown prince instead of converting", "b",
+     {"13y": "EM", "5e": "dv", "20m": "+DE", "20l": "ds", "2y": "CP", "2x": "dv", "9m": "DE", "9l": "dv"},
+     ["13y5e", "20m20l", "2y2x", "9m9l+"], ["13y5e+", "20m20l+", "2y2x+", "9m9l"]),
+    ("enwiki-eagle-two-captures", "A Soaring eagle, which does not promote under the option, captures a Deva "
+     "and a Dark spirit along its line: the piece captured last decides what it becomes", "b",
+     {"13m": "SE", "12l": "dv", "11k": "ds"},
+     ["13m12l11k+", "13m12l13m+", "13m11k+", "13m12l+"], ["13m12l11k", "13m12l13m", "13m11k", "13m12l"]),
+    ("enwiki-two-eagles-igui", "Two Soaring eagles can each capture the Pawn and step back. They do not "
+     "promote, so the two strings lead to the same position and are one move (7.5), written `12m13l12m`. "
+     "By default each eagle becomes a Gold general on its own square and the moves are two", "b",
+     {"12m": "SE", "14m": "SE", "13l": "pa"}, ["12m13l12m", "14m13l14m"], ["12m13l12m+", "14m13l14m+"]),
+    ("enwiki-last-royal-no-promotion", "The last royal is captured at the first landing by a piece that does "
+     "not promote: the move ends there (6) and has no `+`", "b",
+     {"13m": "SE", "12l": "cp", "11k": "pa"}, ["13m12l", "13m11k"], ["13m12l+", "13m12l11k", "13m12l13m"]),
+    ("enwiki-last-royal-promotion", "The same with a Lion dog, which promotes under the option: the move ends "
+     "at the capture and the Lion dog still becomes a Great elephant", "b",
+     {"13m": "LD", "13l": "cp", "13k": "pa"}, ["13m13l+", "13m13k+", "13m13k13l+"],
+     ["13m13l", "13m13l13k+", "13m13l13m+"]),
+    ("enwiki-promoted-pieces", "Promoted pieces do not change when they capture: a `+RO` (Gold general), a "
+     "Furious fiend and a Teaching king that capture Pawns", "b",
+     {"13m": "+RO", "13l": "pa", "9m": "+LI", "9l": "pa", "5m": "+DV", "5l": "pa"},
+     ["13m13l", "9m9l", "5m5l"], ["13m13l+", "9m9l+", "5m5l+"]),
+]
+
+SFEN_TESTS_ENWIKI = [
+    ("the initial position", "accept", START),
+    ("a promoted Rook (it promotes under the option)", "accept", rows_sfen({1: "12cp12", 13: "+RO24", 25: "12CP12"})),
+    ("a Teaching king and a Buddhist spirit", "accept", rows_sfen({1: "12cp12", 13: "+DV+ds23", 25: "12CP12"})),
+    ("`+OR`, a Wizard stork under the option", "accept", rows_sfen({1: "12cp12", 13: "+OR+or23", 25: "12CP12"})),
+    ("`+KR`, the Great dragon from a Kirin", "accept", rows_sfen({1: "12cp12", 13: "GD+KR23", 25: "12CP12"})),
+    ("`+DE` is a royal: Sente has no other", "accept", rows_sfen({1: "12cp12", 25: "12+DE12"})),
+    ("promoted Hook mover, Lion, Lion dog, Pig general, Chinese cock", "accept",
+     rows_sfen({1: "12cp12", 13: "+HM+LI+LD+PN+cc20", 25: "12CP12"})),
+    ("a `+` on a kind that does not promote under the option (Pawn)", "reject",
+     rows_sfen({1: "12cp12", 13: "+PA24", 25: "12CP12"})),
+    ("a `+` on a kind that does not promote under the option (Lance, Gote)", "reject",
+     rows_sfen({1: "12cp12", 13: "+la24", 25: "12CP12"})),
+    ("a `+` on a kind that does not promote under the option (Gold general)", "reject",
+     rows_sfen({1: "12cp12", 13: "+GO24", 25: "12CP12"})),
+    ("a `+` on a kind that does not promote under the option (Soaring eagle)", "reject",
+     rows_sfen({1: "12cp12", 13: "+SE24", 25: "12CP12"})),
+    ("a `+` on a kind that does not promote under the option (Blind bear: there is no Free bear)", "reject",
+     rows_sfen({1: "12cp12", 13: "+BB24", 25: "12CP12"})),
+    ("a `+` on a kind that does not promote under the option (Great dragon)", "reject",
+     rows_sfen({1: "12cp12", 13: "+GD24", 25: "12CP12"})),
+    ("a `+` on a kind that does not promote under the option (Peacock)", "reject",
+     rows_sfen({1: "12cp12", 13: "+pe24", 25: "12CP12"})),
+    ("a `+` on a kind that promotes under neither table (Crown prince)", "reject",
+     rows_sfen({1: "12cp12", 25: "12+CP12"})),
+    ("a `+` on a kind that promotes under neither table (Dragon horse)", "reject",
+     rows_sfen({1: "12cp12", 13: "+DH24", 25: "12CP12"})),
+    ("Sente has no royal: an unpromoted Drunk elephant is not one", "reject", rows_sfen({1: "12cp12", 25: "12DE12"})),
+    ("five fields", "reject", rows_sfen({1: "12cp12", 25: "12CP12"}, tail="- 1 x")),
+]
+
+# Games of the default table that do not promote anything: the same result is expected under the option.
+ENWIKI_SAME_GAMES = ["repetition-draw", "repetition-from-initial", "perpetual-check-by-gote",
+                     "perpetual-check-by-sente", "mutual-check-by-emperors", "repetition-with-aliases",
+                     "emperor-takes-emperor", "move-limit", "move-limit-and-repetition"]
+
+# (id, title, start SFEN, move limit or None, moves, expected end of the last ply line or None)
+GAMES_ENWIKI_OWN = [
+    ("enwiki-captures-without-promotion", "A Pawn captures a Pawn and a Gold general recaptures: neither "
+     "promotes under the option, and the strings have no `+`",
+     sfen_of("b", {"13m": "PA", "13l": "pa", "12k": "go"}), None, ["13m13l", "12k13l", "25y24y"], "ongoing"),
+    ("enwiki-plus-is-not-a-move", "The string of the default table, with `+`, is not a move under the option",
+     sfen_of("b", {"13m": "PA", "13l": "pa", "12k": "go"}), None, ["13m13l+"], "illegal"),
+    ("enwiki-missing-plus-is-not-a-move", "A Rook promotes under the option: the string without `+` is not a move",
+     sfen_of("b", {"13m": "RO", "13e": "pa"}), None, ["13m13e"], "illegal"),
+    ("enwiki-lance-takes-the-royal", "A Lance captures the last royal and stays a Lance",
+     sfen_of("b", {"5m": "LA", "5c": "cp"}), None, ["5m5c"], "sente_wins royals_captured"),
+    ("enwiki-conversion-in-play", "A Pawn captures a Deva and becomes a Teaching king; a Lance captures the "
+     "Teaching king and becomes one itself. Neither kind promotes under the option",
+     sfen_of("b", {"13m": "PA", "13l": "dv", "13e": "la"}), None, ["13m13l+", "13e13l+", "25y24y"], "ongoing"),
+    ("enwiki-old-rat-in-play", "An Old rat captures, becomes a Wizard stork and steps one square backward, "
+     "which a Bat could not do",
+     sfen_of("b", {"5m": "OR", "4l": "pa"}), None, ["5m4l+", "25a24a", "4l4m"], "ongoing"),
+    ("enwiki-eagle-ends-the-game", "A Soaring eagle captures the last royal at its first landing; the move "
+     "that goes on to the Pawn is not a move",
+     sfen_of("b", {"13m": "SE", "12l": "cp", "11k": "pa"}), None, ["13m12l11k"], "illegal"),
+    ("enwiki-move-limit-with-captures", "The move limit with captures on the way",
+     sfen_of("b", {"13m": "PA", "13l": "pa", "12k": "go"}), 3, ["13m13l", "12k13l", "25y24y", "25a24a"], "game_over"),
+]
+
+# (number of games, plies, sample every) for positions-enwiki-games-*; (seed offset, plies) for games-enwiki.txt
+ENWIKI_GAME_PLAN = [(3, 40, 4), (3, 120, 8), (3, 300, 12), (3, 700, 14)]
+ENWIKI_RECORDS = [(1, 150), (2, 300), (3, 600)]
+
+
+def enwiki_stage(pool, args, summary):
+    """The files of the English Wikipedia option. They use their own random numbers, so that the
+    files of the default table do not depend on what is added here."""
+    opt = ["--enwiki"]
+    cc.use_option(True)
+    try:
+        n, moves = check_special(SPECIAL_ENWIKI, "special-enwiki.txt", opt,
+                                 "# Hand-picked positions for the English Wikipedia promotion table (spec 4, "
+                                 "\"Option\").\n# Use them with that table only. Format: see README.md.")
+        summary.append("special-enwiki.txt: %d positions, %d moves" % (n, moves))
+        summary.append("sfen-enwiki.txt: %d strings" % check_sfen_tests(
+            SFEN_TESTS_ENWIKI, "sfen-enwiki.txt", opt,
+            "# SFEN strings for a reader under the English Wikipedia promotion table (spec 4, 7.3). "
+            "Format: see README.md."))
+        by_id = {g[0]: g for g in GAMES}
+        games = list(GAMES_ENWIKI_OWN)
+        for gid in ENWIKI_SAME_GAMES:
+            g = by_id[gid]
+            games.append(("enwiki-" + gid, g[1] + " (a game of games.txt; the same under the option)") + g[2:])
+        for k, plies in ENWIKI_RECORDS:
+            rec = random_game_record(args.seed + 7000 + k, plies)
+            games.append(("enwiki-random-game-%d" % k, "A pseudo-random game of %d plies from the initial "
+                          "position, with many captures" % len(rec), START, None, rec, None))
+        summary.append("games-enwiki.txt: %d games" % check_games(
+            games, "games-enwiki.txt", opt,
+            "# Games under the English Wikipedia promotion table (spec 4, \"Option\"). Format: see README.md."))
+        print("\n".join(summary[-3:]), flush=True)
+
+        # perft under the option: Lean and Python both count every depth
+        first = cc.golden_block(START)[3:]
+        children = [(ln.split(" ")[0], " ".join(ln.split(" ")[4:])) for ln in first]
+        counts = {1: len(children)}
+        if lean_count((START, 1, True)) != counts[1]:
+            die("perft 1 under the option: Lean and Python differ")
+        depth = 2 if args.no_perft3 else 3
+        divide = {}
+        for d in range(2, depth + 1):
+            jobs = [(sfen, d - 1, True) for _, sfen in children]
+            l = list(pool.map(lean_count, jobs, chunksize=1))
+            p = list(pool.map(python_count, jobs, chunksize=1))
+            if l != p:
+                die("perft %d under the option: Lean and Python differ" % d)
+            counts[d] = sum(l)
+            divide[d] = l
+        with open(os.path.join(OUT, "perft-enwiki.txt"), "w", encoding="utf-8") as f:
+            f.write("# Perft of the initial position under the English Wikipedia promotion table, Sente to move.\n"
+                    "# Format: see README.md.\n")
+            f.write("sfen %s\n" % START)
+            for d in sorted(counts):
+                f.write("perft %d %d\n" % (d, counts[d]))
+            for d in sorted(divide):
+                for (mv, _), c in zip(children, divide[d]):
+                    f.write("divide %d %s %d\n" % (d, mv, c))
+        print("perft-enwiki.txt: " + ", ".join("perft %d = %d" % (d, counts[d]) for d in sorted(counts))
+              + " (Lean and Python)", flush=True)
+
+        # positions from games played under the option
+        rng = random.Random(args.seed + 7000)
+        jobs = []
+        gi = 0
+        for count, plies, every in ENWIKI_GAME_PLAN:
+            for _ in range(count):
+                gi += 1
+                jobs.append((gi, plies, every, rng.randrange(1 << 30)))
+        items = [it for res in pool.map(play_game_enwiki, jobs) for it in res]
+        groups = [("positions-enwiki-games-%02d" % (k // PER_FILE + 1), items[k:k + PER_FILE], True)
+                  for k in range(0, len(items), PER_FILE)]
+        t = [0] * 8
+        tokens = set()
+        for name, stats, err in pool.map(write_group, groups, chunksize=1):
+            if err:
+                die("%s: %s" % (name, err))
+            t[0] += 1
+            for j in range(7):
+                t[j + 1] += stats[j]
+            tokens |= stats[7]
+        print("positions-enwiki-games-*.txt.gz: %d files, %d positions, %d moves (%d promote or convert, %d capture, "
+              "%d end the game), %.0f MB of text, %.1f MB compressed; %d different tokens"
+              % (t[0], t[1], t[2], t[5], t[6], t[7], t[3] / 1e6, t[4] / 1e6, len(tokens)))
+    finally:
+        cc.use_option(False)
 
 
 # ------------------------------------------------------------------ the bulk positions
@@ -514,10 +727,40 @@ def write_group(args):
     return (name, (len(items), moves, len(data), os.path.getsize(path), prom, caps, ends, seen), None)
 
 
+def play_game_enwiki(args):
+    gi, plies, every, seed = args
+    cc.use_option(True)
+    rng = random.Random(seed)
+    sfens = cc.random_game_positions(rng, START, plies, every)
+    return [("enwiki-game%02d-ply%04d" % (gi, int(s.split()[3])), s) for s in sfens]
+
+
+def random_game_record(seed, plies):
+    """The moves of one pseudo-random game from the initial position under the table in use:
+    as random_game_positions chooses them, written with their canonical strings."""
+    rng = random.Random(seed)
+    board, turn = cc.parse_sfen(START)
+    out = []
+    for _ in range(plies):
+        moves = sorted(cc.legal_moves(board, turn), key=lambda m: cc.move_string(m).encode("ascii"))
+        if not moves:
+            break
+        others = [m for m in moves if not cc.MOVE_OF[cc.notation(board[m[0]])].emperor]
+        pool = moves if (not others or rng.random() < 0.15) else others
+        caps = [m for m in pool if m[2]]
+        m = rng.choice(caps) if caps and rng.random() < 0.5 else rng.choice(pool)
+        out.append(cc.move_string(m))
+        board = cc.apply(board, m)
+        turn = cc.other(turn)
+        if cc.royal_count(board, turn) == 0:
+            break
+    return out
+
+
 def lean_count(args):
     """perft at `depth` of one position, by the Lean executable."""
-    sfen, depth = args
-    out = lean("count", [sfen], [str(depth)])
+    sfen, depth = args[0], args[1]
+    out = lean("count", [sfen], [str(depth)], options=["--enwiki"] if len(args) > 2 and args[2] else [])
     for ln in out:
         if ln.startswith("count "):
             return int(ln.split()[2])
@@ -525,7 +768,8 @@ def lean_count(args):
 
 
 def python_count(args):
-    sfen, depth = args
+    sfen, depth = args[0], args[1]
+    cc.use_option(len(args) > 2 and args[2])
     board, turn = cc.parse_sfen(sfen)
     return cc.perft(board, turn, depth)
 
@@ -535,14 +779,21 @@ def main():
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument("--no-perft3", action="store_true", help="perft to depth 2 only")
     ap.add_argument("--seed", type=int, default=20261228)
+    ap.add_argument("--only-enwiki", action="store_true",
+                    help="write only the files added for the English Wikipedia option")
     args = ap.parse_args()
     if not os.path.exists(EXE):
         die("build the executable first: lake build tai")
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(OUT):
         if name.startswith("positions-") and name.endswith(".txt.gz"):
-            os.unlink(os.path.join(OUT, name))
+            if name.startswith("positions-enwiki-games-") or not args.only_enwiki:
+                os.unlink(os.path.join(OUT, name))
     summary = []
+    if args.only_enwiki:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=args.jobs) as pool:
+            enwiki_stage(pool, args, summary)
+        return 0
 
     # small files first: mistakes in the hand-written scenarios show up at once
     n, moves = check_special()
@@ -627,6 +878,7 @@ def main():
         all_tokens = {("+" if p else "") + (c if s == "b" else c.lower()) for c, p in cc.all_notations() for s in "bw"}
         print("tokens in the default-table positions: %d of %d; missing: %s" % (
             len(tokens & all_tokens), len(all_tokens), sorted(all_tokens - tokens)))
+        enwiki_stage(pool, args, summary)
     return 0
 
 

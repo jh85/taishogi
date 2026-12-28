@@ -1,0 +1,37 @@
+# SFEN strings for a reader under the English Wikipedia promotion table (spec 4, 7.3). Format: see README.md.
+# the initial position
+accept lawtwlfdtewdrodhdkfkgodsemdvgofkdkdhrowdtefdwltsla/rcsgseknpnfubiiewefnsiricplesifnweiebifupnknsesgrc/ucwhrlvocsbbsrglbmbtsdgunkwrbdbtbmglsrbbcsvorlwhuc/sowbflnbsbcchfomrupegwphlikrgdpeokomhfccebwuflwbso/rhvrwoeasttiircoorclrdhmdecardclorcoirtisteawobllc/hdfhendnfosmvmibftpsabewldewabpsftibvmsmfodnenfhhd/papapapapapapapapapapapapapapapapapapapapapapapapa/7gb9gb7/25/25/25/25/25/25/25/25/25/7GB9GB7/PAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPA/HDFHENDNFOSMVMIBFTPSABEWLDEWABPSFTIBVMSMFODNENFHHD/LCBLWOEASTTIIRCOORCLRDCADEHMRDCLORCOIRTISTEAWOVRRH/SOWBFLWUEBCCHFOMOKPEGDKRLIPHGWPERUOMHFCCSBNBFLWBSO/UCWHRLVOCSBBSRGLBMBTBDWRNKGUSDBTBMGLSRBBCSVORLWHUC/RCSGSEKNPNFUBIIEWEFNSILECPRISIFNWEIEBIFUPNKNSESGRC/LATSWLFDTEWDRODHDKFKGODVEMDSGOFKDKDHROWDTEFDWLWTLA b - 1
+# a promoted Rook (it promotes under the option)
+accept 12cp12/25/25/25/25/25/25/25/25/25/25/25/+RO24/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# a Teaching king and a Buddhist spirit
+accept 12cp12/25/25/25/25/25/25/25/25/25/25/25/+DV+ds23/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# `+OR`, a Wizard stork under the option
+accept 12cp12/25/25/25/25/25/25/25/25/25/25/25/+OR+or23/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# `+KR`, the Great dragon from a Kirin
+accept 12cp12/25/25/25/25/25/25/25/25/25/25/25/GD+KR23/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# `+DE` is a royal: Sente has no other
+accept 12cp12/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/12+DE12 b - 1
+# promoted Hook mover, Lion, Lion dog, Pig general, Chinese cock
+accept 12cp12/25/25/25/25/25/25/25/25/25/25/25/+HM+LI+LD+PN+cc20/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# a `+` on a kind that does not promote under the option (Pawn)
+reject 12cp12/25/25/25/25/25/25/25/25/25/25/25/+PA24/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# a `+` on a kind that does not promote under the option (Lance, Gote)
+reject 12cp12/25/25/25/25/25/25/25/25/25/25/25/+la24/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# a `+` on a kind that does not promote under the option (Gold general)
+reject 12cp12/25/25/25/25/25/25/25/25/25/25/25/+GO24/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# a `+` on a kind that does not promote under the option (Soaring eagle)
+reject 12cp12/25/25/25/25/25/25/25/25/25/25/25/+SE24/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# a `+` on a kind that does not promote under the option (Blind bear: there is no Free bear)
+reject 12cp12/25/25/25/25/25/25/25/25/25/25/25/+BB24/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# a `+` on a kind that does not promote under the option (Great dragon)
+reject 12cp12/25/25/25/25/25/25/25/25/25/25/25/+GD24/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# a `+` on a kind that does not promote under the option (Peacock)
+reject 12cp12/25/25/25/25/25/25/25/25/25/25/25/+pe24/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# a `+` on a kind that promotes under neither table (Crown prince)
+reject 12cp12/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/12+CP12 b - 1
+# a `+` on a kind that promotes under neither table (Dragon horse)
+reject 12cp12/25/25/25/25/25/25/25/25/25/25/25/+DH24/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1
+# Sente has no royal: an unpromoted Drunk elephant is not one
+reject 12cp12/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/12DE12 b - 1
+# five fields
+reject 12cp12/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/12CP12 b - 1 x
