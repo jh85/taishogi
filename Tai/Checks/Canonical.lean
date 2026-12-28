@@ -162,11 +162,14 @@ def perftByPath (R : Rules) (pos : Position) : Nat × Nat :=
 stated in §7.5 are the model's at depths 1 and 2 (depth 3 is compared by
 `scripts/make_golden.py`). Counted by path, as Shogitter's engine counts, the
 initial position has 307 and 94 508; `scripts/compare_shogitter.py --perft`
-gets the same two numbers from the engine's own perft command. -/
+gets the same two numbers from the engine's own perft command. The last line
+pins the numbers that §8.2 quotes from the comparison of games to what
+`scripts/compare_shogitter.py --games 12 --plies 500` prints. -/
 theorem perft_stated_and_by_path :
     Doc.perftStated = [304, 92675, 28481873]
     ∧ perftByPath .std startPositionFast = (307, 94508)
-    ∧ Doc.shogitterCounts = (307, 304, 92676, 92675) := by
+    ∧ Doc.shogitterCounts = (307, 304, 92676, 92675)
+    ∧ Doc.shogitterGames = (5815, 12, 1441754) := by
   native_decide
 
 end Tai.Check

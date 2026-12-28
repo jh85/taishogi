@@ -748,3 +748,16 @@ status ongoing
 ply 1 5m5c+ 5m5c+ 0 sente_wins royals_captured
 final 25/25/20+LA4/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/CP24 w - 2
 end
+
+game move-limit-and-move-number
+title The limit counts the plies of the game; the move number of the starting SFEN plays no part
+start cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/24ro/25/12CP12 w - 100
+limit 5
+status ongoing
+ply 1 1w2w 1w2w 0 ongoing
+ply 2 13y13x 13y13x 0 ongoing
+ply 3 2w1w 2w1w 0 ongoing
+ply 4 13x13y 13x13y 0 ongoing
+ply 5 1w2w 1w2w 0 draw move_limit
+final cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/23ro1/25/12CP12 b - 105
+end
