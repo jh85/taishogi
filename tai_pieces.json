@@ -1,0 +1,2243 @@
+{
+ "kinds": {
+  "LA": {
+   "sfen": "LA",
+   "kanji": "香車",
+   "name": "Lance",
+   "count": 2,
+   "move_text": "F*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+LA"
+   },
+   "royal": false,
+   "shogitter_id": "ab",
+   "shogitter_move_text": null
+  },
+  "TS": {
+   "sfen": "TS",
+   "kanji": "玄武",
+   "name": "Turtle-snake",
+   "count": 1,
+   "move_text": "F* B1 FL* FR* BL2 BR2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+TS"
+   },
+   "royal": false,
+   "shogitter_id": "mq",
+   "shogitter_move_text": "F1 B1 L1 R1 FL1 FR* BL* BR1"
+  },
+  "WL": {
+   "sfen": "WL",
+   "kanji": "鯨鯢",
+   "name": "Whale",
+   "count": 2,
+   "move_text": "F* B* BL* BR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+WL"
+   },
+   "royal": false,
+   "shogitter_id": "cv",
+   "shogitter_move_text": null
+  },
+  "FD": {
+   "sfen": "FD",
+   "kanji": "飛龍",
+   "name": "Flying dragon",
+   "count": 2,
+   "move_text": "FL2 FR2 BL2 BR2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+FD"
+   },
+   "royal": false,
+   "shogitter_id": "dv",
+   "shogitter_move_text": null
+  },
+  "TE": {
+   "sfen": "TE",
+   "kanji": "天狗",
+   "name": "Tengu",
+   "count": 2,
+   "move_text": "F1 B1 L1 R1 ; FL^ FR^ BL^ BR^",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+TE"
+   },
+   "royal": false,
+   "shogitter_id": "gf",
+   "shogitter_move_text": null
+  },
+  "WD": {
+   "sfen": "WD",
+   "kanji": "鳩槃",
+   "name": "Wooden dove",
+   "count": 2,
+   "move_text": "F2 B2 L2 R2 FL5 FR5 BL5 BR5",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+WD"
+   },
+   "royal": false,
+   "shogitter_id": "ge",
+   "shogitter_move_text": null
+  },
+  "RO": {
+   "sfen": "RO",
+   "kanji": "飛車",
+   "name": "Rook",
+   "count": 2,
+   "move_text": "F* B* L* R*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+RO"
+   },
+   "royal": false,
+   "shogitter_id": "ag",
+   "shogitter_move_text": null
+  },
+  "DH": {
+   "sfen": "DH",
+   "kanji": "竜馬",
+   "name": "Dragon horse",
+   "count": 2,
+   "move_text": "F1 B1 L1 R1 FL* FR* BL* BR*",
+   "promotes_to": null,
+   "royal": false,
+   "shogitter_id": "am",
+   "shogitter_move_text": null
+  },
+  "DK": {
+   "sfen": "DK",
+   "kanji": "竜王",
+   "name": "Dragon king",
+   "count": 2,
+   "move_text": "F* B* L* R* FL1 FR1 BL1 BR1",
+   "promotes_to": null,
+   "royal": false,
+   "shogitter_id": "an",
+   "shogitter_move_text": null
+  },
+  "FK": {
+   "sfen": "FK",
+   "kanji": "奔王",
+   "name": "Free king",
+   "count": 2,
+   "move_text": "F* B* L* R* FL* FR* BL* BR*",
+   "promotes_to": null,
+   "royal": false,
+   "shogitter_id": "ct",
+   "shogitter_move_text": null
+  },
+  "GO": {
+   "sfen": "GO",
+   "kanji": "金将",
+   "name": "Gold general",
+   "count": 2,
+   "move_text": "F1 B1 L1 R1 FL1 FR1",
+   "promotes_to": {
+    "kanji": "奔金",
+    "name": "Free gold",
+    "same_move_as": null,
+    "notation": "+GO"
+   },
+   "royal": false,
+   "shogitter_id": "ae",
+   "shogitter_move_text": null
+  },
+  "DV": {
+   "sfen": "DV",
+   "kanji": "提婆",
+   "name": "Deva",
+   "count": 1,
+   "move_text": "L1 FL1 FR1 BR1",
+   "promotes_to": {
+    "kanji": "教王",
+    "name": "Teaching king",
+    "same_move_as": null,
+    "notation": "+DV"
+   },
+   "royal": false,
+   "shogitter_id": "ii",
+   "shogitter_move_text": null
+  },
+  "EM": {
+   "sfen": "EM",
+   "kanji": "自在天王",
+   "name": "Emperor",
+   "count": 1,
+   "move_text": "emperor",
+   "promotes_to": null,
+   "royal": true,
+   "shogitter_id": "ix",
+   "shogitter_move_text": null
+  },
+  "DS": {
+   "sfen": "DS",
+   "kanji": "無明",
+   "name": "Dark spirit",
+   "count": 1,
+   "move_text": "R1 FL1 FR1 BL1",
+   "promotes_to": {
+    "kanji": "法性",
+    "name": "Buddhist spirit",
+    "same_move_as": null,
+    "notation": "+DS"
+   },
+   "royal": false,
+   "shogitter_id": "ih",
+   "shogitter_move_text": null
+  },
+  "WT": {
+   "sfen": "WT",
+   "kanji": "白虎",
+   "name": "White tiger",
+   "count": 1,
+   "move_text": "F* B* L2 R2 FL* FR1",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+WT"
+   },
+   "royal": false,
+   "shogitter_id": "hu",
+   "shogitter_move_text": null
+  },
+  "RC": {
+   "sfen": "RC",
+   "kanji": "反車",
+   "name": "Reverse chariot",
+   "count": 2,
+   "move_text": "F* B*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+RC"
+   },
+   "royal": false,
+   "shogitter_id": "cm",
+   "shogitter_move_text": null
+  },
+  "SG": {
+   "sfen": "SG",
+   "kanji": "横龍",
+   "name": "Side dragon",
+   "count": 2,
+   "move_text": "F* B1 L* R*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+SG"
+   },
+   "royal": false,
+   "shogitter_id": "mh",
+   "shogitter_move_text": null
+  },
+  "SE": {
+   "sfen": "SE",
+   "kanji": "飛鷲",
+   "name": "Soaring eagle",
+   "count": 2,
+   "move_text": "F* B* L* R* BL* BR* ; FL&2 FR&2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+SE"
+   },
+   "royal": false,
+   "shogitter_id": "db",
+   "shogitter_move_text": null
+  },
+  "KN": {
+   "sfen": "KN",
+   "kanji": "桂馬",
+   "name": "Knight",
+   "count": 2,
+   "move_text": "!(-1,2) !(1,2)",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+KN"
+   },
+   "royal": false,
+   "shogitter_id": "ac",
+   "shogitter_move_text": null
+  },
+  "PN": {
+   "sfen": "PN",
+   "kanji": "毒蛇",
+   "name": "Poisonous serpent",
+   "count": 2,
+   "move_text": "L1 R1 ; F!2 BL!2 BR!2",
+   "promotes_to": {
+    "kanji": "鉤行",
+    "name": "Hook mover",
+    "same_move_as": "HM",
+    "notation": "+PN"
+   },
+   "royal": false,
+   "shogitter_id": "hg",
+   "shogitter_move_text": "F2 B1 L2 R2 FL1 FR1"
+  },
+  "FU": {
+   "sfen": "FU",
+   "kanji": "奔獏",
+   "name": "Free dream-eater",
+   "count": 2,
+   "move_text": "F* B* L5 R5 FL* FR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+FU"
+   },
+   "royal": false,
+   "shogitter_id": "fz",
+   "shogitter_move_text": null
+  },
+  "BI": {
+   "sfen": "BI",
+   "kanji": "角行",
+   "name": "Bishop",
+   "count": 2,
+   "move_text": "FL* FR* BL* BR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+BI"
+   },
+   "royal": false,
+   "shogitter_id": "af",
+   "shogitter_move_text": null
+  },
+  "IE": {
+   "sfen": "IE",
+   "kanji": "猛鷲",
+   "name": "Fierce eagle",
+   "count": 2,
+   "move_text": "F1 L2 R2 FL1 FR1 BL2 BR2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+IE"
+   },
+   "royal": false,
+   "shogitter_id": "mg",
+   "shogitter_move_text": null
+  },
+  "WE": {
+   "sfen": "WE",
+   "kanji": "白象",
+   "name": "White elephant",
+   "count": 2,
+   "move_text": "F2 B2 L2 R2 FL2 FR2 BL* BR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+WE"
+   },
+   "royal": false,
+   "shogitter_id": "hr",
+   "shogitter_move_text": null
+  },
+  "FN": {
+   "sfen": "FN",
+   "kanji": "奔鬼",
+   "name": "Free demon",
+   "count": 2,
+   "move_text": "F5 B5 L* R* FL* FR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+FN"
+   },
+   "royal": false,
+   "shogitter_id": "ga",
+   "shogitter_move_text": null
+  },
+  "SI": {
+   "sfen": "SI",
+   "kanji": "銀将",
+   "name": "Silver general",
+   "count": 2,
+   "move_text": "F1 FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "奔銀",
+    "name": "Free silver",
+    "same_move_as": null,
+    "notation": "+SI"
+   },
+   "royal": false,
+   "shogitter_id": "ad",
+   "shogitter_move_text": null
+  },
+  "LE": {
+   "sfen": "LE",
+   "kanji": "左将",
+   "name": "Left general",
+   "count": 1,
+   "move_text": "F1 B1 R1 FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+LE"
+   },
+   "royal": false,
+   "shogitter_id": "fy",
+   "shogitter_move_text": null
+  },
+  "CP": {
+   "sfen": "CP",
+   "kanji": "太子",
+   "name": "Crown prince",
+   "count": 1,
+   "move_text": "F1 B1 L1 R1 FL1 FR1 BL1 BR1",
+   "promotes_to": null,
+   "royal": true,
+   "shogitter_id": "cg",
+   "shogitter_move_text": null
+  },
+  "RI": {
+   "sfen": "RI",
+   "kanji": "右将",
+   "name": "Right general",
+   "count": 1,
+   "move_text": "F1 B1 L1 FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+RI"
+   },
+   "royal": false,
+   "shogitter_id": "fx",
+   "shogitter_move_text": null
+  },
+  "UC": {
+   "sfen": "UC",
+   "kanji": "走車",
+   "name": "Running chariot",
+   "count": 2,
+   "move_text": "F* B* L* R* BL1 BR1",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+UC"
+   },
+   "royal": false,
+   "shogitter_id": "gc",
+   "shogitter_move_text": null
+  },
+  "WH": {
+   "sfen": "WH",
+   "kanji": "白駒",
+   "name": "White horse",
+   "count": 2,
+   "move_text": "F* B* FL* FR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+WH"
+   },
+   "royal": false,
+   "shogitter_id": "cu",
+   "shogitter_move_text": null
+  },
+  "RL": {
+   "sfen": "RL",
+   "kanji": "羊兵",
+   "name": "Ram's-head soldier",
+   "count": 2,
+   "move_text": "FL* FR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+RL"
+   },
+   "royal": false,
+   "shogitter_id": "mk",
+   "shogitter_move_text": null
+  },
+  "VO": {
+   "sfen": "VO",
+   "kanji": "猛牛",
+   "name": "Violent ox",
+   "count": 2,
+   "move_text": "F2 B2 L2 R2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+VO"
+   },
+   "royal": false,
+   "shogitter_id": "du",
+   "shogitter_move_text": null
+  },
+  "CS": {
+   "sfen": "CS",
+   "kanji": "猫刄",
+   "name": "Cat sword",
+   "count": 2,
+   "move_text": "FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "奔猫",
+    "name": "Free cat",
+    "same_move_as": null,
+    "notation": "+CS"
+   },
+   "royal": false,
+   "shogitter_id": "dt",
+   "shogitter_move_text": null
+  },
+  "BB": {
+   "sfen": "BB",
+   "kanji": "盲熊",
+   "name": "Blind bear",
+   "count": 2,
+   "move_text": "B* FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "奔熊",
+    "name": "Free bear",
+    "same_move_as": null,
+    "notation": "+BB"
+   },
+   "royal": false,
+   "shogitter_id": "ip",
+   "shogitter_move_text": null
+  },
+  "SR": {
+   "sfen": "SR",
+   "kanji": "銀兎",
+   "name": "Silver rabbit",
+   "count": 2,
+   "move_text": "FL2 FR2 BL* BR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+SR"
+   },
+   "royal": false,
+   "shogitter_id": "mj",
+   "shogitter_move_text": null
+  },
+  "GL": {
+   "sfen": "GL",
+   "kanji": "金鹿",
+   "name": "Gold stag",
+   "count": 2,
+   "move_text": "FL* FR* BL2 BR2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+GL"
+   },
+   "royal": false,
+   "shogitter_id": "mi",
+   "shogitter_move_text": null
+  },
+  "BM": {
+   "sfen": "BM",
+   "kanji": "盲猿",
+   "name": "Blind monkey",
+   "count": 2,
+   "move_text": "L1 R1 FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "山母",
+    "name": "Mountain witch",
+    "same_move_as": null,
+    "notation": "+BM"
+   },
+   "royal": false,
+   "shogitter_id": "gn",
+   "shogitter_move_text": null
+  },
+  "BT": {
+   "sfen": "BT",
+   "kanji": "盲虎",
+   "name": "Blind tiger",
+   "count": 2,
+   "move_text": "B1 L1 R1 FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "奔虎",
+    "name": "Free tiger",
+    "same_move_as": null,
+    "notation": "+BT"
+   },
+   "royal": false,
+   "shogitter_id": "cn",
+   "shogitter_move_text": null
+  },
+  "BD": {
+   "sfen": "BD",
+   "kanji": "羅刹",
+   "name": "Buddhist devil",
+   "count": 1,
+   "move_text": "B1 L1 R1 FL3 FR3",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+BD"
+   },
+   "royal": false,
+   "shogitter_id": "is",
+   "shogitter_move_text": null
+  },
+  "WR": {
+   "sfen": "WR",
+   "kanji": "力士",
+   "name": "Wrestler",
+   "count": 1,
+   "move_text": "L1 R1 FL3 FR3 BL3 BR3",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+WR"
+   },
+   "royal": false,
+   "shogitter_id": "ir",
+   "shogitter_move_text": null
+  },
+  "NK": {
+   "sfen": "NK",
+   "kanji": "近王",
+   "name": "Neighboring king",
+   "count": 1,
+   "move_text": "F1 B1 L1 R1 FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "前旗",
+    "name": "Front standard",
+    "same_move_as": "FT",
+    "notation": "+NK"
+   },
+   "royal": false,
+   "shogitter_id": "gj",
+   "shogitter_move_text": "F1 L1 R1 FL1 FR1 BL1 BR1"
+  },
+  "GU": {
+   "sfen": "GU",
+   "kanji": "金剛",
+   "name": "Guardian of the Gods",
+   "count": 1,
+   "move_text": "F3 B3 L3 R3 FL1 FR1",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+GU"
+   },
+   "royal": false,
+   "shogitter_id": "iq",
+   "shogitter_move_text": "F3 B3 L3 R3 FL1 FR1 BL1 BR1"
+  },
+  "SD": {
+   "sfen": "SD",
+   "kanji": "夜叉",
+   "name": "She-devil",
+   "count": 1,
+   "move_text": "F5 B5 L5 R5 FL2 FR2 BL2 BR2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+SD"
+   },
+   "royal": false,
+   "shogitter_id": "gd",
+   "shogitter_move_text": null
+  },
+  "SO": {
+   "sfen": "SO",
+   "kanji": "兵士",
+   "name": "Soldier",
+   "count": 2,
+   "move_text": "F* B* L* R* BL* BR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+SO"
+   },
+   "royal": false,
+   "shogitter_id": "mo",
+   "shogitter_move_text": null
+  },
+  "WB": {
+   "sfen": "WB",
+   "kanji": "水牛",
+   "name": "Water buffalo",
+   "count": 2,
+   "move_text": "F2 B2 L* R* FL* FR* BL* BR*",
+   "promotes_to": {
+    "kanji": "奔獏",
+    "name": "Free dream-eater",
+    "same_move_as": "FU",
+    "notation": "+WB"
+   },
+   "royal": false,
+   "shogitter_id": "fh",
+   "shogitter_move_text": null
+  },
+  "FL": {
+   "sfen": "FL",
+   "kanji": "猛豹",
+   "name": "Ferocious leopard",
+   "count": 2,
+   "move_text": "F1 B1 FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "奔豹",
+    "name": "Free leopard",
+    "same_move_as": null,
+    "notation": "+FL"
+   },
+   "royal": false,
+   "shogitter_id": "cl",
+   "shogitter_move_text": null
+  },
+  "WU": {
+   "sfen": "WU",
+   "kanji": "西戎",
+   "name": "Western barbarian",
+   "count": 1,
+   "move_text": "F1 B1 L2 R2 FL1 FR1",
+   "promotes_to": {
+    "kanji": "狛犬",
+    "name": "Lion dog",
+    "same_move_as": "LD",
+    "notation": "+WU"
+   },
+   "royal": false,
+   "shogitter_id": "hp",
+   "shogitter_move_text": null
+  },
+  "EB": {
+   "sfen": "EB",
+   "kanji": "東夷",
+   "name": "Eastern barbarian",
+   "count": 1,
+   "move_text": "F2 B2 R1",
+   "promotes_to": {
+    "kanji": "獅子",
+    "name": "Lion",
+    "same_move_as": "LI",
+    "notation": "+EB"
+   },
+   "royal": false,
+   "shogitter_id": "hn",
+   "shogitter_move_text": null
+  },
+  "CC": {
+   "sfen": "CC",
+   "kanji": "淮鶏",
+   "name": "Chinese cock",
+   "count": 2,
+   "move_text": "B1 L1 R1 FL1 FR1",
+   "promotes_to": {
+    "kanji": "仙鶴",
+    "name": "Wizard stork",
+    "same_move_as": null,
+    "notation": "+CC"
+   },
+   "royal": false,
+   "shogitter_id": "in",
+   "shogitter_move_text": null
+  },
+  "HF": {
+   "sfen": "HF",
+   "kanji": "角鷹",
+   "name": "Horned falcon",
+   "count": 2,
+   "move_text": "B* L* R* FL* FR* BL* BR* ; F&2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+HF"
+   },
+   "royal": false,
+   "shogitter_id": "cz",
+   "shogitter_move_text": null
+  },
+  "OM": {
+   "sfen": "OM",
+   "kanji": "古猿",
+   "name": "Old monkey",
+   "count": 2,
+   "move_text": "B1 FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "山母",
+    "name": "Mountain witch",
+    "same_move_as": null,
+    "notation": "+OM"
+   },
+   "royal": false,
+   "shogitter_id": "io",
+   "shogitter_move_text": null
+  },
+  "OK": {
+   "sfen": "OK",
+   "kanji": "古鵄",
+   "name": "Old kite",
+   "count": 1,
+   "move_text": "F2 B2 L2 R2 FL1 FR1",
+   "promotes_to": {
+    "kanji": "天狗",
+    "name": "Tengu",
+    "same_move_as": "TE",
+    "notation": "+OK"
+   },
+   "royal": false,
+   "shogitter_id": "mr",
+   "shogitter_move_text": null
+  },
+  "PE": {
+   "sfen": "PE",
+   "kanji": "孔雀",
+   "name": "Peacock",
+   "count": 2,
+   "move_text": "BL2 BR2 ; FL^ FR^",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+PE"
+   },
+   "royal": false,
+   "shogitter_id": "ml",
+   "shogitter_move_text": null
+  },
+  "GD": {
+   "sfen": "GD",
+   "kanji": "大龍",
+   "name": "Great dragon",
+   "count": 1,
+   "move_text": "F2 B2 L* R* BL3 BR3 ; L!2 L!3 R!2 R!3",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+GD"
+   },
+   "royal": false,
+   "shogitter_id": "hh",
+   "shogitter_move_text": null
+  },
+  "KR": {
+   "sfen": "KR",
+   "kanji": "麒麟",
+   "name": "Kirin",
+   "count": 1,
+   "move_text": "FL1 FR1 BL1 BR1 ; F!2 B!2 L!2 R!2",
+   "promotes_to": {
+    "kanji": "大龍",
+    "name": "Great dragon",
+    "same_move_as": null,
+    "notation": "+KR"
+   },
+   "royal": false,
+   "shogitter_id": "co",
+   "shogitter_move_text": null
+  },
+  "LI": {
+   "sfen": "LI",
+   "kanji": "獅子",
+   "name": "Lion",
+   "count": 1,
+   "move_text": "lion",
+   "promotes_to": {
+    "kanji": "奮迅",
+    "name": "Furious fiend",
+    "same_move_as": null,
+    "notation": "+LI"
+   },
+   "royal": false,
+   "shogitter_id": "bl",
+   "shogitter_move_text": null
+  },
+  "PH": {
+   "sfen": "PH",
+   "kanji": "鳳凰",
+   "name": "Phoenix",
+   "count": 1,
+   "move_text": "F1 B1 L1 R1 ; FL!2 FR!2 BL!2 BR!2",
+   "promotes_to": {
+    "kanji": "金翅",
+    "name": "Gold bird",
+    "same_move_as": "GW",
+    "notation": "+PH"
+   },
+   "royal": false,
+   "shogitter_id": "cp",
+   "shogitter_move_text": null
+  },
+  "GW": {
+   "sfen": "GW",
+   "kanji": "金翅",
+   "name": "Gold bird",
+   "count": 1,
+   "move_text": "F* B* L2 R2 FL3 FR3 BL3 BR3",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+GW"
+   },
+   "royal": false,
+   "shogitter_id": "hl",
+   "shogitter_move_text": null
+  },
+  "RU": {
+   "sfen": "RU",
+   "kanji": "行鳥",
+   "name": "Rushing bird",
+   "count": 1,
+   "move_text": "F* L* R* FL* FR* BL* BR*",
+   "promotes_to": {
+    "kanji": "奔鬼",
+    "name": "Free demon",
+    "same_move_as": "FN",
+    "notation": "+RU"
+   },
+   "royal": false,
+   "shogitter_id": "gk",
+   "shogitter_move_text": null
+  },
+  "SB": {
+   "sfen": "SB",
+   "kanji": "南蛮",
+   "name": "Southern barbarian",
+   "count": 1,
+   "move_text": "L1 R1 FL1 FR1 BL2 BR2",
+   "promotes_to": {
+    "kanji": "白象",
+    "name": "White elephant",
+    "same_move_as": "WE",
+    "notation": "+SB"
+   },
+   "royal": false,
+   "shogitter_id": "ho",
+   "shogitter_move_text": null
+  },
+  "NB": {
+   "sfen": "NB",
+   "kanji": "北狄",
+   "name": "Northern barbarian",
+   "count": 1,
+   "move_text": "L1 R1 FL2 FR2 BL1 BR1",
+   "promotes_to": {
+    "kanji": "香象",
+    "name": "Fragrant elephant",
+    "same_move_as": null,
+    "notation": "+NB"
+   },
+   "royal": false,
+   "shogitter_id": "hq",
+   "shogitter_move_text": null
+  },
+  "LC": {
+   "sfen": "LC",
+   "kanji": "左車",
+   "name": "Left chariot",
+   "count": 1,
+   "move_text": "F* B1 FL* BR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+LC"
+   },
+   "royal": false,
+   "shogitter_id": "hz",
+   "shogitter_move_text": null
+  },
+  "BL": {
+   "sfen": "BL",
+   "kanji": "青龍",
+   "name": "Blue dragon",
+   "count": 1,
+   "move_text": "F2 B2 L* R* FL1 FR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+BL"
+   },
+   "royal": false,
+   "shogitter_id": "ht",
+   "shogitter_move_text": null
+  },
+  "WO": {
+   "sfen": "WO",
+   "kanji": "木将",
+   "name": "Wood general",
+   "count": 2,
+   "move_text": "FL2 FR2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+WO"
+   },
+   "royal": false,
+   "shogitter_id": "hm",
+   "shogitter_move_text": null
+  },
+  "EA": {
+   "sfen": "EA",
+   "kanji": "土将",
+   "name": "Earth general",
+   "count": 2,
+   "move_text": "F1 B1",
+   "promotes_to": {
+    "kanji": "奔土",
+    "name": "Free earth",
+    "same_move_as": null,
+    "notation": "+EA"
+   },
+   "royal": false,
+   "shogitter_id": "ik",
+   "shogitter_move_text": null
+  },
+  "ST": {
+   "sfen": "ST",
+   "kanji": "石将",
+   "name": "Stone general",
+   "count": 2,
+   "move_text": "FL1 FR1",
+   "promotes_to": {
+    "kanji": "奔石",
+    "name": "Free stone",
+    "same_move_as": null,
+    "notation": "+ST"
+   },
+   "royal": false,
+   "shogitter_id": "dq",
+   "shogitter_move_text": null
+  },
+  "TI": {
+   "sfen": "TI",
+   "kanji": "瓦将",
+   "name": "Tile general",
+   "count": 2,
+   "move_text": "B1 FL1 FR1",
+   "promotes_to": {
+    "kanji": "奔瓦",
+    "name": "Free tile",
+    "same_move_as": null,
+    "notation": "+TI"
+   },
+   "royal": false,
+   "shogitter_id": "ij",
+   "shogitter_move_text": null
+  },
+  "IR": {
+   "sfen": "IR",
+   "kanji": "鉄将",
+   "name": "Iron general",
+   "count": 2,
+   "move_text": "F1 FL1 FR1",
+   "promotes_to": {
+    "kanji": "奔鉄",
+    "name": "Free iron",
+    "same_move_as": null,
+    "notation": "+IR"
+   },
+   "royal": false,
+   "shogitter_id": "dp",
+   "shogitter_move_text": null
+  },
+  "CO": {
+   "sfen": "CO",
+   "kanji": "銅将",
+   "name": "Copper general",
+   "count": 2,
+   "move_text": "F1 B1 FL1 FR1",
+   "promotes_to": {
+    "kanji": "奔銅",
+    "name": "Free copper",
+    "same_move_as": null,
+    "notation": "+CO"
+   },
+   "royal": false,
+   "shogitter_id": "ci",
+   "shogitter_move_text": null
+  },
+  "OR": {
+   "sfen": "OR",
+   "kanji": "老鼠",
+   "name": "Old rat",
+   "count": 2,
+   "move_text": "B2 FL2 FR2",
+   "promotes_to": {
+    "kanji": "蝙蝠",
+    "name": "Bat",
+    "same_move_as": null,
+    "notation": "+OR"
+   },
+   "royal": false,
+   "shogitter_id": "gm",
+   "shogitter_move_text": null
+  },
+  "CL": {
+   "sfen": "CL",
+   "kanji": "蟠蛇",
+   "name": "Coiled serpent",
+   "count": 2,
+   "move_text": "F1 B1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "奔蛇",
+    "name": "Free serpent",
+    "same_move_as": null,
+    "notation": "+CL"
+   },
+   "royal": false,
+   "shogitter_id": "im",
+   "shogitter_move_text": null
+  },
+  "RD": {
+   "sfen": "RD",
+   "kanji": "臥龍",
+   "name": "Reclining dragon",
+   "count": 2,
+   "move_text": "F1 B1 L1 R1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "奔龍",
+    "name": "Free dragon",
+    "same_move_as": null,
+    "notation": "+RD"
+   },
+   "royal": false,
+   "shogitter_id": "il",
+   "shogitter_move_text": null
+  },
+  "CA": {
+   "sfen": "CA",
+   "kanji": "摩羯",
+   "name": "Capricorn",
+   "count": 1,
+   "move_text": "FL^ FR^ BL^ BR^",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+CA"
+   },
+   "royal": false,
+   "shogitter_id": "iu",
+   "shogitter_move_text": null
+  },
+  "DE": {
+   "sfen": "DE",
+   "kanji": "醉象",
+   "name": "Drunk elephant",
+   "count": 1,
+   "move_text": "F1 L1 R1 FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "太子",
+    "name": "Crown prince",
+    "same_move_as": "CP",
+    "notation": "+DE"
+   },
+   "royal": false,
+   "shogitter_id": "cf",
+   "shogitter_move_text": null
+  },
+  "HM": {
+   "sfen": "HM",
+   "kanji": "鉤行",
+   "name": "Hook mover",
+   "count": 1,
+   "move_text": "F^ B^ L^ R^",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+HM"
+   },
+   "royal": false,
+   "shogitter_id": "gh",
+   "shogitter_move_text": null
+  },
+  "VR": {
+   "sfen": "VR",
+   "kanji": "朱雀",
+   "name": "Vermillion sparrow",
+   "count": 1,
+   "move_text": "F1 B* FL* FR* BL2 BR2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+VR"
+   },
+   "royal": false,
+   "shogitter_id": "mp",
+   "shogitter_move_text": "F1 B1 L1 R1 FR* BL* BR1"
+  },
+  "RH": {
+   "sfen": "RH",
+   "kanji": "右車",
+   "name": "Right chariot",
+   "count": 1,
+   "move_text": "F* B1 FR* BL*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+RH"
+   },
+   "royal": false,
+   "shogitter_id": "hy",
+   "shogitter_move_text": null
+  },
+  "HD": {
+   "sfen": "HD",
+   "kanji": "𠵇犬",
+   "name": "Howling dog",
+   "count": 2,
+   "move_text": "F* B1",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+HD"
+   },
+   "royal": false,
+   "shogitter_id": "ia",
+   "shogitter_move_text": null
+  },
+  "FH": {
+   "sfen": "FH",
+   "kanji": "馬麟",
+   "name": "Flying horse",
+   "count": 2,
+   "move_text": "F1 B1 L1 R1 FL2 FR2",
+   "promotes_to": {
+    "kanji": "奔王",
+    "name": "Free king",
+    "same_move_as": "FK",
+    "notation": "+FH"
+   },
+   "royal": false,
+   "shogitter_id": "hi",
+   "shogitter_move_text": null
+  },
+  "EN": {
+   "sfen": "EN",
+   "kanji": "変狸",
+   "name": "Enchanted badger",
+   "count": 2,
+   "move_text": "F2 L2 R2",
+   "promotes_to": {
+    "kanji": "鳩槃",
+    "name": "Wooden dove",
+    "same_move_as": "WD",
+    "notation": "+EN"
+   },
+   "royal": false,
+   "shogitter_id": "hj",
+   "shogitter_move_text": null
+  },
+  "DN": {
+   "sfen": "DN",
+   "kanji": "驢馬",
+   "name": "Donkey",
+   "count": 2,
+   "move_text": "F1 B1 L1 R1 ; F!2 B!2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+DN"
+   },
+   "royal": false,
+   "shogitter_id": "it",
+   "shogitter_move_text": null
+  },
+  "FO": {
+   "sfen": "FO",
+   "kanji": "飛牛",
+   "name": "Flying ox",
+   "count": 2,
+   "move_text": "F* B* FL* FR* BL* BR*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+FO"
+   },
+   "royal": false,
+   "shogitter_id": "cy",
+   "shogitter_move_text": null
+  },
+  "SM": {
+   "sfen": "SM",
+   "kanji": "横行",
+   "name": "Side mover",
+   "count": 2,
+   "move_text": "F1 B1 L* R*",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+SM"
+   },
+   "royal": false,
+   "shogitter_id": "cr",
+   "shogitter_move_text": null
+  },
+  "VM": {
+   "sfen": "VM",
+   "kanji": "竪行",
+   "name": "Vertical mover",
+   "count": 2,
+   "move_text": "F* B* L1 R1",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+VM"
+   },
+   "royal": false,
+   "shogitter_id": "cs",
+   "shogitter_move_text": null
+  },
+  "IB": {
+   "sfen": "IB",
+   "kanji": "猛熊",
+   "name": "Fierce bear",
+   "count": 2,
+   "move_text": "L1 R1 FL2 FR2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+IB"
+   },
+   "royal": false,
+   "shogitter_id": "hx",
+   "shogitter_move_text": null
+  },
+  "FT": {
+   "sfen": "FT",
+   "kanji": "前旗",
+   "name": "Front standard",
+   "count": 2,
+   "move_text": "F* B2 L2 R2 FL* FR* BL2 BR2",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+FT"
+   },
+   "royal": false,
+   "shogitter_id": "hv",
+   "shogitter_move_text": null
+  },
+  "PS": {
+   "sfen": "PS",
+   "kanji": "踊鹿",
+   "name": "Prancing stag",
+   "count": 2,
+   "move_text": "F1 L2 R2 FL1 FR1 BL1 BR1",
+   "promotes_to": {
+    "kanji": "方行",
+    "name": "Square mover",
+    "same_move_as": null,
+    "notation": "+PS"
+   },
+   "royal": false,
+   "shogitter_id": "gl",
+   "shogitter_move_text": null
+  },
+  "AB": {
+   "sfen": "AB",
+   "kanji": "嗔猪",
+   "name": "Angry boar",
+   "count": 2,
+   "move_text": "F1 B1 L1 R1",
+   "promotes_to": {
+    "kanji": "奔猪",
+    "name": "Free boar",
+    "same_move_as": null,
+    "notation": "+AB"
+   },
+   "royal": false,
+   "shogitter_id": "ds",
+   "shogitter_move_text": null
+  },
+  "EW": {
+   "sfen": "EW",
+   "kanji": "悪狼",
+   "name": "Evil wolf",
+   "count": 2,
+   "move_text": "F1 L1 R1 FL1 FR1",
+   "promotes_to": {
+    "kanji": "奔狼",
+    "name": "Free wolf",
+    "same_move_as": null,
+    "notation": "+EW"
+   },
+   "royal": false,
+   "shogitter_id": "dr",
+   "shogitter_move_text": null
+  },
+  "LD": {
+   "sfen": "LD",
+   "kanji": "狛犬",
+   "name": "Lion dog",
+   "count": 1,
+   "move_text": "F&3 B&3 L&3 R&3 FL&3 FR&3 BL&3 BR&3",
+   "promotes_to": {
+    "kanji": "大象",
+    "name": "Great elephant",
+    "same_move_as": null,
+    "notation": "+LD"
+   },
+   "royal": false,
+   "shogitter_id": "go",
+   "shogitter_move_text": null
+  },
+  "PA": {
+   "sfen": "PA",
+   "kanji": "歩兵",
+   "name": "Pawn",
+   "count": 25,
+   "move_text": "F1",
+   "promotes_to": {
+    "kanji": "金将",
+    "name": "Gold general",
+    "same_move_as": "GO",
+    "notation": "+PA"
+   },
+   "royal": false,
+   "shogitter_id": "aa",
+   "shogitter_move_text": null
+  },
+  "GB": {
+   "sfen": "GB",
+   "kanji": "仲人",
+   "name": "Go-between",
+   "count": 2,
+   "move_text": "F1 B1",
+   "promotes_to": {
+    "kanji": "奔人",
+    "name": "Free goer",
+    "same_move_as": null,
+    "notation": "+GB"
+   },
+   "royal": false,
+   "shogitter_id": "cq",
+   "shogitter_move_text": null
+  }
+ },
+ "promoted_only": [
+  {
+   "kanji": "奔金",
+   "name": "Free gold",
+   "written_as": [
+    "+GO"
+   ],
+   "move_text": "F* B* L* R* FL* FR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "教王",
+   "name": "Teaching king",
+   "written_as": [
+    "+DV"
+   ],
+   "move_text": "F* B* L* R* FL* FR* BL* BR* ; F&3 B&3 L&3 R&3 FL&3 FR&3 BL&3 BR&3",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "法性",
+   "name": "Buddhist spirit",
+   "written_as": [
+    "+DS"
+   ],
+   "move_text": "F* B* L* R* FL* FR* BL* BR* ; lion",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔銀",
+   "name": "Free silver",
+   "written_as": [
+    "+SI"
+   ],
+   "move_text": "F* FL* FR* BL* BR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔猫",
+   "name": "Free cat",
+   "written_as": [
+    "+CS"
+   ],
+   "move_text": "FL* FR* BL* BR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔熊",
+   "name": "Free bear",
+   "written_as": [
+    "+BB"
+   ],
+   "move_text": "L* R* BL* BR* ; FL~ FR~",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "山母",
+   "name": "Mountain witch",
+   "written_as": [
+    "+BM",
+    "+OM"
+   ],
+   "move_text": "F1 B* FL* FR* BL* BR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔虎",
+   "name": "Free tiger",
+   "written_as": [
+    "+BT"
+   ],
+   "move_text": "B* L* R* FL* FR* BL* BR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔豹",
+   "name": "Free leopard",
+   "written_as": [
+    "+FL"
+   ],
+   "move_text": "F* B* FL* FR* BL* BR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "仙鶴",
+   "name": "Wizard stork",
+   "written_as": [
+    "+CC"
+   ],
+   "move_text": "F* B1 FL* FR* BL* BR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "大龍",
+   "name": "Great dragon",
+   "written_as": [
+    "+KR"
+   ],
+   "move_text": "F2 B2 L* R* FL3 FR3 BL3 BR3",
+   "also_initial_kind": true
+  },
+  {
+   "kanji": "奮迅",
+   "name": "Furious fiend",
+   "written_as": [
+    "+LI"
+   ],
+   "move_text": "lion ; F&3 B&3 L&3 R&3 FL&3 FR&3 BL&3 BR&3",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "香象",
+   "name": "Fragrant elephant",
+   "written_as": [
+    "+NB"
+   ],
+   "move_text": "F2 B2 L2 R2 FL* FR* BL2 BR2",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔土",
+   "name": "Free earth",
+   "written_as": [
+    "+EA"
+   ],
+   "move_text": "F* B*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔石",
+   "name": "Free stone",
+   "written_as": [
+    "+ST"
+   ],
+   "move_text": "FL* FR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔瓦",
+   "name": "Free tile",
+   "written_as": [
+    "+TI"
+   ],
+   "move_text": "B* FL* FR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔鉄",
+   "name": "Free iron",
+   "written_as": [
+    "+IR"
+   ],
+   "move_text": "F* FL* FR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔銅",
+   "name": "Free copper",
+   "written_as": [
+    "+CO"
+   ],
+   "move_text": "F* B* FL* FR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "蝙蝠",
+   "name": "Bat",
+   "written_as": [
+    "+OR"
+   ],
+   "move_text": "F* BL* BR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔蛇",
+   "name": "Free serpent",
+   "written_as": [
+    "+CL"
+   ],
+   "move_text": "F* B* BL* BR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔龍",
+   "name": "Free dragon",
+   "written_as": [
+    "+RD"
+   ],
+   "move_text": "F* B* L* R* BL* BR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "方行",
+   "name": "Square mover",
+   "written_as": [
+    "+PS"
+   ],
+   "move_text": "F* B* L* R* FL1 FR1",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔猪",
+   "name": "Free boar",
+   "written_as": [
+    "+AB"
+   ],
+   "move_text": "L* R* FL* FR* BL* BR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔狼",
+   "name": "Free wolf",
+   "written_as": [
+    "+EW"
+   ],
+   "move_text": "F* L* R* FL* FR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "大象",
+   "name": "Great elephant",
+   "written_as": [
+    "+LD"
+   ],
+   "move_text": "F* B* L* R* FL2 FR2 BL* BR*",
+   "also_initial_kind": false
+  },
+  {
+   "kanji": "奔人",
+   "name": "Free goer",
+   "written_as": [
+    "+GB"
+   ],
+   "move_text": "F* B*",
+   "also_initial_kind": false
+  }
+ ],
+ "promotion_option_en_wikipedia": {
+  "FD": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "RO": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "DV": {
+   "kanji": "教王",
+   "name": "Teaching king"
+  },
+  "DS": {
+   "kanji": "法性",
+   "name": "Buddhist spirit"
+  },
+  "SG": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "KN": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "PN": {
+   "kanji": "鉤行",
+   "name": "Hook mover"
+  },
+  "BI": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "BM": {
+   "kanji": "山母",
+   "name": "Mountain witch"
+  },
+  "BD": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "WR": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "NK": {
+   "kanji": "前旗",
+   "name": "Front standard"
+  },
+  "GU": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "SD": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "WB": {
+   "kanji": "奔獏",
+   "name": "Free dream-eater"
+  },
+  "WU": {
+   "kanji": "狛犬",
+   "name": "Lion dog"
+  },
+  "EB": {
+   "kanji": "獅子",
+   "name": "Lion"
+  },
+  "CC": {
+   "kanji": "仙鶴",
+   "name": "Wizard stork"
+  },
+  "OK": {
+   "kanji": "天狗",
+   "name": "Tengu"
+  },
+  "KR": {
+   "kanji": "大龍",
+   "name": "Great dragon"
+  },
+  "LI": {
+   "kanji": "奮迅",
+   "name": "Furious fiend"
+  },
+  "PH": {
+   "kanji": "金翅",
+   "name": "Gold bird"
+  },
+  "RU": {
+   "kanji": "奔鬼",
+   "name": "Free demon"
+  },
+  "SB": {
+   "kanji": "白象",
+   "name": "White elephant"
+  },
+  "NB": {
+   "kanji": "香象",
+   "name": "Fragrant elephant"
+  },
+  "OR": {
+   "kanji": "仙鶴",
+   "name": "Wizard stork"
+  },
+  "CA": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "DE": {
+   "kanji": "太子",
+   "name": "Crown prince"
+  },
+  "HM": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "FH": {
+   "kanji": "奔王",
+   "name": "Free king"
+  },
+  "EN": {
+   "kanji": "鳩槃",
+   "name": "Wooden dove"
+  },
+  "DN": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "SM": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "VM": {
+   "kanji": "金将",
+   "name": "Gold general"
+  },
+  "PS": {
+   "kanji": "方行",
+   "name": "Square mover"
+  },
+  "LD": {
+   "kanji": "大象",
+   "name": "Great elephant"
+  }
+ },
+ "startpos": "lawtwlfdtewdrodhdkfkgodsemdvgofkdkdhrowdtefdwltsla/rcsgseknpnfubiiewefnsiricplesifnweiebifupnknsesgrc/ucwhrlvocsbbsrglbmbtsdgunkwrbdbtbmglsrbbcsvorlwhuc/sowbflnbsbcchfomrupegwphlikrgdpeokomhfccebwuflwbso/rhvrwoeasttiircoorclrdhmdecardclorcoirtisteawobllc/hdfhendnfosmvmibftpsabewldewabpsftibvmsmfodnenfhhd/papapapapapapapapapapapapapapapapapapapapapapapapa/7gb9gb7/25/25/25/25/25/25/25/25/25/7GB9GB7/PAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPA/HDFHENDNFOSMVMIBFTPSABEWLDEWABPSFTIBVMSMFODNENFHHD/LCBLWOEASTTIIRCOORCLRDCADEHMRDCLORCOIRTISTEAWOVRRH/SOWBFLWUEBCCHFOMOKPEGDKRLIPHGWPERUOMHFCCSBNBFLWBSO/UCWHRLVOCSBBSRGLBMBTBDWRNKGUSDBTBMGLSRBBCSVORLWHUC/RCSGSEKNPNFUBIIEWEFNSILECPRISIFNWEIEBIFUPNKNSESGRC/LATSWLFDTEWDRODHDKFKGODVEMDSGOFKDKDHROWDTEFDWLWTLA b - 1",
+ "board": {
+  "25a": "gote:LA",
+  "24a": "gote:WT",
+  "23a": "gote:WL",
+  "22a": "gote:FD",
+  "21a": "gote:TE",
+  "20a": "gote:WD",
+  "19a": "gote:RO",
+  "18a": "gote:DH",
+  "17a": "gote:DK",
+  "16a": "gote:FK",
+  "15a": "gote:GO",
+  "14a": "gote:DS",
+  "13a": "gote:EM",
+  "12a": "gote:DV",
+  "11a": "gote:GO",
+  "10a": "gote:FK",
+  "9a": "gote:DK",
+  "8a": "gote:DH",
+  "7a": "gote:RO",
+  "6a": "gote:WD",
+  "5a": "gote:TE",
+  "4a": "gote:FD",
+  "3a": "gote:WL",
+  "2a": "gote:TS",
+  "1a": "gote:LA",
+  "25b": "gote:RC",
+  "24b": "gote:SG",
+  "23b": "gote:SE",
+  "22b": "gote:KN",
+  "21b": "gote:PN",
+  "20b": "gote:FU",
+  "19b": "gote:BI",
+  "18b": "gote:IE",
+  "17b": "gote:WE",
+  "16b": "gote:FN",
+  "15b": "gote:SI",
+  "14b": "gote:RI",
+  "13b": "gote:CP",
+  "12b": "gote:LE",
+  "11b": "gote:SI",
+  "10b": "gote:FN",
+  "9b": "gote:WE",
+  "8b": "gote:IE",
+  "7b": "gote:BI",
+  "6b": "gote:FU",
+  "5b": "gote:PN",
+  "4b": "gote:KN",
+  "3b": "gote:SE",
+  "2b": "gote:SG",
+  "1b": "gote:RC",
+  "25c": "gote:UC",
+  "24c": "gote:WH",
+  "23c": "gote:RL",
+  "22c": "gote:VO",
+  "21c": "gote:CS",
+  "20c": "gote:BB",
+  "19c": "gote:SR",
+  "18c": "gote:GL",
+  "17c": "gote:BM",
+  "16c": "gote:BT",
+  "15c": "gote:SD",
+  "14c": "gote:GU",
+  "13c": "gote:NK",
+  "12c": "gote:WR",
+  "11c": "gote:BD",
+  "10c": "gote:BT",
+  "9c": "gote:BM",
+  "8c": "gote:GL",
+  "7c": "gote:SR",
+  "6c": "gote:BB",
+  "5c": "gote:CS",
+  "4c": "gote:VO",
+  "3c": "gote:RL",
+  "2c": "gote:WH",
+  "1c": "gote:UC",
+  "25d": "gote:SO",
+  "24d": "gote:WB",
+  "23d": "gote:FL",
+  "22d": "gote:NB",
+  "21d": "gote:SB",
+  "20d": "gote:CC",
+  "19d": "gote:HF",
+  "18d": "gote:OM",
+  "17d": "gote:RU",
+  "16d": "gote:PE",
+  "15d": "gote:GW",
+  "14d": "gote:PH",
+  "13d": "gote:LI",
+  "12d": "gote:KR",
+  "11d": "gote:GD",
+  "10d": "gote:PE",
+  "9d": "gote:OK",
+  "8d": "gote:OM",
+  "7d": "gote:HF",
+  "6d": "gote:CC",
+  "5d": "gote:EB",
+  "4d": "gote:WU",
+  "3d": "gote:FL",
+  "2d": "gote:WB",
+  "1d": "gote:SO",
+  "25e": "gote:RH",
+  "24e": "gote:VR",
+  "23e": "gote:WO",
+  "22e": "gote:EA",
+  "21e": "gote:ST",
+  "20e": "gote:TI",
+  "19e": "gote:IR",
+  "18e": "gote:CO",
+  "17e": "gote:OR",
+  "16e": "gote:CL",
+  "15e": "gote:RD",
+  "14e": "gote:HM",
+  "13e": "gote:DE",
+  "12e": "gote:CA",
+  "11e": "gote:RD",
+  "10e": "gote:CL",
+  "9e": "gote:OR",
+  "8e": "gote:CO",
+  "7e": "gote:IR",
+  "6e": "gote:TI",
+  "5e": "gote:ST",
+  "4e": "gote:EA",
+  "3e": "gote:WO",
+  "2e": "gote:BL",
+  "1e": "gote:LC",
+  "25f": "gote:HD",
+  "24f": "gote:FH",
+  "23f": "gote:EN",
+  "22f": "gote:DN",
+  "21f": "gote:FO",
+  "20f": "gote:SM",
+  "19f": "gote:VM",
+  "18f": "gote:IB",
+  "17f": "gote:FT",
+  "16f": "gote:PS",
+  "15f": "gote:AB",
+  "14f": "gote:EW",
+  "13f": "gote:LD",
+  "12f": "gote:EW",
+  "11f": "gote:AB",
+  "10f": "gote:PS",
+  "9f": "gote:FT",
+  "8f": "gote:IB",
+  "7f": "gote:VM",
+  "6f": "gote:SM",
+  "5f": "gote:FO",
+  "4f": "gote:DN",
+  "3f": "gote:EN",
+  "2f": "gote:FH",
+  "1f": "gote:HD",
+  "25g": "gote:PA",
+  "24g": "gote:PA",
+  "23g": "gote:PA",
+  "22g": "gote:PA",
+  "21g": "gote:PA",
+  "20g": "gote:PA",
+  "19g": "gote:PA",
+  "18g": "gote:PA",
+  "17g": "gote:PA",
+  "16g": "gote:PA",
+  "15g": "gote:PA",
+  "14g": "gote:PA",
+  "13g": "gote:PA",
+  "12g": "gote:PA",
+  "11g": "gote:PA",
+  "10g": "gote:PA",
+  "9g": "gote:PA",
+  "8g": "gote:PA",
+  "7g": "gote:PA",
+  "6g": "gote:PA",
+  "5g": "gote:PA",
+  "4g": "gote:PA",
+  "3g": "gote:PA",
+  "2g": "gote:PA",
+  "1g": "gote:PA",
+  "18h": "gote:GB",
+  "8h": "gote:GB",
+  "18r": "GB",
+  "8r": "GB",
+  "25s": "PA",
+  "24s": "PA",
+  "23s": "PA",
+  "22s": "PA",
+  "21s": "PA",
+  "20s": "PA",
+  "19s": "PA",
+  "18s": "PA",
+  "17s": "PA",
+  "16s": "PA",
+  "15s": "PA",
+  "14s": "PA",
+  "13s": "PA",
+  "12s": "PA",
+  "11s": "PA",
+  "10s": "PA",
+  "9s": "PA",
+  "8s": "PA",
+  "7s": "PA",
+  "6s": "PA",
+  "5s": "PA",
+  "4s": "PA",
+  "3s": "PA",
+  "2s": "PA",
+  "1s": "PA",
+  "25t": "HD",
+  "24t": "FH",
+  "23t": "EN",
+  "22t": "DN",
+  "21t": "FO",
+  "20t": "SM",
+  "19t": "VM",
+  "18t": "IB",
+  "17t": "FT",
+  "16t": "PS",
+  "15t": "AB",
+  "14t": "EW",
+  "13t": "LD",
+  "12t": "EW",
+  "11t": "AB",
+  "10t": "PS",
+  "9t": "FT",
+  "8t": "IB",
+  "7t": "VM",
+  "6t": "SM",
+  "5t": "FO",
+  "4t": "DN",
+  "3t": "EN",
+  "2t": "FH",
+  "1t": "HD",
+  "25u": "LC",
+  "24u": "BL",
+  "23u": "WO",
+  "22u": "EA",
+  "21u": "ST",
+  "20u": "TI",
+  "19u": "IR",
+  "18u": "CO",
+  "17u": "OR",
+  "16u": "CL",
+  "15u": "RD",
+  "14u": "CA",
+  "13u": "DE",
+  "12u": "HM",
+  "11u": "RD",
+  "10u": "CL",
+  "9u": "OR",
+  "8u": "CO",
+  "7u": "IR",
+  "6u": "TI",
+  "5u": "ST",
+  "4u": "EA",
+  "3u": "WO",
+  "2u": "VR",
+  "1u": "RH",
+  "25v": "SO",
+  "24v": "WB",
+  "23v": "FL",
+  "22v": "WU",
+  "21v": "EB",
+  "20v": "CC",
+  "19v": "HF",
+  "18v": "OM",
+  "17v": "OK",
+  "16v": "PE",
+  "15v": "GD",
+  "14v": "KR",
+  "13v": "LI",
+  "12v": "PH",
+  "11v": "GW",
+  "10v": "PE",
+  "9v": "RU",
+  "8v": "OM",
+  "7v": "HF",
+  "6v": "CC",
+  "5v": "SB",
+  "4v": "NB",
+  "3v": "FL",
+  "2v": "WB",
+  "1v": "SO",
+  "25w": "UC",
+  "24w": "WH",
+  "23w": "RL",
+  "22w": "VO",
+  "21w": "CS",
+  "20w": "BB",
+  "19w": "SR",
+  "18w": "GL",
+  "17w": "BM",
+  "16w": "BT",
+  "15w": "BD",
+  "14w": "WR",
+  "13w": "NK",
+  "12w": "GU",
+  "11w": "SD",
+  "10w": "BT",
+  "9w": "BM",
+  "8w": "GL",
+  "7w": "SR",
+  "6w": "BB",
+  "5w": "CS",
+  "4w": "VO",
+  "3w": "RL",
+  "2w": "WH",
+  "1w": "UC",
+  "25x": "RC",
+  "24x": "SG",
+  "23x": "SE",
+  "22x": "KN",
+  "21x": "PN",
+  "20x": "FU",
+  "19x": "BI",
+  "18x": "IE",
+  "17x": "WE",
+  "16x": "FN",
+  "15x": "SI",
+  "14x": "LE",
+  "13x": "CP",
+  "12x": "RI",
+  "11x": "SI",
+  "10x": "FN",
+  "9x": "WE",
+  "8x": "IE",
+  "7x": "BI",
+  "6x": "FU",
+  "5x": "PN",
+  "4x": "KN",
+  "3x": "SE",
+  "2x": "SG",
+  "1x": "RC",
+  "25y": "LA",
+  "24y": "TS",
+  "23y": "WL",
+  "22y": "FD",
+  "21y": "TE",
+  "20y": "WD",
+  "19y": "RO",
+  "18y": "DH",
+  "17y": "DK",
+  "16y": "FK",
+  "15y": "GO",
+  "14y": "DV",
+  "13y": "EM",
+  "12y": "DS",
+  "11y": "GO",
+  "10y": "FK",
+  "9y": "DK",
+  "8y": "DH",
+  "7y": "RO",
+  "6y": "WD",
+  "5y": "TE",
+  "4y": "FD",
+  "3y": "WL",
+  "2y": "WT",
+  "1y": "LA"
+ },
+ "special": {
+  "line2": [
+   "1",
+   "10",
+   "12",
+   "2"
+  ],
+  "line3": [
+   "1",
+   "10",
+   "12",
+   "121",
+   "123",
+   "13",
+   "2",
+   "21",
+   "23",
+   "3"
+  ],
+  "line_note": "landing sequences along one chosen direction; digits are distances from the origin, 0 = back on the origin square; a square skipped between two landings is jumped",
+  "royals": [
+   "EM",
+   "CP",
+   "+DE"
+  ],
+  "converted_pieces": {
+   "DS_or_+DS_captured": "+DS",
+   "DV_or_+DV_captured": "+DV"
+  }
+ },
+ "notes": {
+  "directions": "F B L R FL FR BL BR as seen by the owner; Gote pieces are rotated 180 degrees",
+  "move_text": "F3 = up to 3 squares, F* = unlimited, F!2 = leap to the 2nd square, !(x,y) = leap right x / forward y, F~ = slide jumping over any number of pieces, F^ = hook move, F&2 / F&3 = line multi-step move (spec 5.2), lion = lion move, emperor = Emperor move (spec 5.5)",
+  "sfen": "ranks a..y; files 25..1; two-letter codes; + marks a promoted or converted piece by its origin code",
+  "shogitter_move_text": "present only where this specification departs from the Shogitter reference engine"
+ }
+}

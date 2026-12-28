@@ -1,0 +1,13 @@
+# Lean build output
+.lake/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Editor and OS files
+*~
+*.swp
+.vscode/
+.idea/
+.DS_Store
