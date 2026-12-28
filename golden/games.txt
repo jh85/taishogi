@@ -1,0 +1,750 @@
+# Games. Format: see README.md.
+
+game repetition-draw
+title Fourfold repetition without check: a draw. The position after ply 12 is the fourth occurrence of the starting position
+start cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/24ro/25/12CP12 w - 1
+status ongoing
+ply 1 1w2w 1w2w 0 ongoing
+ply 2 13y13x 13y13x 0 ongoing
+ply 3 2w1w 2w1w 0 ongoing
+ply 4 13x13y 13x13y 0 ongoing
+ply 5 1w2w 1w2w 0 ongoing
+ply 6 13y13x 13y13x 0 ongoing
+ply 7 2w1w 2w1w 0 ongoing
+ply 8 13x13y 13x13y 0 ongoing
+ply 9 1w2w 1w2w 0 ongoing
+ply 10 13y13x 13y13x 0 ongoing
+ply 11 2w1w 2w1w 0 ongoing
+ply 12 13x13y 13x13y 0 draw repetition
+final cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/24ro/25/12CP12 w - 13
+end
+
+game repetition-from-initial
+title Fourfold repetition from the initial position: both sides move a Go-between forward and back
+start lawtwlfdtewdrodhdkfkgodsemdvgofkdkdhrowdtefdwltsla/rcsgseknpnfubiiewefnsiricplesifnweiebifupnknsesgrc/ucwhrlvocsbbsrglbmbtsdgunkwrbdbtbmglsrbbcsvorlwhuc/sowbflnbsbcchfomrupegwphlikrgdpeokomhfccebwuflwbso/rhvrwoeasttiircoorclrdhmdecardclorcoirtisteawobllc/hdfhendnfosmvmibftpsabewldewabpsftibvmsmfodnenfhhd/papapapapapapapapapapapapapapapapapapapapapapapapa/7gb9gb7/25/25/25/25/25/25/25/25/25/7GB9GB7/PAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPA/HDFHENDNFOSMVMIBFTPSABEWLDEWABPSFTIBVMSMFODNENFHHD/LCBLWOEASTTIIRCOORCLRDCADEHMRDCLORCOIRTISTEAWOVRRH/SOWBFLWUEBCCHFOMOKPEGDKRLIPHGWPERUOMHFCCSBNBFLWBSO/UCWHRLVOCSBBSRGLBMBTBDWRNKGUSDBTBMGLSRBBCSVORLWHUC/RCSGSEKNPNFUBIIEWEFNSILECPRISIFNWEIEBIFUPNKNSESGRC/LATSWLFDTEWDRODHDKFKGODVEMDSGOFKDKDHROWDTEFDWLWTLA b - 1
+status ongoing
+ply 1 8r8q 8r8q 0 ongoing
+ply 2 18h18i 18h18i 0 ongoing
+ply 3 8q8r 8q8r 0 ongoing
+ply 4 18i18h 18i18h 0 ongoing
+ply 5 8r8q 8r8q 0 ongoing
+ply 6 18h18i 18h18i 0 ongoing
+ply 7 8q8r 8q8r 0 ongoing
+ply 8 18i18h 18i18h 0 ongoing
+ply 9 8r8q 8r8q 0 ongoing
+ply 10 18h18i 18h18i 0 ongoing
+ply 11 8q8r 8q8r 0 ongoing
+ply 12 18i18h 18i18h 0 draw repetition
+final lawtwlfdtewdrodhdkfkgodsemdvgofkdkdhrowdtefdwltsla/rcsgseknpnfubiiewefnsiricplesifnweiebifupnknsesgrc/ucwhrlvocsbbsrglbmbtsdgunkwrbdbtbmglsrbbcsvorlwhuc/sowbflnbsbcchfomrupegwphlikrgdpeokomhfccebwuflwbso/rhvrwoeasttiircoorclrdhmdecardclorcoirtisteawobllc/hdfhendnfosmvmibftpsabewldewabpsftibvmsmfodnenfhhd/papapapapapapapapapapapapapapapapapapapapapapapapa/7gb9gb7/25/25/25/25/25/25/25/25/25/7GB9GB7/PAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPA/HDFHENDNFOSMVMIBFTPSABEWLDEWABPSFTIBVMSMFODNENFHHD/LCBLWOEASTTIIRCOORCLRDCADEHMRDCLORCOIRTISTEAWOVRRH/SOWBFLWUEBCCHFOMOKPEGDKRLIPHGWPERUOMHFCCSBNBFLWBSO/UCWHRLVOCSBBSRGLBMBTBDWRNKGUSDBTBMGLSRBBCSVORLWHUC/RCSGSEKNPNFUBIIEWEFNSILECPRISIFNWEIEBIFUPNKNSESGRC/LATSWLFDTEWDRODHDKFKGODVEMDSGOFKDKDHROWDTEFDWLWTLA b - 13
+end
+
+game perpetual-check-by-gote
+title Gote's Rook checks Sente's only royal with every move: at the fourth occurrence Gote, the side giving check, loses
+start cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/24ro/12CP12 w - 1
+status ongoing
+ply 1 1x1y 1x1y 1 ongoing
+ply 2 13y13x 13y13x 0 ongoing
+ply 3 1y1x 1y1x 1 ongoing
+ply 4 13x13y 13x13y 0 ongoing
+ply 5 1x1y 1x1y 1 ongoing
+ply 6 13y13x 13y13x 0 ongoing
+ply 7 1y1x 1y1x 1 ongoing
+ply 8 13x13y 13x13y 0 ongoing
+ply 9 1x1y 1x1y 1 ongoing
+ply 10 13y13x 13y13x 0 ongoing
+ply 11 1y1x 1y1x 1 ongoing
+ply 12 13x13y 13x13y 0 sente_wins perpetual_check
+final cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/24ro/12CP12 w - 13
+end
+
+game perpetual-check-by-sente
+title The same with the colours reversed: Sente loses
+start 12cp12/RO24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 1
+status ongoing
+ply 1 25b25a 25b25a 1 ongoing
+ply 2 13a13b 13a13b 0 ongoing
+ply 3 25a25b 25a25b 1 ongoing
+ply 4 13b13a 13b13a 0 ongoing
+ply 5 25b25a 25b25a 1 ongoing
+ply 6 13a13b 13a13b 0 ongoing
+ply 7 25a25b 25a25b 1 ongoing
+ply 8 13b13a 13b13a 0 ongoing
+ply 9 25b25a 25b25a 1 ongoing
+ply 10 13a13b 13a13b 0 ongoing
+ply 11 25a25b 25a25b 1 ongoing
+ply 12 13b13a 13b13a 0 gote_wins perpetual_check
+final 12cp12/RO24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 13
+end
+
+game check-on-some-moves
+title Gote gives check with the first and the fourth move of a cycle of eight plies only: a draw
+start cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/24ro/12CP12 w - 1
+status ongoing
+ply 1 1x1y 1x1y 1 ongoing
+ply 2 13y13x 13y13x 0 ongoing
+ply 3 1y1w 1y1w 0 ongoing
+ply 4 13x13y 13x13y 0 ongoing
+ply 5 1w1v 1w1v 0 ongoing
+ply 6 13y13x 13y13x 0 ongoing
+ply 7 1v1x 1v1x 1 ongoing
+ply 8 13x13y 13x13y 0 ongoing
+ply 9 1x1y 1x1y 1 ongoing
+ply 10 13y13x 13y13x 0 ongoing
+ply 11 1y1w 1y1w 0 ongoing
+ply 12 13x13y 13x13y 0 ongoing
+ply 13 1w1v 1w1v 0 ongoing
+ply 14 13y13x 13y13x 0 ongoing
+ply 15 1v1x 1v1x 1 ongoing
+ply 16 13x13y 13x13y 0 ongoing
+ply 17 1x1y 1x1y 1 ongoing
+ply 18 13y13x 13y13x 0 ongoing
+ply 19 1y1w 1y1w 0 ongoing
+ply 20 13x13y 13x13y 0 ongoing
+ply 21 1w1v 1w1v 0 ongoing
+ply 22 13y13x 13y13x 0 ongoing
+ply 23 1v1x 1v1x 1 ongoing
+ply 24 13x13y 13x13y 0 draw repetition
+final cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/24ro/12CP12 w - 25
+end
+
+game perpetual-check-by-emperor
+title Gote's Emperor could capture Sente's unprotected Crown prince wherever it stands, so every move of Gote gives check, here those of a Gold general: Gote loses at the fourth occurrence
+start 24em/25/25/25/20go4/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/12CP12 w - 1
+status ongoing
+ply 1 5e5f 5e5f 1 ongoing
+ply 2 13y13x 13y13x 0 ongoing
+ply 3 5f5e 5f5e 1 ongoing
+ply 4 13x13y 13x13y 0 ongoing
+ply 5 5e5f 5e5f 1 ongoing
+ply 6 13y13x 13y13x 0 ongoing
+ply 7 5f5e 5f5e 1 ongoing
+ply 8 13x13y 13x13y 0 ongoing
+ply 9 5e5f 5e5f 1 ongoing
+ply 10 13y13x 13y13x 0 ongoing
+ply 11 5f5e 5f5e 1 ongoing
+ply 12 13x13y 13x13y 0 sente_wins perpetual_check
+final 24em/25/25/25/20go4/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/12CP12 w - 13
+end
+
+game mutual-check-by-emperors
+title An unprotected Emperor is the only royal of each side: both sides give check with every move, and the fourth occurrence is a draw
+start 24em/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/12EM12 w - 1
+status ongoing
+ply 1 1a2a 1a2a 1 ongoing
+ply 2 13y13x 13y13x 1 ongoing
+ply 3 2a1a 2a1a 1 ongoing
+ply 4 13x13y 13x13y 1 ongoing
+ply 5 1a2a 1a2a 1 ongoing
+ply 6 13y13x 13y13x 1 ongoing
+ply 7 2a1a 2a1a 1 ongoing
+ply 8 13x13y 13x13y 1 ongoing
+ply 9 1a2a 1a2a 1 ongoing
+ply 10 13y13x 13y13x 1 ongoing
+ply 11 2a1a 2a1a 1 ongoing
+ply 12 13x13y 13x13y 1 draw repetition
+final 24em/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/12EM12 w - 13
+end
+
+game repetition-with-aliases
+title Both sides pass with a Lion dog, written with different valid strings: a reader must take them for the same move, and the position repeats
+start cp24/25/25/25/20ld4/25/25/25/25/25/25/25/12LD12/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 1
+status ongoing
+ply 1 13m13l13m 13m12l13m 0 ongoing
+ply 2 5e5f5e 5e4d5e 0 ongoing
+ply 3 13m14m13m 13m12l13m 0 ongoing
+ply 4 5e4e5e 5e4d5e 0 ongoing
+ply 5 13m12n13m 13m12l13m 0 ongoing
+ply 6 5e6d5e 5e4d5e 0 draw repetition
+final cp24/25/25/25/20ld4/25/25/25/25/25/25/25/12LD12/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 7
+end
+
+game royal-capture
+title A Lance captures the only royal: the game is over and no further move is accepted
+start 25/25/20cp4/25/25/25/25/25/25/25/25/25/20LA4/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 1
+status ongoing
+ply 1 5m5c+ 5m5c+ 0 sente_wins royals_captured
+ply 2 25y24y game_over
+final 25/25/20+LA4/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/CP24 w - 2
+end
+
+game emperor-takes-emperor
+title Sente's Emperor captures Gote's unprotected Emperor, Gote's only royal
+start 12em12/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/12EM12 b - 1
+status ongoing
+ply 1 13y13a 13y13a 0 sente_wins royals_captured
+final 12EM12/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25 w - 2
+end
+
+game last-royal-inside-a-move
+title A Lion dog captures the last royal at its first landing: the move is 13m13l+
+start 25/25/25/25/25/25/25/25/25/25/12pa12/12cp12/12LD12/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 1
+status ongoing
+ply 1 13m13l+ 13m13l+ 0 sente_wins royals_captured
+final 25/25/25/25/25/25/25/25/25/25/12pa12/12+LD12/25/25/25/25/25/25/25/25/25/25/25/25/CP24 w - 2
+end
+
+game last-royal-move-too-long
+title The same position: a string that goes on after the capture of the last royal is not a move
+start 25/25/25/25/25/25/25/25/25/25/12pa12/12cp12/12LD12/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 1
+status ongoing
+ply 1 13m13l13k+ illegal
+final 25/25/25/25/25/25/25/25/25/25/12pa12/12cp12/12LD12/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 1
+end
+
+game two-royals-in-one-move
+title A Lion captures the opponent's two royals in one move
+start 25/25/25/25/25/25/25/25/25/25/13em11/12cp12/12LI12/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 1
+status ongoing
+ply 1 13m13l12k+ 13m13l12k+ 0 sente_wins royals_captured
+final 25/25/25/25/25/25/25/25/25/25/13+LI11/25/25/25/25/25/25/25/25/25/25/25/25/25/CP24 w - 2
+end
+
+game one-royal-left
+title A Lion captures one of two royals and the game goes on; the Emperor then captures the Furious fiend
+start 24em/25/25/25/25/25/25/25/25/25/25/12cp12/12LI12/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 1
+status ongoing
+ply 1 13m13l+ 13m13l+ 0 ongoing
+ply 2 1a13l 1a13l 1 ongoing
+final 25/25/25/25/25/25/25/25/25/25/25/12em12/25/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 3
+end
+
+game conversion-in-play
+title A Pawn captures a Deva and becomes a Teaching king; Gote's Dark spirit captures it and becomes a Teaching king in turn; a Lion captures that and a Pawn in one move
+start cp24/25/25/25/25/25/25/25/25/13pa11/13ds11/12dv12/11LIPA12/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 1
+status ongoing
+ply 1 13m13l+ 13m13l+ 0 ongoing
+ply 2 12k13l+ 12k13l+ 0 ongoing
+ply 3 14m13l12k+ 14m13l12k+ 0 ongoing
+final cp24/25/25/25/25/25/25/25/25/13pa11/13+DV11/25/25/25/25/25/25/25/25/25/25/25/25/25/CP24 w - 4
+end
+
+game no-legal-move
+title A game of 468 plies from the initial position after which Sente has no legal move and loses
+start lawtwlfdtewdrodhdkfkgodsemdvgofkdkdhrowdtefdwltsla/rcsgseknpnfubiiewefnsiricplesifnweiebifupnknsesgrc/ucwhrlvocsbbsrglbmbtsdgunkwrbdbtbmglsrbbcsvorlwhuc/sowbflnbsbcchfomrupegwphlikrgdpeokomhfccebwuflwbso/rhvrwoeasttiircoorclrdhmdecardclorcoirtisteawobllc/hdfhendnfosmvmibftpsabewldewabpsftibvmsmfodnenfhhd/papapapapapapapapapapapapapapapapapapapapapapapapa/7gb9gb7/25/25/25/25/25/25/25/25/25/7GB9GB7/PAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPAPA/HDFHENDNFOSMVMIBFTPSABEWLDEWABPSFTIBVMSMFODNENFHHD/LCBLWOEASTTIIRCOORCLRDCADEHMRDCLORCOIRTISTEAWOVRRH/SOWBFLWUEBCCHFOMOKPEGDKRLIPHGWPERUOMHFCCSBNBFLWBSO/UCWHRLVOCSBBSRGLBMBTBDWRNKGUSDBTBMGLSRBBCSVORLWHUC/RCSGSEKNPNFUBIIEWEFNSILECPRISIFNWEIEBIFUPNKNSESGRC/LATSWLFDTEWDRODHDKFKGODVEMDSGOFKDKDHROWDTEFDWLWTLA b - 1
+status ongoing
+ply 1 6s6r 6s6r 0 ongoing
+ply 2 13a6r 13a6r 0 ongoing
+ply 3 5t18g+ 5t18g+ 0 ongoing
+ply 4 6r5s 6r5s 0 ongoing
+ply 5 18g17f 18g17f 0 ongoing
+ply 6 5s17f 5s17f 0 ongoing
+ply 7 13y18h 13y18h 0 ongoing
+ply 8 2g2h 2g2h 0 ongoing
+ply 9 18h2h 18h2h 0 ongoing
+ply 10 6g6h 6g6h 0 ongoing
+ply 11 2h6h 2h6h 0 ongoing
+ply 12 5f18s+ 5f18s+ 0 ongoing
+ply 13 6h5g 6h5g 0 ongoing
+ply 14 18s17t 18s17t 0 ongoing
+ply 15 5g17t 5g17t 0 ongoing
+ply 16 17f18r 17f18r 0 ongoing
+ply 17 4t5t 4t5t 0 ongoing
+ply 18 18r4s 18r4s 0 ongoing
+ply 19 6t6s 6t6s 0 ongoing
+ply 20 4s6s 4s6s 0 ongoing
+ply 21 8r8q 8r8q 0 ongoing
+ply 22 6s8q 6s8q 0 ongoing
+ply 23 8s8r 8s8r 0 ongoing
+ply 24 8q8r 8q8r 0 ongoing
+ply 25 10s10r 10s10r 0 ongoing
+ply 26 8r10r 8r10r 0 ongoing
+ply 27 9t22g+ 9t22g+ 0 ongoing
+ply 28 10r22g 10r22g 0 ongoing
+ply 29 9s9r 9s9r 0 ongoing
+ply 30 22g9r 22g9r 0 ongoing
+ply 31 10t10s 10t10s 0 ongoing
+ply 32 9r10s 9r10s 0 ongoing
+ply 33 12s12r 12s12r 0 ongoing
+ply 34 10s12r 10s12r 0 ongoing
+ply 35 14s14r 14s14r 0 ongoing
+ply 36 12r14r 12r14r 0 ongoing
+ply 37 16s16r 16s16r 0 ongoing
+ply 38 14r16r 14r16r 0 ongoing
+ply 39 16t16s 16t16s 0 ongoing
+ply 40 16r16s 16r16s 0 ongoing
+ply 41 17s17r 17s17r 0 ongoing
+ply 42 16s17r 16s17r 0 ongoing
+ply 43 20s20r 20s20r 0 ongoing
+ply 44 17r20r 17r20r 0 ongoing
+ply 45 21t8g+ 21t8g+ 0 ongoing
+ply 46 20r21s 20r21s 0 ongoing
+ply 47 8g7f 8g7f 0 ongoing
+ply 48 6e7f+ 6e7f+ 0 ongoing
+ply 49 17t8h 17t8h 0 ongoing
+ply 50 7f22u 7f22u 0 ongoing
+ply 51 8h22u 8h22u 0 ongoing
+ply 52 4f5f 4f5f 0 ongoing
+ply 53 22u4g 22u4g 0 ongoing
+ply 54 6f6g 6f6g 0 ongoing
+ply 55 4g6g 4g6g 0 ongoing
+ply 56 10g10h 10g10h 0 ongoing
+ply 57 6g10h 6g10h 0 ongoing
+ply 58 9f22s+ 9f22s+ 0 ongoing
+ply 59 10h22s 10h22s 0 ongoing
+ply 60 7g7h 7g7h 0 ongoing
+ply 61 22s7h 22s7h 0 ongoing
+ply 62 9g9h 9g9h 0 ongoing
+ply 63 7h9h 7h9h 0 ongoing
+ply 64 10f10g 10f10g 0 ongoing
+ply 65 9h10g 9h10g 0 ongoing
+ply 66 12g12h 12g12h 0 ongoing
+ply 67 10g12h 10g12h 0 ongoing
+ply 68 14g14h 14g14h 0 ongoing
+ply 69 12h14h 12h14h 0 ongoing
+ply 70 16g16h 16g16h 0 ongoing
+ply 71 14h16h 14h16h 0 ongoing
+ply 72 16f16g 16f16g 0 ongoing
+ply 73 16h16g 16h16g 0 ongoing
+ply 74 17g17h 17g17h 0 ongoing
+ply 75 16g17h 16g17h 0 ongoing
+ply 76 20g20h 20g20h 0 ongoing
+ply 77 17h20h 17h20h 0 ongoing
+ply 78 21f7t+ 21f7t+ 0 ongoing
+ply 79 20h21g 20h21g 0 ongoing
+ply 80 7t6u 7t6u 0 ongoing
+ply 81 5v6u+ 5v6u+ 0 ongoing
+ply 82 20f20g 20f20g 0 ongoing
+ply 83 21g20g 21g20g 0 ongoing
+ply 84 22f22g 22f22g 0 ongoing
+ply 85 20g22g 20g22g 0 ongoing
+ply 86 24g24h 24g24h 0 ongoing
+ply 87 22g24h 22g24h 0 ongoing
+ply 88 24f24g 24f24g 0 ongoing
+ply 89 24h24g 24h24g 0 ongoing
+ply 90 23f22f 23f22f 0 ongoing
+ply 91 24g23g 24g23g 0 ongoing
+ply 92 24e8u+ 24e8u+ 0 ongoing
+ply 93 7v8u+ 7v8u+ 0 ongoing
+ply 94 22f22g 22f22g 0 ongoing
+ply 95 23g22g 23g22g 0 ongoing
+ply 96 5f5h 5f5h 0 ongoing
+ply 97 22g5h 22g5h 0 ongoing
+ply 98 8f9g 8f9g 0 ongoing
+ply 99 5h9g 5h9g 0 ongoing
+ply 100 18f17g 18f17g 0 ongoing
+ply 101 9g17g 9g17g 0 ongoing
+ply 102 19f18f 19f18f 0 ongoing
+ply 103 17g19g 17g19g 0 ongoing
+ply 104 18f18t+ 18f18t+ 0 ongoing
+ply 105 17u18t+ 17u18t+ 0 ongoing
+ply 106 13f13i 13f13i 0 ongoing
+ply 107 18t18e 18t18e 0 ongoing
+ply 108 12e6u+ 12e6u+ 0 ongoing
+ply 109 18e18d 18e18d 0 ongoing
+ply 110 6u6v 6u6v 0 ongoing
+ply 111 18d18c 18d18c 0 ongoing
+ply 112 6v5w 6v5w 0 ongoing
+ply 113 18c18b 18c18b 0 ongoing
+ply 114 5w5x 5w5x 0 ongoing
+ply 115 18b18a 18b18a 0 ongoing
+ply 116 5x4y 5x4y 0 ongoing
+ply 117 18a17b 18a17b 0 ongoing
+ply 118 4y3y 4y3y 0 ongoing
+ply 119 17b17a 17b17a 0 ongoing
+ply 120 3y2y 3y2y 0 ongoing
+ply 121 17a16b 17a16b 0 ongoing
+ply 122 2y1y 2y1y 0 ongoing
+ply 123 16b16a 16b16a 0 ongoing
+ply 124 1y1x 1y1x 0 ongoing
+ply 125 16a15b 16a15b 0 ongoing
+ply 126 1x2x 1x2x 0 ongoing
+ply 127 15b15a 15b15a 0 ongoing
+ply 128 2x3x 2x3x 0 ongoing
+ply 129 15a14b 15a14b 0 ongoing
+ply 130 3x3w 3x3w 0 ongoing
+ply 131 14b14a+ 14b14a+ 0 ongoing
+ply 132 3w2w 3w2w 0 ongoing
+ply 133 14a13b12a+ 14a13b12a+ 1 ongoing
+ply 134 2w1w 2w1w 0 ongoing
+ply 135 12a11a10a9a 12a11a10a9a 1 ongoing
+ply 136 1w1v 1w1v 0 ongoing
+ply 137 9a8a7a6a 9a8a7a6a 1 ongoing
+ply 138 1v2v 1v2v 0 ongoing
+ply 139 6a5a4a3a 6a5a4a3a 1 ongoing
+ply 140 2v3v 2v3v 0 ongoing
+ply 141 3a3b3c3d 3a3b3c3d 1 ongoing
+ply 142 3v4w 3v4w 0 ongoing
+ply 143 3d4d5d6d 3d4d5d6d 1 ongoing
+ply 144 4w4v 4w4v 0 ongoing
+ply 145 6d7d8d9d 6d7d8d9d 1 ongoing
+ply 146 4v4u 4v4u 0 ongoing
+ply 147 9d10d11d12d 9d10d11d12d 1 ongoing
+ply 148 4u3u 4u3u 0 ongoing
+ply 149 12d13d14d15d 12d13d14d15d 1 ongoing
+ply 150 3u2u 3u2u 0 ongoing
+ply 151 15d15e15f15g 15d15e15f15g 1 ongoing
+ply 152 2u1u 2u1u 0 ongoing
+ply 153 15g14f13e12d 15g14f13e12d 1 ongoing
+ply 154 1u1t 1u1t 0 ongoing
+ply 155 12d11c10b9a 12d11c10b9a 1 ongoing
+ply 156 1t2t 1t2t 0 ongoing
+ply 157 9a7c8b 9a7c8b 1 ongoing
+ply 158 2t3t 2t3t 0 ongoing
+ply 159 8b7b6b5b 8b7b6b5b 1 ongoing
+ply 160 14e14t+ 14e14t+ 0 ongoing
+ply 161 5b4b2b 5b4b2b 1 ongoing
+ply 162 14t13u 14t13u 0 ongoing
+ply 163 2b2c2d2e 2b2c2d2e 1 ongoing
+ply 164 13u12v 13u12v 0 ongoing
+ply 165 2e3e4e5e 2e3e4e5e 1 ongoing
+ply 166 12v11w 12v11w 0 ongoing
+ply 167 5e6e7e8e 5e7e8e 1 ongoing
+ply 168 11w10x 11w10x 0 ongoing
+ply 169 8e9e10e11e 8e9e10e11e 1 ongoing
+ply 170 10x9y 10x9y 0 ongoing
+ply 171 11e11f11g11f 11e11g11f 1 ongoing
+ply 172 9y8y 9y8y 0 ongoing
+ply 173 11f11b 11f11b 1 ongoing
+ply 174 8y7y 8y7y 0 ongoing
+ply 175 11b9b 11b9b 1 ongoing
+ply 176 7y6y 7y6y 0 ongoing
+ply 177 9b1b 9b1b 1 ongoing
+ply 178 6y5y 6y5y 0 ongoing
+ply 179 1b1c1d1e 1b1c1d1e 1 ongoing
+ply 180 3t3s 3t3s 0 ongoing
+ply 181 1e1f1g1f 1e1g1f 1 ongoing
+ply 182 8c24s+ 8c24s+ 0 ongoing
+ply 183 1f2f3f 1f2f3f 1 ongoing
+ply 184 24s23t 24s23t 0 ongoing
+ply 185 19g1a 19g1a 1 ongoing
+ply 186 23t23u 23t23u 0 ongoing
+ply 187 1a6c 1a6c 1 ongoing
+ply 188 23u22v 23u22v 0 ongoing
+ply 189 3f3g3f 3f3g3f 1 ongoing
+ply 190 22v21w 22v21w 0 ongoing
+ply 191 3f12f 3f12f 1 ongoing
+ply 192 21w20x 21w20x 0 ongoing
+ply 193 12f9c 12f9c 1 ongoing
+ply 194 20x19y 20x19y 0 ongoing
+ply 195 9c10c11c12c 9c10c12c 1 ongoing
+ply 196 19y18y 19y18y 0 ongoing
+ply 197 12c13c14c15c 12c13c14c15c 1 ongoing
+ply 198 18y17y 18y17y 0 ongoing
+ply 199 15c16c17c 15c16c17c 1 ongoing
+ply 200 17y16y 17y16y 0 ongoing
+ply 201 17c18c19c20c 17c19c20c 1 ongoing
+ply 202 16y15y 16y15y 0 ongoing
+ply 203 20c21c22c23c 20c21c22c23c 1 ongoing
+ply 204 15y14y+ 15y14y+ 0 ongoing
+ply 205 23c22b21a 23c22b21a 1 ongoing
+ply 206 14y14x14w14v 14y14x14w14v 0 ongoing
+ply 207 21a22a23a24a 21a22a23a24a 1 ongoing
+ply 208 14v13w12x11y 14v13w12x11y 0 ongoing
+ply 209 24a24b24c24d 24a24b24c24d 1 ongoing
+ply 210 11y9w8v 11y9w8v 0 ongoing
+ply 211 24d23d22d21d 24d23d22d21d 1 ongoing
+ply 212 8v9v10v11v 8v9v10v11v 0 ongoing
+ply 213 21d19d20d 21d19d20d 1 ongoing
+ply 214 11v11u11t11s 11v11u11t11s 0 ongoing
+ply 215 20d20b20a 20d20b20a 1 ongoing
+ply 216 11s11x 11s11x 0 ongoing
+ply 217 20a19b17d 20a19b17d 1 ongoing
+ply 218 11x12w13v14u 11x12w13v14u 0 ongoing
+ply 219 6c19a 6c19a 1 ongoing
+ply 220 14u15v16w17x 14u15v16w17x 0 ongoing
+ply 221 19a2a 19a2a 1 ongoing
+ply 222 17x18w19v20u 17x18w19v20u 0 ongoing
+ply 223 2a4c 2a4c 1 ongoing
+ply 224 20u21v22w23x 20u21v22w23x 0 ongoing
+ply 225 17d15d16d 17d16d 1 ongoing
+ply 226 23x21x22x 23x21x22x 0 ongoing
+ply 227 4c12b 4c12b 1 ongoing
+ply 228 22x23w24v25u 22x23w24v25u 0 ongoing
+ply 229 16d16e16d 16d16e16d 1 ongoing
+ply 230 25u25v25w25x 25u25v25w25x 0 ongoing
+ply 231 16d17e16d 16d17e16d 1 ongoing
+ply 232 25x23v24w 25x23v24w 0 ongoing
+ply 233 16d25d 16d25d 1 ongoing
+ply 234 24w24x24y 24w24x24y 0 ongoing
+ply 235 25d25c25b25a 25d25c25b25a 1 ongoing
+ply 236 24y23y22y21y 24y23y22y21y 0 ongoing
+ply 237 12b23b 12b23b 1 ongoing
+ply 238 21y19w18v 21y19w18v 0 ongoing
+ply 239 23b21b 23b21b 0 ongoing
+ply 240 18v17w16x15y 18v17w16x15y 0 ongoing
+ply 241 21b5c 21b5c 1 ongoing
+ply 242 15y15w15x 15y15w15x 0 ongoing
+ply 243 5c19e 5c19e 1 ongoing
+ply 244 15x16w17v18u 15x17v18u 0 ongoing
+ply 245 19e20e 19e20e 1 ongoing
+ply 246 18u16u15u 18u16u15u 0 ongoing
+ply 247 20e21e 20e21e 1 ongoing
+ply 248 15u16v17w18x 15u16v18x 0 ongoing
+ply 249 21e22e 21e22e 1 ongoing
+ply 250 18x19w20v21u 18x20v21u 0 ongoing
+ply 251 22e23e 22e23e 0 ongoing
+ply 252 21u19s20t 21u19s20t 0 ongoing
+ply 253 25a25e 25a25e 0 ongoing
+ply 254 20t25y 20t25y 0 ongoing
+ply 255 25e25f25g25f 25e25g25f 1 ongoing
+ply 256 25y20y 25y20y 0 ongoing
+ply 257 23e13i 23e13i 1 ongoing
+ply 258 20y12y+ 20y12y+ 0 ongoing
+ply 259 13i13g 13i13g 1 ongoing
+ply 260 12y10y 12y10y 0 ongoing
+ply 261 13g3s 13g3s 1 ongoing
+ply 262 10y9x8x 10y9x8x 0 ongoing
+ply 263 3s8x 3s8x 1 ongoing
+ply 264 21s8u 21s8u 0 ongoing
+ply 265 8x5y 8x5y 1 ongoing
+ply 266 8u22t 8u22t 0 ongoing
+ply 267 1s1r 1s1r 1 ongoing
+ply 268 22t1r 22t1r 0 ongoing
+ply 269 5t4t 5t4t 1 ongoing
+ply 270 1r25f 1r25f 0 ongoing
+ply 271 4t3t 4t3t 1 ongoing
+ply 272 25f3t 25f3t 0 ongoing
+ply 273 6x5x 6x5x 1 ongoing
+ply 274 3t7w 3t7w 0 ongoing
+ply 275 5x5w 5x5w 1 ongoing
+ply 276 7w5w 7w5w 0 ongoing
+ply 277 6w6x 6w6x 1 ongoing
+ply 278 5w6x 5w6x 0 ongoing
+ply 279 7s7r 7s7r 1 ongoing
+ply 280 6x5u 6x5u 0 ongoing
+ply 281 7r7q 7r7q 1 ongoing
+ply 282 5u9u 5u9u 0 ongoing
+ply 283 7q7p 7q7p 1 ongoing
+ply 284 9u7p 9u7p 0 ongoing
+ply 285 8t9t 8t9t 1 ongoing
+ply 286 7p9t 7p9t 0 ongoing
+ply 287 12u11u 12u11u 1 ongoing
+ply 288 9t11u 9t11u 0 ongoing
+ply 289 10u10v 10u10v 1 ongoing
+ply 290 11u10v 11u10v 0 ongoing
+ply 291 10w9w 10w9w 1 ongoing
+ply 292 10v9w 10v9w 0 ongoing
+ply 293 12t11t 12t11t 1 ongoing
+ply 294 9w13t 9w13t 0 ongoing
+ply 295 11t10t 11t10t 1 ongoing
+ply 296 13t10t 13t10t 0 ongoing
+ply 297 15s15r 15s15r 1 ongoing
+ply 298 10t13s 10t13s 0 ongoing
+ply 299 15r15q 15r15q 1 ongoing
+ply 300 13s15q 13s15q 0 ongoing
+ply 301 15t14t 15t14t 1 ongoing
+ply 302 15q14t 15q14t 0 ongoing
+ply 303 19t19s 19t19s 1 ongoing
+ply 304 14t19s 14t19s 0 ongoing
+ply 305 19u19t 19u19t 1 ongoing
+ply 306 19s19t 19s19t 0 ongoing
+ply 307 20w20x 20w20x 1 ongoing
+ply 308 19t19x 19t19x 0 ongoing
+ply 309 20x20y 20x20y 1 ongoing
+ply 310 19x20y 19x20y 0 ongoing
+ply 311 23s23r 23s23r 1 ongoing
+ply 312 20y23r 20y23r 0 ongoing
+ply 313 24t23t 24t23t 1 ongoing
+ply 314 23r24u 23r24u 0 ongoing
+ply 315 23t22t 23t22t 1 ongoing
+ply 316 24u22t 24u22t 0 ongoing
+ply 317 25s25r 25s25r 1 ongoing
+ply 318 22t25t 22t25t 0 ongoing
+ply 319 25r25q 25r25q 1 ongoing
+ply 320 25t25q 25t25q 0 ongoing
+ply 321 7x6w 7x6w 1 ongoing
+ply 322 25q6w 25q6w 0 ongoing
+ply 323 8w7v 8w7v 1 ongoing
+ply 324 6w7v 6w7v 0 ongoing
+ply 325 5y1a 5y1a 1 ongoing
+ply 326 7v1a 7v1a 1 ongoing
+ply 327 13x12w 13x12w 0 ongoing
+ply 328 1a13m 1a13m 1 ongoing
+ply 329 12w11v 12w11v 0 ongoing
+ply 330 13m14m 13m14m 1 ongoing
+ply 331 11v10u 11v10u 0 ongoing
+ply 332 14m13m 14m13m 1 ongoing
+ply 333 10u9t 10u9t 0 ongoing
+ply 334 13m14m 13m14m 1 ongoing
+ply 335 9t8s 9t8s 0 ongoing
+ply 336 14m13m 14m13m 1 ongoing
+ply 337 8s7r 8s7r 0 ongoing
+ply 338 13m14m 13m14m 1 ongoing
+ply 339 7r6q 7r6q 0 ongoing
+ply 340 14m13m 14m13m 1 ongoing
+ply 341 6q5p 6q5p 0 ongoing
+ply 342 13m14m 13m14m 1 ongoing
+ply 343 5p4o 5p4o 0 ongoing
+ply 344 14m13m 14m13m 1 ongoing
+ply 345 4o3n 4o3n 0 ongoing
+ply 346 13m14m 13m14m 1 ongoing
+ply 347 3n2m 3n2m 0 ongoing
+ply 348 14m13m 14m13m 1 ongoing
+ply 349 2m1l 2m1l 0 ongoing
+ply 350 13m14m 13m14m 1 ongoing
+ply 351 1l1k 1l1k 0 ongoing
+ply 352 14m13m 14m13m 1 ongoing
+ply 353 1k1j 1k1j 0 ongoing
+ply 354 13m14m 13m14m 1 ongoing
+ply 355 1j1i 1j1i 0 ongoing
+ply 356 14m13m 14m13m 1 ongoing
+ply 357 1i1h 1i1h 0 ongoing
+ply 358 13m14m 13m14m 1 ongoing
+ply 359 1h1g 1h1g 0 ongoing
+ply 360 14m13m 14m13m 1 ongoing
+ply 361 1g1f 1g1f 0 ongoing
+ply 362 13m14m 13m14m 1 ongoing
+ply 363 1f1e 1f1e 0 ongoing
+ply 364 14m13m 14m13m 1 ongoing
+ply 365 1e1d 1e1d 0 ongoing
+ply 366 13m14m 13m14m 1 ongoing
+ply 367 1d1c 1d1c 0 ongoing
+ply 368 14m13m 14m13m 1 ongoing
+ply 369 1c1b 1c1b 0 ongoing
+ply 370 13m14m 13m14m 1 ongoing
+ply 371 1b1a 1b1a 0 ongoing
+ply 372 14m13m 14m13m 1 ongoing
+ply 373 4x5v 4x5v 0 ongoing
+ply 374 13m14m 13m14m 1 ongoing
+ply 375 5v4t 5v4t 0 ongoing
+ply 376 14m13m 14m13m 1 ongoing
+ply 377 4t5r 4t5r 0 ongoing
+ply 378 13m14m 13m14m 1 ongoing
+ply 379 5r4p 5r4p 0 ongoing
+ply 380 14m13m 14m13m 1 ongoing
+ply 381 4p5n 4p5n 0 ongoing
+ply 382 13m14m 13m14m 1 ongoing
+ply 383 5n4l 5n4l 0 ongoing
+ply 384 14m13m 14m13m 1 ongoing
+ply 385 4l5j 4l5j 0 ongoing
+ply 386 13m14m 13m14m 1 ongoing
+ply 387 5j4h 5j4h 0 ongoing
+ply 388 14m13m 14m13m 1 ongoing
+ply 389 4h3f 4h3f 0 ongoing
+ply 390 13m14m 13m14m 1 ongoing
+ply 391 3f2d 3f2d 0 ongoing
+ply 392 14m13m 14m13m 1 ongoing
+ply 393 2d1b 2d1b 0 ongoing
+ply 394 13m14m 13m14m 1 ongoing
+ply 395 7u6t 7u6t 0 ongoing
+ply 396 14m13m 14m13m 1 ongoing
+ply 397 6t5s 6t5s 0 ongoing
+ply 398 13m14m 13m14m 1 ongoing
+ply 399 5s4r 5s4r 0 ongoing
+ply 400 14m13m 14m13m 1 ongoing
+ply 401 4r3q 4r3q 0 ongoing
+ply 402 13m14m 13m14m 1 ongoing
+ply 403 3q2p 3q2p 0 ongoing
+ply 404 14m13m 14m13m 1 ongoing
+ply 405 2p2o 2p2o 0 ongoing
+ply 406 13m14m 13m14m 1 ongoing
+ply 407 2o2n 2o2n 0 ongoing
+ply 408 14m13m 14m13m 1 ongoing
+ply 409 2n2m 2n2m 0 ongoing
+ply 410 13m14m 13m14m 1 ongoing
+ply 411 2m2l 2m2l 0 ongoing
+ply 412 14m13m 14m13m 1 ongoing
+ply 413 2l2k 2l2k 0 ongoing
+ply 414 13m14m 13m14m 1 ongoing
+ply 415 2k2j 2k2j 0 ongoing
+ply 416 14m13m 14m13m 1 ongoing
+ply 417 2j2i 2j2i 0 ongoing
+ply 418 13m14m 13m14m 1 ongoing
+ply 419 2i2h 2i2h 0 ongoing
+ply 420 14m13m 14m13m 1 ongoing
+ply 421 2h2g 2h2g 0 ongoing
+ply 422 13m14m 13m14m 1 ongoing
+ply 423 2g2f 2g2f 0 ongoing
+ply 424 14m13m 14m13m 1 ongoing
+ply 425 2f2e 2f2e 0 ongoing
+ply 426 13m14m 13m14m 1 ongoing
+ply 427 2e2d 2e2d 0 ongoing
+ply 428 14m13m 14m13m 1 ongoing
+ply 429 2d2c 2d2c 0 ongoing
+ply 430 13m14m 13m14m 1 ongoing
+ply 431 2c2b 2c2b 0 ongoing
+ply 432 14m13m 14m13m 0 ongoing
+ply 433 2b2a 2b2a 0 ongoing
+ply 434 13m14m 13m14m 1 ongoing
+ply 435 2s2r 2s2r 0 ongoing
+ply 436 14m13m 14m13m 1 ongoing
+ply 437 2r2q 2r2q 0 ongoing
+ply 438 13m14m 13m14m 1 ongoing
+ply 439 2q2p 2q2p 0 ongoing
+ply 440 14m13m 14m13m 1 ongoing
+ply 441 2p2o 2p2o 0 ongoing
+ply 442 13m14m 13m14m 1 ongoing
+ply 443 2o2n 2o2n 0 ongoing
+ply 444 14m13m 14m13m 1 ongoing
+ply 445 2n2m 2n2m 0 ongoing
+ply 446 13m14m 13m14m 1 ongoing
+ply 447 2m2l 2m2l 0 ongoing
+ply 448 14m13m 14m13m 1 ongoing
+ply 449 2l2k 2l2k 0 ongoing
+ply 450 13m14m 13m14m 1 ongoing
+ply 451 2k2j 2k2j 0 ongoing
+ply 452 14m13m 14m13m 1 ongoing
+ply 453 2j2i 2j2i 0 ongoing
+ply 454 13m14m 13m14m 1 ongoing
+ply 455 2i2h 2i2h 0 ongoing
+ply 456 14m13m 14m13m 1 ongoing
+ply 457 2h2g 2h2g 0 ongoing
+ply 458 13m14m 13m14m 1 ongoing
+ply 459 2g2f 2g2f 0 ongoing
+ply 460 14m13m 14m13m 1 ongoing
+ply 461 2f2e 2f2e 0 ongoing
+ply 462 13m14m 13m14m 1 ongoing
+ply 463 2e2d 2e2d 0 ongoing
+ply 464 14m13m 14m13m 1 ongoing
+ply 465 2d2c 2d2c 0 ongoing
+ply 466 13m14m 13m14m 1 ongoing
+ply 467 2c2b 2c2b 0 ongoing
+ply 468 14m13m 14m13m 1 gote_wins no_legal_move
+final 23IRCP/23PAKN/25/25/25/25/25/25/25/25/25/25/12em12/25/25/25/25/25/25/25/25/25/25/25/25 b - 469
+end
+
+game move-limit
+title With a move limit of 5 the game is a draw after ply 5
+start cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/24ro/25/12CP12 w - 1
+limit 5
+status ongoing
+ply 1 1w2w 1w2w 0 ongoing
+ply 2 13y13x 13y13x 0 ongoing
+ply 3 2w1w 2w1w 0 ongoing
+ply 4 13x13y 13x13y 0 ongoing
+ply 5 1w2w 1w2w 0 draw move_limit
+final cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/23ro1/25/12CP12 b - 6
+end
+
+game move-limit-then-move
+title No move is accepted after the limit
+start cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/24ro/25/12CP12 w - 1
+limit 5
+status ongoing
+ply 1 1w2w 1w2w 0 ongoing
+ply 2 13y13x 13y13x 0 ongoing
+ply 3 2w1w 2w1w 0 ongoing
+ply 4 13x13y 13x13y 0 ongoing
+ply 5 1w2w 1w2w 0 draw move_limit
+ply 6 13y13x game_over
+final cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/23ro1/25/12CP12 b - 6
+end
+
+game move-limit-and-repetition
+title A limit of 12 and a fourth occurrence at ply 12: the repetition rule decides
+start cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/24ro/12CP12 w - 1
+limit 12
+status ongoing
+ply 1 1x1y 1x1y 1 ongoing
+ply 2 13y13x 13y13x 0 ongoing
+ply 3 1y1x 1y1x 1 ongoing
+ply 4 13x13y 13x13y 0 ongoing
+ply 5 1x1y 1x1y 1 ongoing
+ply 6 13y13x 13y13x 0 ongoing
+ply 7 1y1x 1y1x 1 ongoing
+ply 8 13x13y 13x13y 0 ongoing
+ply 9 1x1y 1x1y 1 ongoing
+ply 10 13y13x 13y13x 0 ongoing
+ply 11 1y1x 1y1x 1 ongoing
+ply 12 13x13y 13x13y 0 sente_wins perpetual_check
+final cp24/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/24ro/12CP12 w - 13
+end
+
+game move-limit-and-royal-capture
+title A limit of 1 and a capture of the last royal at ply 1: the capture decides
+start 25/25/20cp4/25/25/25/25/25/25/25/25/25/20LA4/25/25/25/25/25/25/25/25/25/25/25/CP24 b - 1
+limit 1
+status ongoing
+ply 1 5m5c+ 5m5c+ 0 sente_wins royals_captured
+final 25/25/20+LA4/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/25/CP24 w - 2
+end
