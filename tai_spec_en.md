@@ -1,6 +1,6 @@
-# Tai Shogi Provisional Specification v0.2 (English)
+# Tai Shogi Provisional Specification v0.3 (English)
 
-Date: 2026-12-28. Version 0.2 takes in the findings of the Lean 4 check of v0.1 (section 9.5). No rule of v0.1 is changed: the text now states the readings that the check had to choose. Companion files: `tai_pieces.json` (machine-readable piece data) and `tai_startpos.sfen` (initial position).
+Date: 2026-12-28. Version 0.3 takes in the findings of the two passes of the Lean 4 check, on v0.1 and on v0.2 (sections 9.5 and 9.6). No rule of v0.1 is changed: the text now states the readings that the check had to choose. Companion files: `tai_pieces.json` (machine-readable piece data) and `tai_startpos.sfen` (initial position).
 
 ## 1. Scope of this document
 
@@ -378,12 +378,12 @@ The Emperor `EM` can move to any square of the board in one move. Pieces between
 1. **Empty squares**: The Emperor may move to any empty square. There is no condition. It may move to a square where it can be captured.
 2. **Capture**: The Emperor may capture an enemy piece on any square, provided the Emperor could not be recaptured there by an enemy piece other than the enemy Emperor.
 3. **The test is made on the position after the capture**: Remove the Emperor from its start square, remove the captured piece, and place the Emperor on the destination. The capture is legal if and only if, in that position, no enemy piece other than the enemy Emperor has a move that captures the piece on the destination square. The test applies also when the captured piece is the enemy's last royal, although the game would end with the capture.
-4. **What counts as such a move**: Any move allowed by sections 3 and 5 that lands on the destination square at any landing. Repetition and the move limit are ignored in the test. (A later landing never adds anything: every square that a lion move or a line multi-step move reaches at a later landing, it also reaches as its only landing.)
+4. **What counts as such a move**: Any move allowed by sections 3 and 5 that lands on the destination square at any landing. Repetition and the move limit are ignored in the test. (A later landing never adds anything: every other square that a lion move or a line multi-step move reaches at a later landing, it also reaches as its only landing. The one exception is the piece's own start square, and the Emperor is never there.)
 5. **The enemy Emperor is ignored in the test**: An Emperor may capture a piece that only the enemy Emperor protects. It may capture the enemy Emperor itself when the test of rule 3 is passed.
 6. The Emperor cannot capture a friendly piece. It does not promote and does not convert (5.6).
 7. The Emperor's own square is not a destination: the Emperor cannot pass.
 
-The test never refers to the Emperor's own rule, because the enemy Emperor is excluded, so it is well defined. Because the board always has an empty square, a side with an Emperor always has a legal move.
+The test never refers to the Emperor's own rule, because the enemy Emperor is excluded, so it is well defined. In play the board always has an empty square (at most 354 pieces on 625 squares), so a side with an Emperor always has a legal move.
 
 Because the start square is empty in the tested position, a line through the start square counts. Example: Sente's Emperor on `1e`, a Gote Pawn on `1c` and a Gote Rook on `1g`. The Emperor cannot capture the Pawn, because after the capture the Rook attacks `1c` along the file. With the Rook on `2g` instead, the capture is legal.
 
@@ -396,7 +396,7 @@ Shogitter makes the test on the position before the move, with the Emperor still
 - This holds for every capturing piece, promoted or not, including the kinds that cannot promote, with the exceptions below. Conversion replaces promotion on that move. The converted piece keeps no record of what it was.
 - **Exceptions**: The royals (Emperor `EM`, Crown prince `CP` and `+DE`) do not convert and stay as they are. The Drunk elephant `DE` does not convert either: it promotes to Crown prince as on any capture.
 - The piece converts after the move is finished, like a promotion.
-- If one move captures more than one of these four pieces, the one captured last decides. The order of capture is the order of the landings, and a piece is captured at the first landing on its square. The landing sequences `1 2 1` and `2 1` of 5.2 can therefore give different results when the two squares hold a Deva and a Dark spirit.
+- If one move captures more than one of these four pieces, the one captured last decides. The order of capture is the order of the landings, and a piece is captured at the first landing on its square. The landing sequences `1 2 1` and `2 1` of 5.2 can therefore give different results. This happens exactly when one of the two squares holds a Deva or a Teaching king, the other a Dark spirit or a Buddhist spirit, and the moving piece is not a royal or a Drunk elephant. In no other case does the order of capture matter.
 - The first two bullets apply to the Deva and the Dark spirit as capturing pieces too. A Deva that captures a Dark spirit or a Buddhist spirit becomes a Buddhist spirit, and a Dark spirit that captures a Deva or a Teaching king becomes a Teaching king.
 - A Deva that captures a piece other than these four promotes to Teaching king, and a Dark spirit to Buddhist spirit, by the ordinary rule of section 4.
 - A Teaching king that captures a Deva or a Teaching king stays a Teaching king, and a Buddhist spirit that captures a Dark spirit or a Buddhist spirit stays a Buddhist spirit. The kind does not change, and the move is written without `+` (7.5).
@@ -416,7 +416,7 @@ The side that captures all of the opponent's royals wins.
 - **Check**: A player may leave a check unanswered and may move a royal to a square where it can be captured. Checkmate is not an end condition in the rules.
 - **No legal move**: The side to move loses. Such a position can arise in play, but only for a side without an Emperor.
 - **Passing**: There is no separate pass move. A lion move or a line multi-step move that returns to its starting square without capturing has the effect of a pass.
-- **Move limit**: A game that reaches the move limit is a draw. The limit counts plies, that is moves by either side in total, from the start of the game. Its value is not fixed yet and will be set from random-play experiments in the next step of the project.
+- **Move limit**: A game that reaches the move limit is a draw. The limit counts plies, that is moves by either side in total, from the start of the game. A game set up from an SFEN starts there: the move number of the SFEN plays no part. The value of the limit is not fixed yet and will be set from random-play experiments in the next step of the project.
 - **Order of the end conditions**: A side without royals has lost. Otherwise the repetition rule is applied. Otherwise a side to move without a legal move loses. Otherwise, if the move limit has been reached, the game is a draw. A game that ends by another rule on the move that reaches the limit ends by that rule.
 
 All sources agree that the game is won by capturing the Emperor and the Crown prince.
@@ -429,7 +429,7 @@ Positions are compared exactly, by the SFEN board field and the side to move, an
 
 A side is in check when the opponent could capture all of that side's royals with its next single move. With one royal, this is the state in which that royal can be captured. With two or more royals, it is check only if all of them can be captured in one move. Only pieces with the lion move or a line multi-step move can capture more than one piece in a move.
 
-A capture by the Emperor counts when rule 5.5 allows it. A side whose only royal is unprotected is therefore in check for as long as the opponent has an Emperor, whatever the opponent moves, and both sides can be in check at once.
+A capture by the Emperor counts when rule 5.5 allows it. A side whose only royal the opponent's Emperor may capture under 5.5 is in check. While that lasts, every move of the opponent gives check, whatever piece it moves. Check is determined anew in every position: a move of either side can give the royal a protector or take one away. Both sides can be in check at once.
 
 This is the rule of the Taikyoku shogi project. No source gives a repetition rule for Tai shogi.
 
@@ -454,7 +454,7 @@ The format of `jh85/daishogi` and `jh85/taikyokushogi2` (two-letter codes, four 
 - **Side to move**: `b` is Sente and `w` is Gote.
 - **Third field**: Always `-`, because the special lion rules are not used.
 - **Move number**: For information only.
-- A reader requires exactly four fields and ignores the content of the third field and of the move number.
+- The fields are separated by single spaces. A reader requires exactly four fields and ignores the content of the third field and of the move number.
 
 ### 7.2 Codes
 
@@ -470,7 +470,7 @@ English names are those of `jh85/taikyokushogi2`, and those of `jh85/makadaishog
 - A promoted piece has a separate notation for each origin. A Gold general promoted from a Pawn is `+PA` and one promoted from a Rook is `+RO`. The move is the same.
 - A Teaching king is always `+DV` and a Buddhist spirit is always `+DS`, whether it arose by promotion or by conversion.
 - `+DE` is the Crown prince promoted from a Drunk elephant. It is a royal, as `CP` is.
-- A `+` on any of the 5 kinds that cannot promote (section 4) is an error.
+- A `+` on any of the 5 kinds that cannot promote (section 4) is an error. Under the English Wikipedia option it is 57 kinds (section 4).
 - A position in which either side has no royal is an error (see 7.5 for the final position of a finished game).
 - A run of empty squares written with a leading zero is an error.
 - Other positions that cannot arise in play are accepted by the reader. A separate validator may reject them.
@@ -491,7 +491,7 @@ A script confirmed that Gote's ranks are Sente's ranks rotated by 180 degrees, t
 | `<from><landing squares…>` | The lion move and the line multi-step move. The squares landed on are listed in order. When the piece returns to its starting square, that square is written last | `13t13s13t` |
 | Trailing `+` | The moving piece changes kind at the end of the move, by promotion or by conversion | `13j13i+` |
 
-The examples only show the form. Promotion and conversion are compulsory, so the `+` is determined by the rest of the move: a generator writes it exactly when the piece after the move is not the piece before it, and a reader rejects a string whose `+` does not match. A capture that leaves the piece as it was has no `+`: a Teaching king that captures a Deva, for example, or any capture by a piece that cannot promote. A hook move does not record its corner, because different paths to the same square give the same result.
+The examples only show the form. Promotion and conversion are compulsory, so the `+` is determined by the rest of the move: a generator writes it exactly when the piece after the move is not the piece before it, and a reader rejects a string whose `+` does not match. A capture that leaves the piece as it was has no `+`: a Teaching king that captures a Deva, for example, or a Dragon king that captures a Pawn. A piece that cannot promote still converts (5.6), and that move has a `+`: a Dragon horse that captures a Dark spirit becomes a Buddhist spirit. A hook move does not record its corner, because different paths to the same square give the same result.
 
 Different landing sequences can give the same result. Two moves are the same move when they lead to the same position (the board and the side to move). A move generator lists each move once, written with its canonical string: the fewest landings, and among those the string that comes first in ASCII order. A reader accepts every valid string for the move. Move counts (perft) count moves in this sense.
 
@@ -553,9 +553,9 @@ An implementation that is compared with Shogitter's engine move by move (perft) 
 
 **The `+` of a capture that does not change the kind.** Here a Teaching king that captures a Deva or a Teaching king, and a Buddhist spirit that captures a Dark spirit or a Buddhist spirit, move without `+`. Shogitter sets its promotion flag on these moves.
 
-**Counting moves.** Shogitter lists one move per path and does not merge moves with the same result. In the initial position it lists 307 moves, which lead to 304 different positions. Its documentation gives 92,676 for depth 2; counting different positions from its own move lists gives 92,675, the value of this specification. The one extra was not traced.
+**Counting moves.** Shogitter counts by path and does not merge moves with the same result. Its perft command gives 307 and 94,508 at depths 1 and 2, where this specification has 304 and 92,675 moves. Counted by path, this specification gives 307 and 94,508 too, and the different positions behind Shogitter's move lists number 304 and 92,675. The figures 304 and 92,676 in the engine's documentation come from a reference file that is not in its repository, and the engine at this commit does not reproduce them.
 
-In the initial position none of these points changes the list of legal moves: the six pieces above have the same legal moves under both definitions there, and the Emperor has no capture. The count of 304 moves therefore holds for both.
+In the initial position none of the points above that concern rules changes the positions reachable in one move: the six pieces have the same moves under both definitions there, and the Emperor has no capture. Both give 304 positions.
 
 The Lean check compared the engine with this specification on 5,815 positions of 12 games (1,441,754 moves). With the piece moves and the Emperor's test switched to Shogitter's side, no difference was left. The lion rules were not exercised in those games.
 
@@ -613,7 +613,7 @@ Shogitter's Emperor rule (the test on the position before the move) was first re
 
 ### 9.3 Properties to check in Lean
 
-All twelve hold for v0.1 (report of 2026-12-28). Eight are proved in general, among them the Emperor property; the others are finite facts decided by evaluation. A position with no legal move can occur: a game of 468 plies from the initial position reaches one.
+All twelve hold for v0.1 and for v0.2 (reports of 2026-12-28). Eight are proved in general, among them the Emperor property; the others are finite facts decided by evaluation. A position with no legal move can occur: a game of 468 plies from the initial position reaches one.
 
 - The initial setup has 25 squares in every rank and 177 pieces per side, and Gote's setup is Sente's rotated by 180 degrees.
 - The 93 codes are unique, and each `+XX` notation determines exactly one piece.
@@ -659,3 +659,20 @@ The check of v0.1 found no contradiction, 5 gaps (G), 5 mismatches between docum
 | W6 | Digits in the SFEN | Digits that follow each other are one number | 7.1 |
 | W7 | Third field and move number | A reader ignores both | 7.1 |
 | W8 | Shogitter's Emperor rule not confirmed by running | Confirmed | 8.2, 9.2 |
+
+### 9.6 Decisions after the second pass (2026-12-28)
+
+The check of v0.2 confirmed that all 18 findings of the first pass were settled. In the text that v0.2 had added it found 1 contradiction (C), 1 mismatch (M) and 8 wording points (W). The model of the check needed no change, and no expected value of its test data changed.
+
+| # | Point | Decision | Where |
+| --- | --- | --- | --- |
+| C1 | The example "any capture by a piece that cannot promote" has no `+` contradicted 5.6 | The example was wrong. A piece that cannot promote still converts, and that move has a `+` | 7.5 |
+| M6 | `shogitter_move_text` was `null` in `kinds` and absent in `promoted_only` | `null` in both where there is no departure | JSON |
+| W9 | "In check for as long as the opponent has an Emperor" was too strong | Check is determined anew in every position | 6 |
+| W10 | The counts of 8.2 | Stated by path and by position; the figures of Shogitter's documentation are not reproduced by its engine | 8.2 |
+| W11 | "The board always has an empty square" | True in play; said so | 5.5 |
+| W12 | Move limit and the move number of an SFEN | The limit counts the plies of the game; the move number of a starting SFEN plays no part | 6 |
+| W13 | Separator of the SFEN fields | Single spaces | 7.1 |
+| W14 | "Every square … at a later landing" | Every other square; the start square is the exception | 5.5 |
+| W15 | When the order of capture matters | Stated exactly | 5.6 |
+| W16 | 7.3 did not mention the 57 kinds of the option | Added | 7.3 |

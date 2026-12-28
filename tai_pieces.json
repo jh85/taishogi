@@ -1472,7 +1472,8 @@
     "+GO"
    ],
    "move_text": "F* B* L* R* FL* FR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "教王",
@@ -1481,7 +1482,8 @@
     "+DV"
    ],
    "move_text": "F* B* L* R* FL* FR* BL* BR* ; F&3 B&3 L&3 R&3 FL&3 FR&3 BL&3 BR&3",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "法性",
@@ -1490,7 +1492,8 @@
     "+DS"
    ],
    "move_text": "F* B* L* R* FL* FR* BL* BR* ; lion",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔銀",
@@ -1499,7 +1502,8 @@
     "+SI"
    ],
    "move_text": "F* FL* FR* BL* BR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔猫",
@@ -1508,7 +1512,8 @@
     "+CS"
    ],
    "move_text": "FL* FR* BL* BR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔熊",
@@ -1517,7 +1522,8 @@
     "+BB"
    ],
    "move_text": "L* R* BL* BR* ; FL~ FR~",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "山母",
@@ -1527,7 +1533,8 @@
     "+OM"
    ],
    "move_text": "F1 B* FL* FR* BL* BR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔虎",
@@ -1536,7 +1543,8 @@
     "+BT"
    ],
    "move_text": "B* L* R* FL* FR* BL* BR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔豹",
@@ -1545,7 +1553,8 @@
     "+FL"
    ],
    "move_text": "F* B* FL* FR* BL* BR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "仙鶴",
@@ -1554,7 +1563,8 @@
     "+CC"
    ],
    "move_text": "F* B1 FL* FR* BL* BR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "大龍",
@@ -1563,7 +1573,8 @@
     "+KR"
    ],
    "move_text": "F2 B2 L* R* FL3 FR3 BL3 BR3",
-   "also_initial_kind": true
+   "also_initial_kind": true,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奮迅",
@@ -1582,7 +1593,8 @@
     "+NB"
    ],
    "move_text": "F2 B2 L2 R2 FL* FR* BL2 BR2",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔土",
@@ -1591,7 +1603,8 @@
     "+EA"
    ],
    "move_text": "F* B*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔石",
@@ -1600,7 +1613,8 @@
     "+ST"
    ],
    "move_text": "FL* FR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔瓦",
@@ -1609,7 +1623,8 @@
     "+TI"
    ],
    "move_text": "B* FL* FR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔鉄",
@@ -1618,7 +1633,8 @@
     "+IR"
    ],
    "move_text": "F* FL* FR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔銅",
@@ -1627,7 +1643,8 @@
     "+CO"
    ],
    "move_text": "F* B* FL* FR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "蝙蝠",
@@ -1636,7 +1653,8 @@
     "+OR"
    ],
    "move_text": "F* BL* BR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔蛇",
@@ -1645,7 +1663,8 @@
     "+CL"
    ],
    "move_text": "F* B* BL* BR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔龍",
@@ -1654,7 +1673,8 @@
     "+RD"
    ],
    "move_text": "F* B* L* R* BL* BR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "方行",
@@ -1663,7 +1683,8 @@
     "+PS"
    ],
    "move_text": "F* B* L* R* FL1 FR1",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔猪",
@@ -1672,7 +1693,8 @@
     "+AB"
    ],
    "move_text": "L* R* FL* FR* BL* BR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔狼",
@@ -1681,7 +1703,8 @@
     "+EW"
    ],
    "move_text": "F* L* R* FL* FR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "大象",
@@ -1690,7 +1713,8 @@
     "+LD"
    ],
    "move_text": "F* B* L* R* FL2 FR2 BL* BR*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   },
   {
    "kanji": "奔人",
@@ -1699,7 +1723,8 @@
     "+GB"
    ],
    "move_text": "F* B*",
-   "also_initial_kind": false
+   "also_initial_kind": false,
+   "shogitter_move_text": null
   }
  ],
  "promotion_option_en_wikipedia": {
@@ -2239,8 +2264,8 @@
   "directions": "F B L R FL FR BL BR as seen by the owner; Gote pieces are rotated 180 degrees",
   "move_text": "F3 = up to 3 squares, F* = unlimited, F!2 = leap to the 2nd square, !(x,y) = leap right x / forward y, F~ = slide jumping over any number of pieces, F^ = hook move, F&2 / F&3 = line multi-step move (spec 5.2), lion = lion move, emperor = Emperor move (spec 5.5)",
   "sfen": "ranks a..y; files 25..1; two-letter codes; + marks a promoted piece by the code it had before promotion; a converted piece is +DV or +DS whatever it was",
-  "shogitter_move_text": "present, in kinds and in promoted_only, only where this specification departs from the Shogitter reference engine",
-  "version": "0.2 (2026-12-28), with tai_spec_en.md v0.2",
+  "shogitter_move_text": "in kinds and in promoted_only: the move string of the Shogitter reference engine where this specification departs from it, null elsewhere",
+  "version": "0.3 (2026-12-28), with tai_spec_en.md v0.3",
   "board": "square -> code for a Sente piece, gote:code for a Gote piece; only occupied squares are listed",
   "promoted_only": "also_initial_kind is true for the Great dragon promoted from a Kirin (+KR): it has the name and kanji of the initial kind GD but a different move",
   "kanji": "the kanji of DH, DK and DE follow jh85/taikyokushogi2 (龍馬, 龍王, 酔象); other sources write 竜馬, 竜王, 醉象"
