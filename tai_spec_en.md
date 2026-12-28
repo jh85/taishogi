@@ -1,6 +1,6 @@
-# Tai Shogi Provisional Specification v0.3 (English)
+# Tai Shogi Provisional Specification v0.4 (English)
 
-Date: 2026-12-28. Version 0.3 takes in the findings of the two passes of the Lean 4 check, on v0.1 and on v0.2 (sections 9.5 and 9.6). No rule of v0.1 is changed: the text now states the readings that the check had to choose. Companion files: `tai_pieces.json` (machine-readable piece data) and `tai_startpos.sfen` (initial position).
+Date: 2026-12-28. Version 0.4 takes in the findings of the two passes of the Lean 4 check, on v0.1 and on v0.2 (sections 9.5 and 9.6), and the results of the engine step (section 9.7). No rule of v0.1 is changed. The text now states the readings that the check had to choose, and v0.4 sets the move limit, which earlier versions left open, at 10,000 plies. Companion files: `tai_pieces.json` (machine-readable piece data) and `tai_startpos.sfen` (initial position).
 
 ## 1. Scope of this document
 
@@ -309,6 +309,7 @@ The default table and this option give the same result for these 36 kinds except
 Under the option:
 
 - A `+` on any of the 57 kinds that do not promote there is an error for a reader. Only 36 kinds have a `+XX` notation; `+DV` and `+DS` are among them.
+- Of the 26 promoted forms of 3.2, 17 never occur: only the Teaching king, Buddhist spirit, Fragrant elephant, Furious fiend, Great dragon (`+KR`), Great elephant, Mountain witch, Square mover and Wizard stork remain. The Free bear is not among them, so no piece has the flying slide (5.4) under the option.
 - Conversion (5.6) applies to every piece exactly as under the default table. A Pawn that captures a Deva becomes `+DV`, and its move is written with `+`.
 - The royals are the same three notations: `EM`, `CP` and `+DE`.
 - `+OR` is the only notation whose meaning depends on the table: a Bat by default, a Wizard stork under the option.
@@ -383,7 +384,7 @@ The Emperor `EM` can move to any square of the board in one move. Pieces between
 6. The Emperor cannot capture a friendly piece. It does not promote and does not convert (5.6).
 7. The Emperor's own square is not a destination: the Emperor cannot pass.
 
-The test never refers to the Emperor's own rule, because the enemy Emperor is excluded, so it is well defined. In play the board always has an empty square (at most 354 pieces on 625 squares), so a side with an Emperor always has a legal move.
+The test never refers to the Emperor's own rule, because the enemy Emperor is excluded, so it is well defined. In a game from the initial position the board always has an empty square (at most 354 pieces on 625 squares), so a side with an Emperor always has a legal move. A game set up from an SFEN with a full board is the one exception: there a side with an Emperor can be without a legal move, and it loses by the rule of section 6.
 
 Because the start square is empty in the tested position, a line through the start square counts. Example: Sente's Emperor on `1e`, a Gote Pawn on `1c` and a Gote Rook on `1g`. The Emperor cannot capture the Pawn, because after the capture the Rook attacks `1c` along the file. With the Rook on `2g` instead, the capture is legal.
 
@@ -414,9 +415,9 @@ The side that captures all of the opponent's royals wins.
 - **Royals**: Three pieces are royals: the Emperor `EM`, the Crown prince `CP` and the Crown prince promoted from a Drunk elephant `+DE`. Each side starts with two royals and can have at most three.
 - **End of the game**: The side that has lost all its royals loses. The game ends the moment the last royal is captured, and the rest of a multi-landing move is not played. The move is recorded with the landings actually made, and a string that goes on after that capture is not a valid move. The piece that made the capture promotes or converts as after any other move.
 - **Check**: A player may leave a check unanswered and may move a royal to a square where it can be captured. Checkmate is not an end condition in the rules.
-- **No legal move**: The side to move loses. Such a position can arise in play, but only for a side without an Emperor.
+- **No legal move**: The side to move loses. Such a position can arise in a game from the initial position, but only for a side without an Emperor (5.5).
 - **Passing**: There is no separate pass move. A lion move or a line multi-step move that returns to its starting square without capturing has the effect of a pass.
-- **Move limit**: A game that reaches the move limit is a draw. The limit counts plies, that is moves by either side in total, from the start of the game. A game set up from an SFEN starts there: the move number of the SFEN plays no part. The value of the limit is not fixed yet and will be set from random-play experiments in the next step of the project.
+- **Move limit**: A game that reaches the move limit is a draw. The limit counts plies, that is moves by either side in total, from the start of the game. A game set up from an SFEN starts there: the move number of the SFEN plays no part. The limit is 10,000 plies. It was set from random-play experiments (section 9.7).
 - **Order of the end conditions**: A side without royals has lost. Otherwise the repetition rule is applied. Otherwise a side to move without a legal move loses. Otherwise, if the move limit has been reached, the game is a draw. A game that ends by another rule on the move that reaches the limit ends by that rule.
 
 All sources agree that the game is won by capturing the Emperor and the Crown prince.
@@ -491,7 +492,7 @@ A script confirmed that Gote's ranks are Sente's ranks rotated by 180 degrees, t
 | `<from><landing squares…>` | The lion move and the line multi-step move. The squares landed on are listed in order. When the piece returns to its starting square, that square is written last | `13t13s13t` |
 | Trailing `+` | The moving piece changes kind at the end of the move, by promotion or by conversion | `13j13i+` |
 
-The examples only show the form. Promotion and conversion are compulsory, so the `+` is determined by the rest of the move: a generator writes it exactly when the piece after the move is not the piece before it, and a reader rejects a string whose `+` does not match. A capture that leaves the piece as it was has no `+`: a Teaching king that captures a Deva, for example, or a Dragon king that captures a Pawn. A piece that cannot promote still converts (5.6), and that move has a `+`: a Dragon horse that captures a Dark spirit becomes a Buddhist spirit. A hook move does not record its corner, because different paths to the same square give the same result.
+The examples only show the form. Promotion and conversion are compulsory, so the `+` is determined by the rest of the move: a generator writes it exactly when the piece after the move is not the piece before it, and a reader rejects a string whose `+` does not match. A capture that leaves the piece as it was has no `+`: a Teaching king that captures a Deva, for example, or a Dragon king that captures a Pawn. A piece that cannot promote still converts unless it is a royal (5.6), and that move has a `+`: a Dragon horse that captures a Dark spirit becomes a Buddhist spirit. A hook move does not record its corner, because different paths to the same square give the same result.
 
 Different landing sequences can give the same result. Two moves are the same move when they lead to the same position (the board and the side to move). A move generator lists each move once, written with its canonical string: the fewest landings, and among those the string that comes first in ASCII order. A reader accepts every valid string for the move. Move counts (perft) count moves in this sense.
 
@@ -502,7 +503,9 @@ The following conventions are taken over from the Taikyoku shogi project, where 
 - **Perft**: perft(p, 0) = 1. For d ≥ 1, perft(p, d) is 0 if either side has no royal, and otherwise the sum of perft over the positions after each legal move. A position without a legal move counts 0. Repetition and the move limit are ignored.
 - **Final position**: The rule of 7.3 that a position needs a royal on each side is a rule for readers. The position after the capture of the last royal is outside it; a game record may show it, and a reader may refuse it.
 
-Perft of the initial position is 304, 92,675 and 28,481,873 at depths 1 to 3. The Lean model and an independent Python implementation agree on these counts below every first move.
+Perft of the initial position is 304, 92,675 and 28,481,873 at depths 1 to 3, under both promotion tables. The Lean model and an independent Python implementation agree on these counts below every first move.
+
+Depth 4 is the first depth at which the two promotion tables differ: the C++ engine gives 8,756,798,986 under the default table and 8,756,794,560 under the English Wikipedia option. The difference of 4,426 lies below 25 first moves, all of them moves of the Emperor. The Lean model has confirmed the counts of depth 4 below 58 of the 304 first moves under each table, among them all 25 where the tables differ. The other first moves are still to be checked by Lean.
 
 ## 8. Decisions and differences between sources
 
@@ -519,7 +522,7 @@ Perft of the initial position is 304, 92,675 and 28,481,873 at depths 1 to 3. Th
 | Deva and Dark spirit | The capturing piece converts (5.6) |
 | Winning | Capture all royals (Emperor and Crown prince) |
 | Repetition | Fourth occurrence of a position, compared exactly |
-| Move limit | To be set from random-play experiments |
+| Move limit | 10,000 plies, set from random-play experiments (decided 2026-12-28, section 9.7) |
 | Crown prince | Does not promote |
 
 ### 8.2 Differences from Shogitter
@@ -592,7 +595,7 @@ SRZ gives different moves for most pieces in its Tai shogi chapter. Neither Wiki
 
 ### 9.1 Points to confirm
 
-These points were filled in while writing this document and were not among the decisions of 8.1. The Lean check found each of them precise enough to implement and free of conflict with the rest of the text, except the move limit, whose value is still open.
+These points were filled in while writing this document and were not among the decisions of 8.1. The Lean check found each of them precise enough to implement and free of conflict with the rest of the text. The value of the move limit was open at that time and was set after the engine step (9.7).
 
 1. **Poisonous serpent**: `F!2 BL!2 BR!2` is a leap that cannot stop on the first square, as in English Wikipedia. The Edo wording could also be read as a move of up to 2 squares that may pass over a piece.
 2. **Perpetual check**: The clause that the side giving perpetual check loses, and the definition of check for several royals, were taken over from the Taikyoku shogi project together with the fourfold-repetition rule.
@@ -601,7 +604,7 @@ These points were filled in while writing this document and were not among the d
 5. **Notation**: A converted piece is written `+DV` or `+DS`, and the `+` of a move marks both promotion and conversion.
 6. **Codes**: `EM` and `HD` are new.
 7. **Line multi-step move**: The sequences `1 3` and `2 1`, and jumping over enemy pieces, come from Shogitter and are not in the Japanese Wikipedia description of the Lion dog.
-8. **Move limit**: The unit and the order against the other end conditions are in section 6. The value is not set.
+8. **Move limit**: The unit and the order against the other end conditions are in section 6. The value is 10,000 plies (9.7).
 
 ### 9.2 Sources not read
 
@@ -613,7 +616,7 @@ Shogitter's Emperor rule (the test on the position before the move) was first re
 
 ### 9.3 Properties to check in Lean
 
-All twelve hold for v0.1 and for v0.2 (reports of 2026-12-28). Eight are proved in general, among them the Emperor property; the others are finite facts decided by evaluation. A position with no legal move can occur: a game of 468 plies from the initial position reaches one.
+All twelve hold for v0.1, v0.2 and v0.3 (reports of 2026-12-28). Eight are proved in general, among them the Emperor property; the others are finite facts decided by evaluation. A position with no legal move can occur: a game of 468 plies from the initial position reaches one.
 
 - The initial setup has 25 squares in every rank and 177 pieces per side, and Gote's setup is Sente's rotated by 180 degrees.
 - The 93 codes are unique, and each `+XX` notation determines exactly one piece.
@@ -666,7 +669,7 @@ The check of v0.2 confirmed that all 18 findings of the first pass were settled.
 
 | # | Point | Decision | Where |
 | --- | --- | --- | --- |
-| C1 | The example "any capture by a piece that cannot promote" has no `+` contradicted 5.6 | The example was wrong. A piece that cannot promote still converts, and that move has a `+` | 7.5 |
+| C1 | The example "any capture by a piece that cannot promote" has no `+` contradicted 5.6 | The example was wrong. A piece that cannot promote still converts unless it is a royal, and that move has a `+` | 7.5 |
 | M6 | `shogitter_move_text` was `null` in `kinds` and absent in `promoted_only` | `null` in both where there is no departure | JSON |
 | W9 | "In check for as long as the opponent has an Emperor" was too strong | Check is determined anew in every position | 6 |
 | W10 | The counts of 8.2 | Stated by path and by position; the figures of Shogitter's documentation are not reproduced by its engine | 8.2 |
@@ -676,3 +679,29 @@ The check of v0.2 confirmed that all 18 findings of the first pass were settled.
 | W14 | "Every square … at a later landing" | Every other square; the start square is the exception | 5.5 |
 | W15 | When the order of capture matters | Stated exactly | 5.6 |
 | W16 | 7.3 did not mention the 57 kinds of the option | Added | 7.3 |
+
+### 9.7 Results of the engine step and decisions (2026-12-28)
+
+A C++ engine was written from v0.3: legal move generator, game state, a mate checker for a win in 1 and a win in 3, and a random player. It gives the same output as the Lean model on all of the test data, on 108,920 positions sampled from random games (39.7 million moves) and on 172 replayed games (387,639 plies), under both promotion tables. No disagreement was found.
+
+**Game length.** Random player against random player from the initial position, 2,320,000 games with a limit of 1,000,000 plies, which no game reached. The player takes a win in 1 or a win in 3 when there is one and a uniformly random legal move otherwise. With the flag it avoids moves after which the opponent has a win in 1.
+
+| Promotion table | Flag | Games | Median | Mean | 99th percentile | Longest | Draws by repetition |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Default | no | 800,000 | 1,520 | 1,613 | 3,611 | 7,200 | 0 |
+| Default | yes | 360,000 | 3,244 | 3,257 | 5,937 | 378,013 | 176 |
+| English Wikipedia | no | 800,000 | 1,376 | 1,448 | 3,127 | 5,906 | 0 |
+| English Wikipedia | yes | 360,000 | 2,757 | 2,810 | 5,208 | 320,563 | 89 |
+
+Every game that was not a draw by repetition ended by the capture of all royals, and Sente won 49.97 to 50.10 % of the games. Under the default table 47 % of the captures change the capturing piece, mostly into a Gold general; under the option 16 % do. Games under the option are 10 % shorter without the flag and 14 % shorter with it, and 7 to 15 more pieces are left on the board at the end.
+
+| # | Point | Decision | Where |
+| --- | --- | --- | --- |
+| L1 | Value of the move limit | 10,000 plies, for both promotion tables. It cuts none of the 1,600,000 games without the flag. With the flag it cuts 25 and 32 decided games of 360,000 (0.007 % and 0.009 %), and the 265 games that ended as draws by repetition, which are draws either way | 6 |
+| W17 | "A piece that cannot promote still converts" was wider than the rule: royals never convert | "Unless it is a royal" added | 7.5 |
+| P4 | Perft at depth 4 | Given for both tables; Lean has confirmed a part and is to confirm the rest | 7.5 |
+| R1 | "The moving piece is not a royal or a Drunk elephant" in 5.6 is true but never applies: none of them captures two pieces in one move | The sentence stays | 5.6 |
+| R2 | "In play the board always has an empty square" does not cover a game set up from an SFEN with a full board | "In a game from the initial position", and the exception is named | 5.5 |
+| R3 | Under the option 17 of the 26 promoted forms never occur, the Free bear among them | Said in the list under the option | 4 |
+
+The setting of the promotion table is chosen at run time in the engine. Measured against a table fixed at compile time it costs nothing (perft at depth 3: 0.429 s against 0.431 s).
