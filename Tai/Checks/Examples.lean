@@ -495,7 +495,7 @@ theorem sfen_reader :
     ∧ sfenOk ("12cp12/" ++ emptyRanks 23 ++ "/12CP12 x - 1") = false := by native_decide
 
 /-- What the text does not settle and the model accepts (REPORT.md, readings):
-a third field other than `-`, any move number, a missing move number. -/
+a third field other than `-`, and any move number. -/
 theorem sfen_reader_lenient :
     sfenOk ("12cp12/" ++ emptyRanks 23 ++ "/12CP12 b 5e 1") = true
     ∧ sfenOk ("12cp12/" ++ emptyRanks 23 ++ "/12CP12 w - 999") = true := by native_decide
