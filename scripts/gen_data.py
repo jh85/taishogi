@@ -161,7 +161,8 @@ KIND_KEYS = {"sfen", "kanji", "name", "count", "move_text", "promotes_to", "roya
              "shogitter_move_text"}
 PROMO_KEYS = {"kanji", "name", "same_move_as", "notation"}
 ONLY_KEYS = {"kanji", "name", "written_as", "move_text", "also_initial_kind", "shogitter_move_text"}
-TOP_KEYS = {"kinds", "promoted_only", "promotion_option_en_wikipedia", "startpos", "board", "special", "notes"}
+TOP_KEYS = {"kinds", "promoted_only", "promotion_option_en_wikipedia", "startpos", "board", "special", "notes",
+            "move_limit_plies"}
 
 
 def gen_pieces(data):
@@ -315,6 +316,11 @@ def gen_pieces(data):
     out.append("/-- `notes`, as written (key, value). -/")
     out.append("def notesRaw : List (String × String) := %s\n"
                % lst(data["notes"].items(), lambda e: "(%s, %s)" % (s(e[0]), s(e[1]))))
+    limit = data["move_limit_plies"]
+    if type(limit) is not int or limit <= 0:
+        die("move_limit_plies: expected a positive integer, found %r" % (limit,))
+    out.append("/-- `move_limit_plies` (v0.4): the move limit of §6, in plies. -/")
+    out.append("def moveLimitPlies : Nat := %d\n" % limit)
     out.append("end Tai.Gen")
     return "\n".join(out) + "\n", n_init, n_only
 
@@ -575,7 +581,8 @@ def gen_specdoc(md):
     out.append("def optionRoyals : List String := %s\n" % lst(re.findall(r"`(\+?[A-Z]{2})`", m.group(1))))
 
     # --- section 7.5: perft
-    m = one(r"Perft of the initial position is ([\d,]+), ([\d,]+) and ([\d,]+) at depths 1 to 3\.", "section 7.5, perft")
+    m = one(r"Perft of the initial position is ([\d,]+), ([\d,]+) and ([\d,]+) at depths 1 to 3, "
+            r"under both promotion tables\.", "section 7.5, perft")
     out.append("/-- §7.5: perft of the initial position at depths 1 to 3, as stated. -/")
     out.append("def perftStated : List Nat := %s\n" % lst([num(x) for x in m.groups()], nat))
 
@@ -602,7 +609,7 @@ def gen_specdoc(md):
 
     # --- section 9.3: the sentence on the status
     sec93t = " ".join(sec93)
-    m = one(r"All (\w+) hold for v0\.1 and for v0\.2 .*?\. (\w+) are proved in general.*?a game of (\d+) plies",
+    m = one(r"All (\w+) hold for v0\.1, v0\.2 and v0\.3 .*?\. (\w+) are proved in general.*?a game of (\d+) plies",
             "section 9.3, status", sec93t)
     words = {"Eight": 8, "twelve": 12}
     if m.group(1) not in words or m.group(2) not in words:
@@ -626,7 +633,7 @@ def gen_specdoc(md):
 
     # ---------------------------------------------------------- added in v0.3
     # --- section 9.6: the decisions after the second pass
-    sec96 = section(lines, r"^### 9\.6 ", r"^## ")
+    sec96 = section(lines, r"^### 9\.6 ", r"^### 9\.7 ")
     m = one(r"confirmed that all (\d+) findings of the first pass were settled\. In the text that v0\.2 had added "
             r"it found (\d+) contradiction \(C\), (\d+) mismatch \(M\) and (\d+) wording points \(W\)",
             "section 9.6", " ".join(sec96))
@@ -643,7 +650,10 @@ def gen_specdoc(md):
 
     # --- section 5.5: the board in play
     sec55 = " ".join(section(lines, r"^### 5\.5 ", r"^### 5\.6 "))
-    m = one(r"In play the board always has an empty square \(at most (\d+) pieces on (\d+) squares\)",
+    m = one(r"In a game from the initial position the board always has an empty square "
+            r"\(at most (\d+) pieces on (\d+) squares\), so a side with an Emperor always has a legal move\. "
+            r"A game set up from an SFEN with a full board is the one exception: there a side with an Emperor "
+            r"can be without a legal move, and it loses by the rule of section 6\.",
             "section 5.5, pieces and squares", sec55)
     out.append("/-- §5.5: \"at most … pieces on … squares\". -/")
     out.append("def inPlay55 : Nat × Nat := (%s, %s)\n" % m.groups())
@@ -658,7 +668,8 @@ def gen_specdoc(md):
     # --- section 7.5: the examples of the trailing `+`
     sec75 = " ".join(section(lines, r"^### 7\.5 ", r"^## 8\. "))
     one(r"A capture that leaves the piece as it was has no `\+`: a Teaching king that captures a Deva, for example, "
-        r"or a Dragon king that captures a Pawn\. A piece that cannot promote still converts \(5\.6\), and that "
+        r"or a Dragon king that captures a Pawn\. A piece that cannot promote still converts unless it is a royal "
+        r"\(5\.6\), and that "
         r"move has a `\+`: a Dragon horse that captures a Dark spirit becomes a Buddhist spirit\.",
         "section 7.5, examples of the trailing +", sec75)
     out.append("/-- §7.5: the examples of the trailing `+`, as (mover, captured, piece after). The sentence is "
@@ -685,6 +696,45 @@ def gen_specdoc(md):
     out.append("/-- Sentences of v0.3 that `gen_data.py` requires word for word (it stops if one is missing): "
                "§5.5 rule 4, §5.6 order of capture, §6 move limit and SFEN, §6 check, §7.1 separator, §7.5 examples. -/")
     out.append("def sentencesV03 : Nat := 6\n")
+
+    # ---------------------------------------------------------- added in v0.4
+    # --- the move limit: section 6, the introduction, 8.1, 9.1, 9.7
+    m6 = one(r"\*\*Move limit\*\*: A game that reaches the move limit is a draw\. The limit counts plies, that is "
+             r"moves by either side in total, from the start of the game\. A game set up from an SFEN starts there: "
+             r"the move number of the SFEN plays no part\. The limit is ([\d,]+) plies\.", "section 6, move limit", sec6)
+    m0 = one(r"v0\.4 sets the move limit, which earlier versions left open, at ([\d,]+) plies\.", "introduction")
+    m81 = one(r"\n\| Move limit \| ([\d,]+) plies, set from random-play experiments", "section 8.1, move limit",
+              md)
+    m91 = one(r"\*\*Move limit\*\*: The unit and the order against the other end conditions are in section 6\. "
+              r"The value is ([\d,]+) plies", "section 9.1, move limit")
+    out.append("/-- The move limit in plies as stated in §6, in the introduction, in §8.1 and in §9.1 (v0.4). -/")
+    out.append("def moveLimitStated : List Nat := %s\n" % lst([num(x.group(1)) for x in (m6, m0, m81, m91)], nat))
+
+    # --- section 4: the promoted forms that remain under the option
+    m = one(r"Of the (\d+) promoted forms of 3\.2, (\d+) never occur: only the (.*?) remain\. The Free bear is not "
+            r"among them, so no piece has the flying slide \(5\.4\) under the option\.", "section 4, promoted forms", sec4)
+    names = [re.sub(r" \(`\+[A-Z]{2}`\)$", "", x) for x in re.split(r", | and ", m.group(3))]
+    out.append("/-- §4 \"Under the option\" (v0.4): promoted forms of 3.2, those that never occur under the option, "
+               "the names of those that remain. -/")
+    out.append("def optionForms : Nat × Nat × List String := (%s, %s, %s)\n" % (m.group(1), m.group(2), lst(names)))
+
+    # --- section 7.5: perft at depth 4
+    m = one(r"Depth 4 is the first depth at which the two promotion tables differ: the C\+\+ engine gives ([\d,]+) "
+            r"under the default table and ([\d,]+) under the English Wikipedia option\. The difference of ([\d,]+) "
+            r"lies below (\d+) first moves, all of them moves of the Emperor\.", "section 7.5, perft at depth 4", sec75)
+    out.append("/-- §7.5 (v0.4): perft at depth 4 under the default table and under the option, their difference, "
+               "the first moves below which it lies. -/")
+    out.append("def perft4Stated : Nat × Nat × Nat × Nat := (%s)\n" % ", ".join(str(num(x)) for x in m.groups()))
+
+    # --- section 9.7: the decisions after the engine step
+    sec97 = section(lines, r"^### 9\.7 ", r"^## ")
+    rows97 = [c for c in table_rows(sec97) if len(c) == 4]
+    out.append("/-- §9.7: (point, text, decision, where). -/")
+    out.append("def rows97 : List (String × String × String × String) := [\n%s\n]\n" % ",\n".join(
+        "  (%s, %s, %s, %s)" % tuple(s(x) for x in c) for c in rows97))
+    m = one(r"\n\| L1 \| Value of the move limit \| ([\d,]+) plies, for both promotion tables\.", "section 9.7, L1")
+    out.append("/-- §9.7, L1: the move limit in plies. -/")
+    out.append("def moveLimit97 : Nat := %d\n" % num(m.group(1)))
 
     out.append("end Tai.Doc")
     return "\n".join(out) + "\n"

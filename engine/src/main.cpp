@@ -11,7 +11,7 @@
 using namespace tai;
 
 static const char* kUsage =
-    "usage: tai-engine [--promotion default|enwiki] [--limit N] COMMAND ...\n"
+    "usage: tai-engine [--promotion default|enwiki] [--limit N|rule] COMMAND ...\n"
     "  golden FILE              legal moves of every SFEN line (format: ../golden/README.md)\n"
     "  strings FILE             every other valid move string with its canonical string\n"
     "  game FILE                replay games: an SFEN line, one move per line, blank line between games\n"
@@ -24,7 +24,9 @@ static const char* kUsage =
     "  selfplay [options]       the game-length experiment, CSV output\n"
     "  replay GAME_SEED [--avoid] [--no-mate] [--at N,...]   one game of the experiment with all its moves\n"
     "FILE may be - for standard input. --promotion (default: default) is the promotion table of spec\n"
-    "section 4; --enwiki is short for --promotion enwiki. --limit is the move limit in plies.\n";
+    "section 4; --enwiki is short for --promotion enwiki. --limit is a move limit in plies; `rule` is the\n"
+    "limit of spec section 6 (10,000). selfplay and replay use the limit of the rules when none is given;\n"
+    "game replays a record without a limit when none is given.\n";
 
 int main(int argc, char** argv) {
     std::ios::sync_with_stdio(false);
@@ -42,7 +44,8 @@ int main(int argc, char** argv) {
         } else if (a == "--enwiki") {
             table = PromotionTable::EnWiki;
         } else if (a == "--limit" && i + 1 < argc) {
-            limit = std::stoll(argv[++i]);
+            std::string v = argv[++i];
+            limit = v == "rule" ? kMoveLimit : std::stoll(v);
             haveLimit = true;
         } else {
             args.push_back(a);

@@ -18,3 +18,6 @@ engine/build*/
 # Raw per-game data of the game-length experiment (284 MB for the four variants).
 # Regenerate with engine/scripts/run_experiment.sh: the same seed gives the same games. See engine/README.md.
 engine/data/games_*.csv
+
+# Lean outputs kept by engine/scripts/check_perft4.py --save (one file per first move)
+engine/data/perft4_lean/

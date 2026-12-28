@@ -10,9 +10,20 @@ agree. The format of the files is described in golden/README.md.
   golden/special.txt                hand-picked positions for the special rules
   golden/sfen.txt                   SFEN strings a reader must accept or reject
   golden/games.txt                  games: repetition, perpetual check, game end, move limit
+  golden/games-limit.txt            one game that ends by the move limit of the rules (10,000 plies)
   golden/positions-games-NN.txt.gz  positions from pseudo-random games
   golden/positions-random-NN.txt.gz random placements of pieces
   golden/positions-enwiki-NN.txt.gz random placements under the English Wikipedia promotion table
+
+and the files of the English Wikipedia option (`*-enwiki*`).
+
+Two things are not made here and are kept as they are:
+  * the lines `perft 4` and `divide 4` of the two perft files. They are written by
+    `engine/scripts/check_perft4.py --all --golden` (Lean and the C++ engine; Python is too slow
+    for depth 4) and copied from the existing file when it is written again;
+  * the move records of the two games of `games-limit*.txt`, in `scripts/limit_games/`. They are
+    games of the engine's random player (`tai-engine [--promotion enwiki] replay SEED --avoid`,
+    seeds 15877557680026113759 and 13991493778801662421). Lean and Python replay them here.
 
 Usage (from the project root, after `lake build tai`):
     python3 scripts/make_golden.py [--jobs N] [--no-perft3]
@@ -450,11 +461,46 @@ def check_sfen_tests(tests=None, name="sfen.txt", options=(),
     return len(tests)
 
 
+RULE = "rule"   # as a limit: the move limit of the rules (spec 6), `--limit rule` for the Lean executable
+
+
+def kept_depth4(name, moves):
+    """The lines `perft 4` and `divide 4` of an existing perft file (see the docstring): the line for
+    the total, and the lines below the first moves. Empty if the file has none."""
+    path = os.path.join(OUT, name)
+    if not os.path.exists(path):
+        return [], []
+    with open(path, encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    total = [l for l in lines if l.startswith("perft 4 ")]
+    div = [l for l in lines if l.startswith("divide 4 ")]
+    if not total and not div:
+        return [], []
+    if len(total) != 1 or [l.split()[2] for l in div] != list(moves) \
+            or sum(int(l.split()[3]) for l in div) != int(total[0].split()[2]):
+        die("%s: the lines of depth 4 do not fit the first moves or their sum" % name)
+    return total, div
+
+
+def limit_game(table):
+    """The game of scripts/limit_games/ for a table, as an entry of a list of games."""
+    with open(os.path.join(ROOT, "scripts", "limit_games", table + ".txt"), encoding="utf-8") as f:
+        lines = [l for l in f.read().split("\n") if l.strip()]
+    if lines[0] != START or len(lines) != 1 + cc.MOVE_LIMIT:
+        die("scripts/limit_games/%s.txt: expected the initial position and %d moves" % (table, cc.MOVE_LIMIT))
+    return ("move-limit-of-the-rules",
+            "A game of the engine's random player from the initial position that is still going on after "
+            "%d plies: a draw by the move limit of the rules" % cc.MOVE_LIMIT,
+            START, RULE, lines[1:], "draw move_limit")
+
+
 def check_games(games=None, name="games.txt", base_options=(), header="# Games. Format: see README.md."):
     games = GAMES if games is None else games
     out = [header]
     for (gid, title, start, limit, moves, expect) in games:
         options = list(base_options) + (["--limit", str(limit)] if limit is not None else [])
+        if limit == RULE:
+            limit = cc.MOVE_LIMIT
         blocks = cc.split_blocks(lean("game", [start] + moves + [""], options=options), "start")
         mine = cc.game_block([start] + moves, limit)
         if len(blocks) != 1 or blocks[0] != mine:
@@ -621,7 +667,11 @@ def enwiki_stage(pool, args, summary):
         summary.append("games-enwiki.txt: %d games" % check_games(
             games, "games-enwiki.txt", opt,
             "# Games under the English Wikipedia promotion table (spec 4, \"Option\"). Format: see README.md."))
-        print("\n".join(summary[-3:]), flush=True)
+        summary.append("games-limit-enwiki.txt: %d game" % check_games(
+            [limit_game("enwiki")], "games-limit-enwiki.txt", opt,
+            "# A game under the English Wikipedia promotion table that ends by the move limit of the rules "
+            "(spec 6: %d plies).\n# Format: see README.md." % cc.MOVE_LIMIT))
+        print("\n".join(summary[-4:]), flush=True)
 
         # perft under the option: Lean and Python both count every depth
         first = cc.golden_block(START)[3:]
@@ -639,15 +689,18 @@ def enwiki_stage(pool, args, summary):
                 die("perft %d under the option: Lean and Python differ" % d)
             counts[d] = sum(l)
             divide[d] = l
+        total4, divide4 = kept_depth4("perft-enwiki.txt", [mv for mv, _ in children])
         with open(os.path.join(OUT, "perft-enwiki.txt"), "w", encoding="utf-8") as f:
             f.write("# Perft of the initial position under the English Wikipedia promotion table, Sente to move.\n"
                     "# Format: see README.md.\n")
             f.write("sfen %s\n" % START)
             for d in sorted(counts):
                 f.write("perft %d %d\n" % (d, counts[d]))
+            f.write("".join(l + "\n" for l in total4))
             for d in sorted(divide):
                 for (mv, _), c in zip(children, divide[d]):
                     f.write("divide %d %s %d\n" % (d, mv, c))
+            f.write("".join(l + "\n" for l in divide4))
         print("perft-enwiki.txt: " + ", ".join("perft %d = %d" % (d, counts[d]) for d in sorted(counts))
               + " (Lean and Python)", flush=True)
 
@@ -800,6 +853,10 @@ def main():
     summary.append("special.txt: %d positions, %d moves" % (n, moves))
     summary.append("sfen.txt: %d strings" % check_sfen_tests())
     summary.append("games.txt: %d games" % check_games())
+    summary.append("games-limit.txt: %d game" % check_games(
+        [limit_game("default")], "games-limit.txt", (),
+        "# A game that ends by the move limit of the rules (spec 6: %d plies). Format: see README.md."
+        % cc.MOVE_LIMIT))
     print("\n".join(summary), flush=True)
 
     with concurrent.futures.ProcessPoolExecutor(max_workers=args.jobs) as pool:
@@ -820,14 +877,17 @@ def main():
                 die("perft %d: Lean and Python differ below %s" % (d, bad[:5]))
             counts[d] = sum(l)
             divide[d] = l
+        total4, divide4 = kept_depth4("perft.txt", [mv for mv, _ in children])
         with open(os.path.join(OUT, "perft.txt"), "w", encoding="utf-8") as f:
             f.write("# Perft of the initial position, Sente to move. Format: see README.md.\n")
             f.write("sfen %s\n" % START)
             for d in sorted(counts):
                 f.write("perft %d %d\n" % (d, counts[d]))
+            f.write("".join(l + "\n" for l in total4))
             for d in sorted(divide):
                 for (mv, _), c in zip(children, divide[d]):
                     f.write("divide %d %s %d\n" % (d, mv, c))
+            f.write("".join(l + "\n" for l in divide4))
         print("perft.txt: " + ", ".join("perft %d = %d" % (d, counts[d]) for d in sorted(counts))
               + " (Lean and Python)", flush=True)
 

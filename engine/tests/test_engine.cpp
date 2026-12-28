@@ -780,6 +780,26 @@ static void testPlayer() {
             }
         }
     }
+    // The limit of the rules (section 6, v0.4): 10,000 plies under both tables, and the default of a
+    // game the engine plays. Two games of the experiment that went on beyond it (decided after 14,483
+    // and 11,515 plies there) now stop after 10,000 plies without a winner; one ply less and the game
+    // is not over.
+    CHECK(kMoveLimit == 10000 && kDefaultMoveLimit == kMoveLimit && GameOptions().limit == kMoveLimit);
+    {
+        const uint64_t seeds[2] = {15877557680026113759ULL, 13991493778801662421ULL};
+        for (int i = 0; i < 2; ++i) {
+            const Rules& Rt = rulesFor(kTables[i]);
+            GameOptions opt;
+            opt.avoid = true;
+            GameRecord a = playGame(Rt, seeds[i], opt, true);
+            CHECK(a.plies == 10000 && a.reason == EndReason::MoveLimit && a.winner == -1 && trainingValue(a) == 0);
+            Game g(startPosition(Rt));
+            std::vector<std::string> head(a.moves.begin(), a.moves.end() - 1);
+            CHECK(playAll(g, head, kMoveLimit) == "ongoing" && g.plies() == 9999);
+            CHECK(playAll(g, {a.moves.back()}, kMoveLimit) == "draw move_limit");
+            CHECK(!g.status().over);   // without a limit the game goes on
+        }
+    }
     // the choice: a win in 1 first, then a win in 3, and with --avoid no move into check
     const Rules& R = rulesFor(PromotionTable::Default);
     Rng rng(1);

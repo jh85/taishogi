@@ -107,8 +107,7 @@ def d17 : List String :=
     "9.6: the numbers of findings stated and the rows of the tables"
   ++ note (Doc.rows96.map (·.1) == ["C1", "M6", "W9", "W10", "W11", "W12", "W13", "W14", "W15", "W16"])
     "9.6: the findings listed"
-  ++ note (Doc.version == "v0.3" && ((notesRaw.lookup "version").map (·.startsWith "0.3")) == some true)
-    "version of the document and of the JSON"
+  -- the version is checked in `d18` (Checks/FourthPass.lean)
   ++ note (Doc.sentencesV03 == 6) "the reworded sentences are in the text"
 
 theorem d17_ok : d17 = [] := by native_decide

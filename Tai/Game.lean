@@ -128,9 +128,19 @@ def GameState.cycle (R : Rules) (st : GameState) : List Ply :=
   | some i => st.history.take (i + 1)
   | none => []
 
+/-- The move limit of §6 (v0.4): 10,000 plies, under both promotion tables. The
+number is the key `move_limit_plies` of `tai_pieces.json`. -/
+def moveLimit : Nat := Gen.moveLimitPlies
+
+/-- The limit of the rules, as an argument of `GameState.status`. -/
+def ruleLimit : Option Nat := some moveLimit
+
 /-- Status of the game in the current position (the side to move has not moved
-yet). `limit` is the move limit of §6, whose value the spec leaves open: `none`
-is no limit, `some n` ends the game as a draw once `n` plies have been played.
+yet). `limit` is the move limit of §6: `some n` ends the game as a draw once
+`n` plies have been played, `none` is no limit. The default is the limit of the
+rules, `ruleLimit` (10,000 plies since v0.4; earlier versions left the value
+open). `none` and other values are for replaying a record past the limit and
+for the examples.
 
 1. A side without royals has lost (§6 "End of the game").
 2. Fourth occurrence of the position (§6 "Repetition"): a draw, unless every
@@ -141,7 +151,7 @@ is no limit, `some n` ends the game as a draw once `n` plies have been played.
 
 2 and 3 cannot both apply: a position without a legal move ends the game the
 first time it occurs. This is the order of §6 "Order of the end conditions" (v0.2). -/
-def GameState.status (R : Rules) (limit : Option Nat) (st : GameState) : Status :=
+def GameState.status (R : Rules) (limit : Option Nat := ruleLimit) (st : GameState) : Status :=
   let b := st.pos.board
   let x := st.pos.turn
   if b.royalCount R x = 0 then .won x.opp .royalsCaptured

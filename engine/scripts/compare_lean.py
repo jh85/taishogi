@@ -15,10 +15,11 @@ both programs on every chunk in parallel and compares their output.
            move gave check, the state of the game; and the final position
 
 Usage (from the project root, after building both programs):
-    python3 engine/scripts/compare_lean.py [--promotion default|enwiki] [--limit N]
+    python3 engine/scripts/compare_lean.py [--promotion default|enwiki] [--limit N|rule]
                                            golden POSITIONS.sfen [--jobs N] [--chunk N]
 --promotion is the promotion table (specification, section 4); the Lean executable gets
-`--enwiki`, the engine `--promotion enwiki`. --limit is the move limit of `game`.
+`--enwiki`, the engine `--promotion enwiki`. --limit is the move limit of `game`; without it
+a record is replayed without a limit, and `--limit rule` is the limit of the rules (10,000 plies).
 Exit status 0 if there is no difference.
 """
 import argparse
@@ -80,7 +81,7 @@ def main():
     ap.add_argument("command", choices=["golden", "strings", "game"])
     ap.add_argument("input")
     ap.add_argument("--promotion", choices=["default", "enwiki"], default="default")
-    ap.add_argument("--limit", type=int, help="move limit in plies (command game)")
+    ap.add_argument("--limit", help="move limit in plies (command game); `rule` is the limit of the rules")
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 4))
     ap.add_argument("--chunk", type=int, default=10, help="positions (or games) per chunk")
     ap.add_argument("--lean", default=os.path.join(ROOT, ".lake", "build", "bin", "tai"))

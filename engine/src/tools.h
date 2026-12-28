@@ -10,10 +10,11 @@
 namespace tai {
 
 // The move limit used where the engine plays a game by itself (self-play, replay of a seed) and no
-// --limit is given. The limit of the rules is not decided yet (section 6); this is the value
-// suggested in REPORT.md. A game that reaches it ends without a winner. The replay of a given move
-// record (`game`) has no limit unless one is given, like the Lean model.
-constexpr int64_t kDefaultMoveLimit = 10000;
+// --limit is given: the limit of the rules (section 6, 10,000 plies). A game that reaches it ends
+// without a winner. The replay of a given move record (`game`) has no limit unless one is given,
+// like the Lean model, so that a record can be replayed whatever its length; `--limit rule` gives
+// the limit of the rules there.
+constexpr int64_t kDefaultMoveLimit = kMoveLimit;
 
 // ---- blocks.cpp: every function prints what `lake exe tai` prints for the same command.
 void printGolden(const Rules& R, std::istream& in, std::ostream& out);

@@ -44,6 +44,7 @@ with open(os.path.join(ROOT, "tai_pieces.json"), encoding="utf-8") as _f:
 
 KINDS = DATA["kinds"]
 ROYALS = set(DATA["special"]["royals"])                    # notations: EM, CP, +DE
+MOVE_LIMIT = DATA["move_limit_plies"]                      # spec 6 (v0.4): 10,000 plies
 LINE_SEQS = {2: [[int(c) for c in q] for q in DATA["special"]["line2"]],
              3: [[int(c) for c in q] for q in DATA["special"]["line3"]]}
 

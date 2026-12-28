@@ -1,6 +1,6 @@
 # Golden data for a Tai Shogi move generator
 
-Test data for the engine, for the rules of `tai_spec_en.md` v0.3 and `tai_pieces.json` (v0.3). The data was made for v0.1 under the readings of the first report; v0.2 and v0.3 state those readings as rules (sections 9.5 and 9.6 of the specification), and no expected value changed. One game and three SFEN strings were added for sentences that were new in v0.2. For step 4 (the engine), files for the English Wikipedia promotion table were added; the files of the default table are byte for byte what they were.
+Test data for the engine, for the rules of `tai_spec_en.md` v0.4 and `tai_pieces.json` (v0.4). The data was made for v0.1 under the readings of the first report; v0.2 and v0.3 state those readings as rules (sections 9.5 and 9.6 of the specification), and no expected value changed. One game and three SFEN strings were added for sentences that were new in v0.2. For step 4 (the engine), files for the English Wikipedia promotion table were added; the files of the default table are byte for byte what they were. v0.4 sets the move limit of the rules at 10,000 plies: for it, one game per table that ends by this limit was added (`games-limit.txt`, `games-limit-enwiki.txt`). No line that existed was changed.
 
 **Two promotion tables.** The specification has a default promotion table (88 kinds promote) and an option, the table of the English Wikipedia (36 kinds promote; section 4, "Option"). The table is a setting of the program and is not written in an SFEN, so every file here belongs to one table and must be used with that table only. The files with `enwiki` in their name belong to the option, all others to the default table.
 
@@ -17,6 +17,7 @@ Default promotion table:
 | `positions-games-NN.txt.gz` | 350 positions from 15 pseudo-random games of 40, 120, 300 and 700 plies, with all legal moves |
 | `positions-random-NN.txt.gz` | 280 positions of randomly placed pieces, with all legal moves |
 | `games.txt` | 21 games for the end of the game: repetition with each outcome, royal capture, a move cut short, no legal move, conversion in play, the move limit |
+| `games-limit.txt` | One game of 10,000 plies from the initial position that ends as a draw by the move limit of the rules (spec 6) |
 | `sfen.txt` | 39 SFEN strings that a reader must accept or reject |
 
 English Wikipedia promotion table (the option):
@@ -28,6 +29,7 @@ English Wikipedia promotion table (the option):
 | `positions-enwiki-games-NN.txt.gz` | 300 positions from 12 pseudo-random games of 40, 120, 300 and 700 plies played under the option, with all legal moves (93,225) |
 | `positions-enwiki-NN.txt.gz` (`01`, `02`) | 50 positions of randomly placed pieces, with all legal moves (47,887) |
 | `games-enwiki.txt` | 20 games: 8 for what the option changes, 9 games of `games.txt` that promote nothing and end in the same way, and 3 pseudo-random games of 150 to 300 plies from the initial position with many captures |
+| `games-limit-enwiki.txt` | One game of 10,000 plies played under the option that ends as a draw by the move limit of the rules |
 | `sfen-enwiki.txt` | 18 SFEN strings that a reader must accept or reject under the option |
 
 The `.gz` files are plain text compressed with gzip, 25 positions to a file: 5.4 MB in all, 251 MB when unpacked (the board after every move is written out). Read them as a stream, for example `gzip -dc golden/positions-games-*.txt.gz | ./your_test`. Note that the pattern `positions-enwiki-*` matches both groups of the option, and that `positions-*` mixes the two tables.
@@ -138,7 +140,8 @@ end
 - `ply`: `<string>` is the move as it is written in the game; `<move>` is the canonical string of the same move (they differ when the game uses another valid string). `<gave check>` says whether the opponent is in check after the move. `<status>` is the state of the game after it.
 - `illegal`: the string is not a move in the position reached. `game_over`: the game had already ended. Either line is the last ply of its game.
 - `final`: the last position. After a royal capture it has a side without a royal and is not a valid SFEN (see above).
-- `limit <n>`: the game is played with a move limit of `n` plies (`lake exe tai --limit n game FILE`). The limit of the rules is not set yet (spec 6); the model takes it as a parameter.
+- `limit <n>`: the game is played with a move limit of `n` plies (`lake exe tai --limit n game FILE`). The limit of the rules is 10,000 plies (spec 6, since v0.4). Both programs keep the limit as a parameter of `game`: the small limits of `games.txt` test the rule on short games, and `--limit rule` is the limit of the rules.
+- **A block without a `limit` line is replayed without a limit.** None of these games has 10,000 plies, so every line of them is the same under the limit of the rules; a reader that always applies the limit of the rules passes them unchanged.
 
 `<status>` is one of
 
@@ -167,6 +170,8 @@ Rules applied (spec 6), in this order: a side without royals has lost. Otherwise
 | `move-limit`, `move-limit-then-move` | A draw at the limit; no move after it |
 | `move-limit-and-repetition`, `move-limit-and-royal-capture` | The other end conditions are looked at first |
 | `move-limit-and-move-number` | The limit counts the plies of the game, whatever the move number of the starting SFEN (added for v0.2) |
+
+`games-limit.txt` and `games-limit-enwiki.txt` hold one game each, `move-limit-of-the-rules`, with the line `limit 10000`: a game of the engine's random player with its flag `--avoid` from the initial position (seeds 15877557680026113759 and 13991493778801662421 of `engine/README.md`) that is still going on after 10,000 plies. Ply 9,999 is `ongoing`, ply 10,000 is `draw move_limit`. Without the limit the first game is won by Sente at ply 14,483 and the second by Sente at ply 11,515, so a program that does not apply the limit fails on the last ply line. Nine pieces are left on the board at the end of each. Each file is 0.3 MB.
 
 `games-enwiki.txt`, for the option:
 

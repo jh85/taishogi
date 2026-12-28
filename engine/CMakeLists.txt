@@ -61,7 +61,10 @@ endif()
 add_test(NAME golden_special COMMAND tai-engine verify ${GOLDEN}/special.txt)
 add_test(NAME golden_games COMMAND tai-engine verify ${GOLDEN}/games.txt)
 add_test(NAME golden_sfen COMMAND tai-engine verify ${GOLDEN}/sfen.txt)
+add_test(NAME golden_games_limit COMMAND tai-engine verify ${GOLDEN}/games-limit.txt)
 add_test(NAME golden_perft COMMAND tai-engine verify ${GOLDEN}/perft.txt 3)
+# Depth 4 (8.7 billion nodes): about 2 minutes of processor time; verify uses all threads.
+add_test(NAME golden_perft4 COMMAND tai-engine verify ${GOLDEN}/perft.txt 4)
 add_test(NAME golden_positions
   COMMAND sh -c "gzip -dc ${GOLDEN}/positions-games-*.txt.gz ${GOLDEN}/positions-random-*.txt.gz | ${ENGINE} verify -")
 # The English Wikipedia option.
@@ -69,7 +72,10 @@ if(NOT TAI_FIXED_TABLE)
   add_test(NAME golden_enwiki_special COMMAND tai-engine --promotion enwiki verify ${GOLDEN}/special-enwiki.txt)
   add_test(NAME golden_enwiki_games COMMAND tai-engine --promotion enwiki verify ${GOLDEN}/games-enwiki.txt)
   add_test(NAME golden_enwiki_sfen COMMAND tai-engine --promotion enwiki verify ${GOLDEN}/sfen-enwiki.txt)
+  add_test(NAME golden_enwiki_games_limit COMMAND tai-engine --promotion enwiki verify ${GOLDEN}/games-limit-enwiki.txt)
   add_test(NAME golden_enwiki_perft COMMAND tai-engine --promotion enwiki verify ${GOLDEN}/perft-enwiki.txt 3)
+  add_test(NAME golden_enwiki_perft4
+    COMMAND tai-engine --promotion enwiki verify ${GOLDEN}/perft-enwiki.txt 4)
   add_test(NAME golden_enwiki_positions
     COMMAND sh -c "gzip -dc ${GOLDEN}/positions-enwiki-*.txt.gz | ${ENGINE} --promotion enwiki verify -")
 endif()

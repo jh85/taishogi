@@ -19,7 +19,9 @@ and `scripts/make_golden.py` compare it with an independent implementation.
 
 Options:
   --enwiki     the English Wikipedia promotion table (spec §4 "Option")
-  --limit N    the move limit of spec §6 for `game` (default: no limit)
+  --limit N    a move limit for `game`, in plies; `--limit rule` is the limit of
+               spec §6 (10,000 plies). Default: no limit, so that a record can
+               be replayed whatever its length
 -/
 import Tai.Game
 
@@ -117,11 +119,12 @@ def splitBlocks (lines : List String) : List (List String) :=
 /-- Take the options off the front of the argument list. -/
 partial def options (R : Rules) (limit : Option Nat) : List String → Rules × Option Nat × List String
   | "--enwiki" :: rest => options { R with enPromo := true } limit rest
+  | "--limit" :: "rule" :: rest => options R ruleLimit rest
   | "--limit" :: n :: rest => options R n.toNat? rest
   | rest => (R, limit, rest)
 
 def usage : String :=
-  "usage: tai [--enwiki] [--limit N] (golden|strings|game) FILE | tai [--enwiki] (perft|count) FILE DEPTH"
+  "usage: tai [--enwiki] [--limit N|rule] (golden|strings|game) FILE | tai [--enwiki] (perft|count) FILE DEPTH"
 
 def main (args : List String) : IO UInt32 := do
   let out ← IO.getStdout

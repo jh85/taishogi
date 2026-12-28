@@ -84,11 +84,20 @@ def cstr(x):
     return '"' + x.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+TOP_KEYS = {"kinds", "promoted_only", "promotion_option_en_wikipedia", "startpos", "board", "special", "notes",
+            "move_limit_plies"}
+
+
 def generate():
     with open(JSON_PATH, encoding="utf-8") as f:
         data = json.load(f)
     with open(SFEN_PATH, encoding="utf-8") as f:
         start = f.read().strip()
+    if set(data.keys()) != TOP_KEYS:
+        die("unexpected top-level keys in the JSON: %s" % sorted(data.keys()))
+    limit = data["move_limit_plies"]
+    if type(limit) is not int or limit <= 0:
+        die("move_limit_plies: expected a positive integer, found %r" % (limit,))
     kinds = data["kinds"]
     only = data["promoted_only"]
     codes = list(kinds.keys())
@@ -201,6 +210,10 @@ def generate():
                 die("special.%s: bad landing sequence %r" % (name, x))
         out.append("static const char* const k%s[] = {%s};" % (name.capitalize(), ", ".join(cstr(x) for x in seqs)))
         out.append("constexpr int kN%s = %d;" % (name.capitalize(), len(seqs)))
+    out.append("")
+    out.append("// Spec 6: the move limit in plies (move_limit_plies). tai.h has the constant kMoveLimit that the")
+    out.append("// engine uses; tables.cpp fails to compile if the two differ.")
+    out.append("constexpr long long kMoveLimitPliesData = %d;" % limit)
     out.append("")
     if data["startpos"] != start:
         die("startpos of the JSON differs from tai_startpos.sfen")

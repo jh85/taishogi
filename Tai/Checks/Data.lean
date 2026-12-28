@@ -172,9 +172,10 @@ def lineTableOk (n : Nat) (t : List (List Nat)) : Bool :=
 
 theorem j9_line_tables : lineTableOk 2 line2 = true ∧ lineTableOk 3 line3 = true := by decide +kernel
 
-/-- J10. `notes` has the four keys the script read, and the four that v0.2 added. -/
+/-- J10. `notes` has the four keys the script read, the four that v0.2 added,
+and `move_limit` (v0.4). -/
 theorem j10_notes : notesRaw.map (·.1) = ["directions", "move_text", "sfen", "shogitter_move_text",
-    "version", "board", "promoted_only", "kanji"] := by
+    "version", "move_limit", "board", "promoted_only", "kanji"] := by
   native_decide
 
 /-! ## S: the initial position -/

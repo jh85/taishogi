@@ -4,8 +4,15 @@ A legal move generator, game-state tracking, a 3-ply mate checker, a random play
 game-length experiment, for both promotion tables of the specification. C++20, standard library
 only. Results and open points: [REPORT.md](REPORT.md).
 
-The rules are those of `../tai_spec_en.md` v0.3 and `../tai_pieces.json` v0.3. The specification
-and the data files are not changed by anything here.
+The rules are those of `../tai_spec_en.md` v0.4 and `../tai_pieces.json` v0.4. The specification
+and the data files are not changed by anything here. [REPORT.md](REPORT.md) is the report of
+step 4, written on v0.3; what v0.4 changed (the move limit became a rule) is in
+[`../REPORT.md`](../REPORT.md).
+
+**The move limit** of the rules is 10,000 plies (spec section 6; `kMoveLimit` in `src/tai.h`,
+checked against `move_limit_plies` of the JSON when the tables are compiled). `selfplay` and
+`replay` use it when no `--limit` is given. `game` replays a given record without a limit unless
+`--limit N` or `--limit rule` is given, so that a record can be replayed whatever its length.
 
 ## Build
 
@@ -99,13 +106,17 @@ engine/build/tai-engine genpos --games 60 --every 11 --max-plies 3000 --seed 201
 python3 engine/scripts/compare_lean.py golden positions.sfen
 python3 engine/scripts/compare_lean.py strings positions.sfen
 python3 engine/scripts/compare_lean.py --promotion enwiki golden positions-enwiki.sfen
-python3 engine/scripts/compare_lean.py [--promotion enwiki] [--limit N] game games.txt
+python3 engine/scripts/compare_lean.py [--promotion enwiki] [--limit N|rule] game games.txt
 python3 engine/scripts/check_perft4.py [--promotion enwiki]    # perft 3 after 58 first moves; Lean needs 13 minutes of one core for each
-python3 engine/scripts/check_perft4.py --all                   # after all 304: the whole of perft 4
+python3 engine/scripts/check_perft4.py [--promotion enwiki] --all --save engine/data/perft4_lean --golden
+                                                               # after all 304: the whole of perft 4
 ```
 
-The script prints a Markdown table; the two runs of the report are kept as
-`engine/data/perft4_default.md` and `engine/data/perft4_enwiki.md`.
+`check_perft4.py` prints a Markdown table; the runs over all 304 first moves are kept as
+`engine/data/perft4_default.md` and `engine/data/perft4_enwiki.md`. `--save DIR` keeps Lean's
+output for every first move, so that an interrupted run goes on where it stopped; `--golden`
+writes the lines of depth 4 into `golden/perft.txt` or `golden/perft-enwiki.txt` when everything
+agrees.
 
 `genpos` options: `--games G`, `--every K` (every K-th position of a game), `--max-plies M`,
 `--seed S`, `--mode random|capture|player|avoid|placement`. `random` plays uniformly random moves;
@@ -138,7 +149,8 @@ engine/scripts/summarize_experiment.sh [LIMIT]
 The first script plays the four variants (each table, without and with `--avoid`) and writes
 `engine/data/games_<table>_<plain|avoid>.csv` and `finals_<table>_<plain|avoid>.tsv`. The second
 writes `engine/data/summary.md` (`scripts/analyze_games.py`, `scripts/limit_positions.py`,
-`scripts/final_material.py`) and `engine/data/records/`. The CSV files are not in the repository
+`scripts/final_material.py`) and `engine/data/records/`. `scripts/promotion_kinds.py NAME=CSV ...`
+counts what the capturing pieces become (`engine/data/promotion_kinds.md`). The CSV files are not in the repository
 (284 MB); the same seed gives the same games again, whatever the number of threads. With the
 defaults a variant takes about an hour on 32 threads.
 
@@ -154,7 +166,7 @@ python3 engine/scripts/analyze_games.py default_nomate=engine/data/games_default
 ```
 
 `selfplay` options: `--games N`, `--first K` (number of the first game), `--seed S`, `--threads T`,
-`--limit L` (move limit in plies; default: `kDefaultMoveLimit` in `src/tools.h`), `--avoid`,
+`--limit L` (move limit in plies; default: the limit of the rules, 10,000), `--avoid`,
 `--no-mate` (plain random moves, no mate checker), `--csv FILE` (default: standard output),
 `--finals FILE`.
 

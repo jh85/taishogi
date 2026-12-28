@@ -7,6 +7,9 @@
 #include "movegen_impl.h"
 #include "piece_data.inc"
 
+static_assert(tai::kMoveLimit == kMoveLimitPliesData,
+              "kMoveLimit in tai.h is not move_limit_plies of tai_pieces.json");
+
 namespace tai {
 
 //                     F   B   L   R  FL  FR  BL  BR      (as seen by Sente; x grows to Sente's right)
