@@ -18,3 +18,9 @@ import Tai.Proofs.Lists
 import Tai.Proofs.Generators
 import Tai.Proofs.Theorems
 import Tai.Proofs.Emperor
+import Tai.Checks.Util
+import Tai.Checks.Data
+import Tai.Checks.Properties
+import Tai.Checks.Examples
+import Tai.Checks.Emperor
+import Tai.Checks.Canonical
