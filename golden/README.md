@@ -201,6 +201,10 @@ Definition used (spec 7.5): perft(position, 0) = 1. For d ≥ 1, perft(position,
 
 No game is over within the first three plies from the initial position, so the counts do not depend on how an ended game is treated.
 
+**Under the option** (`perft-enwiki.txt`) the counts of depths 1 to 3 are the same, below every first move, and they must be. The table in force matters only once a piece other than an Emperor has captured. From the initial position that happens at ply 2 at the earliest, when a Gote piece captures Sente's Emperor on rank h or i, and the kind this piece then is shows only at ply 4, when it moves again; at ply 3 Sente's moves do not depend on it, because Sente's Emperor is gone.
+
+**Depth 4** is not in the files. The engine counts 8,756,798,986 under the default table and 8,756,794,560 under the option. The two differ below 25 first moves of the Emperor (`13y1h` to `13y7h`, `13y9h` to `13y17h`, `13y19h` to `13y25h`, `13y8i`, `13y18i`), by 4,426 in all. `engine/REPORT.md` section 1 says below which first moves the Lean executable has confirmed the engine's counts; `engine/scripts/check_perft4.py` repeats the check.
+
 Shogitter's engine counts by path and does not merge moves with the same result. Its own perft command gives 307 and 94,508 at depths 1 and 2, which are the numbers of sequences of valid move strings of this specification; the different positions behind them number 304 and 92,675 (`scripts/compare_shogitter.py --perft`).
 
 ## `sfen.txt`

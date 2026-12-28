@@ -104,6 +104,9 @@ python3 engine/scripts/check_perft4.py [--promotion enwiki]    # perft 3 after 5
 python3 engine/scripts/check_perft4.py --all                   # after all 304: the whole of perft 4
 ```
 
+The script prints a Markdown table; the two runs of the report are kept as
+`engine/data/perft4_default.md` and `engine/data/perft4_enwiki.md`.
+
 `genpos` options: `--games G`, `--every K` (every K-th position of a game), `--max-plies M`,
 `--seed S`, `--mode random|capture|player|avoid|placement`. `random` plays uniformly random moves;
 `capture` prefers a capturing move three times in ten; `player` and `avoid` use the random player

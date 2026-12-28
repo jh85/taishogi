@@ -24,7 +24,7 @@ python3 "$here/scripts/analyze_games.py" --pick "$tmp/picked.txt" --long 3000 "$
 {
     echo "### What is on the board when a game passes a candidate limit"
     echo
-    echo "Every game of more than 3,000 plies was played again from its seed, and the position after the"
+    echo "Games of more than 3,000 plies were played again from their seeds, and the position after the"
     echo "given number of plies was looked at. \"Still running\": the game is longer than the limit, so a"
     echo "limit of that many plies would have stopped it there. \"Looked at\": where more than 2,000 games"
     echo "of a variant were still running, 2,000 of them were looked at, taken at equal steps in the order"
