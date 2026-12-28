@@ -122,6 +122,26 @@ theorem canon_sizes :
       (fun a e => (a.1 + e.1, a.2 + e.2)) (0, 0)) = (102511, 87536) := by
   native_decide
 
+/-! ## SFEN (§7.1) -/
+
+/-- (sampled) Writing a position and reading it back gives the same position:
+200 positions with up to 120 pieces of all notations, 100 under the English
+Wikipedia table, and the initial position. The writer is a function, so a
+position has one SFEN board field; the reader takes a maximal run of digits
+as one number and refuses a leading zero, so no other string is read as the
+same rank. -/
+theorem sfen_roundtrip :
+    ([Rules.std, Rules.enWiki].all fun R =>
+      (List.range (if R.enPromo then 100 else 200)).all fun i =>
+        let pos := randomPosition R i 120
+        match parseSfen R (pos.toSfen R 1) with
+        | .ok sf => ((Board.ofList sf.pieces).freeze R).key R == pos.board.key R && sf.turn == pos.turn
+        | .error _ => false) = true
+    ∧ (match parseSfen .std (startPositionFast.toSfen .std 1) with
+        | .ok sf => ((Board.ofList sf.pieces).freeze .std).key .std == startPositionFast.board.key .std
+        | .error _ => false) = true := by
+  native_decide
+
 /-! ## Perft (§7.5: "Move counts (perft) count moves in this sense") -/
 
 /-- (native_decide) Perft of the initial position at depths 1 and 2. Depth 3
