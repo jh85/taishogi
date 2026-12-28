@@ -1,0 +1,8 @@
+800000 games, 1290379467 plies, 3955.4 s on 32 threads: 202.25 games/s, 0.098 ms per ply and thread
+default_plain: 800000 games, limit 1000000, seed 20261228, 32 threads, 3956 s
+360000 games, 1172353785 plies, 3756.1 s on 32 threads: 95.84 games/s, 0.103 ms per ply and thread
+default_avoid: 360000 games, limit 1000000, seed 20261228, 32 threads, 3757 s
+800000 games, 1158332382 plies, 3774.6 s on 32 threads: 211.94 games/s, 0.104 ms per ply and thread
+enwiki_plain: 800000 games, limit 1000000, seed 20261228, 32 threads, 3775 s
+360000 games, 1011713580 plies, 3681.4 s on 32 threads: 97.79 games/s, 0.116 ms per ply and thread
+enwiki_avoid: 360000 games, limit 1000000, seed 20261228, 32 threads, 3682 s

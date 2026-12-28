@@ -4,7 +4,8 @@
 #
 #   summary.md      the statistics of the four variants and their comparison (scripts/analyze_games.py),
 #                   and what is on the board when a long game passes a candidate limit
-#                   (scripts/limit_positions.py)
+#                   (scripts/limit_positions.py), and the kinds of the pieces left at the end
+#                   (scripts/final_material.py)
 #   records/        move records of the shortest, a median and the longest game of every variant, in
 #                   the format `tai-engine game FILE` and `tai game FILE` read; index.txt says which
 #
@@ -25,10 +26,19 @@ python3 "$here/scripts/analyze_games.py" --pick "$tmp/picked.txt" --long 3000 "$
     echo
     echo "Every game of more than 3,000 plies was played again from its seed, and the position after the"
     echo "given number of plies was looked at. \"Still running\": the game is longer than the limit, so a"
-    echo "limit of that many plies would have stopped it there."
+    echo "limit of that many plies would have stopped it there. \"Looked at\": where more than 2,000 games"
+    echo "of a variant were still running, 2,000 of them were looked at, taken at equal steps in the order"
+    echo "of the game numbers; the last four columns count among the games looked at."
     echo
     python3 "$here/scripts/limit_positions.py" "$tmp/long.txt" 3000 4000 5000 6000 8000 10000 15000 20000 30000 50000 \
         --game-limit "$limit" --engine "$engine"
+    echo "### The kinds of the pieces left at the end"
+    echo
+    echo "The first 4,000 games of every variant, played again from their seeds."
+    echo
+    python3 "$here/scripts/final_material.py" --engine "$engine" \
+        "default_plain=$data/games_default_plain.csv" "default_avoid=$data/games_default_avoid.csv" \
+        "enwiki_plain=$data/games_enwiki_plain.csv" "enwiki_avoid=$data/games_enwiki_avoid.csv"
 } >> "$data/summary.md"
 
 # Move records: the starting SFEN, then one move per line.

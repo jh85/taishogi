@@ -1,0 +1,14 @@
+default_plain_shortest.txt: promotion table default, game 65821, seed 2596816352988022574, 72 plies, royals_captured
+default_plain_median.txt: promotion table default, game 70963, seed 1448008466103364700, 1520 plies, royals_captured
+default_plain_longest.txt: promotion table default, game 460854, seed 8750251363010533237, 7200 plies, royals_captured
+default_avoid_shortest.txt: promotion table default, --avoid, game 137883, seed 14985642619215045686, 114 plies, royals_captured
+default_avoid_median.txt: promotion table default, --avoid, game 162502, seed 7995018724343727310, 3244 plies, royals_captured
+default_avoid_longest.txt: promotion table default, --avoid, game 333891, seed 15303610493193982065, 378013 plies, repetition_draw
+default_avoid_longest-by-capture.txt: promotion table default, --avoid, game 61169, seed 5612548795029812495, 111754 plies, royals_captured
+enwiki_plain_shortest.txt: promotion table enwiki, game 103243, seed 5280612599365517972, 67 plies, royals_captured
+enwiki_plain_median.txt: promotion table enwiki, game 136118, seed 9120946071412337068, 1376 plies, royals_captured
+enwiki_plain_longest.txt: promotion table enwiki, game 70950, seed 3294584699325128436, 5906 plies, royals_captured
+enwiki_avoid_shortest.txt: promotion table enwiki, --avoid, game 346669, seed 3354835926636313336, 231 plies, royals_captured
+enwiki_avoid_median.txt: promotion table enwiki, --avoid, game 175106, seed 16569586741767736165, 2757 plies, royals_captured
+enwiki_avoid_longest.txt: promotion table enwiki, --avoid, game 217249, seed 10772750061362906301, 320563 plies, repetition_draw
+enwiki_avoid_longest-by-capture.txt: promotion table enwiki, --avoid, game 80509, seed 2427454393120006694, 41307 plies, royals_captured

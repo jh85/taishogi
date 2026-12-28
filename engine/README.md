@@ -134,8 +134,21 @@ engine/scripts/summarize_experiment.sh [LIMIT]
 
 The first script plays the four variants (each table, without and with `--avoid`) and writes
 `engine/data/games_<table>_<plain|avoid>.csv` and `finals_<table>_<plain|avoid>.tsv`. The second
-writes `engine/data/summary.md` (`scripts/analyze_games.py`, `scripts/limit_positions.py`) and
-`engine/data/records/`.
+writes `engine/data/summary.md` (`scripts/analyze_games.py`, `scripts/limit_positions.py`,
+`scripts/final_material.py`) and `engine/data/records/`. The CSV files are not in the repository
+(284 MB); the same seed gives the same games again, whatever the number of threads. With the
+defaults a variant takes about an hour on 32 threads.
+
+The side run without a mate checker (`engine/data/summary_nomate.md`):
+
+```sh
+for t in default enwiki; do
+  engine/build/tai-engine --promotion $t selfplay --games 4000 --seed 20261228 --limit 1000000 --no-mate \
+      --csv engine/data/games_${t}_nomate.csv --finals engine/data/finals_${t}_nomate.tsv
+done
+python3 engine/scripts/analyze_games.py default_nomate=engine/data/games_default_nomate.csv \
+    enwiki_nomate=engine/data/games_enwiki_nomate.csv > engine/data/summary_nomate.md
+```
 
 `selfplay` options: `--games N`, `--first K` (number of the first game), `--seed S`, `--threads T`,
 `--limit L` (move limit in plies; default: `kDefaultMoveLimit` in `src/tools.h`), `--avoid`,
