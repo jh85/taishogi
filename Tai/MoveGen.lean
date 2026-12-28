@@ -210,11 +210,16 @@ def allPaths (R : Rules) (b : Board) (s : Sq) (p : Piece) : List (List Sq) :=
 
 /-! ## From a path to a move (spec §3, §4, §5.6) -/
 
+/-- Remove repeated squares, keeping the first occurrence of each. -/
+def dedup : List Sq → List Sq
+  | [] => []
+  | x :: xs => x :: (dedup xs).filter (fun y => decide (y ≠ x))
+
 /-- §3: "the piece … captures if [the destination] holds an enemy piece", at
 every landing (§5.1, §5.2). The squares are listed once each, in the order of
 the first landing on them. -/
 def capsOf (b : Board) (sd : Side) (path : List Sq) : List Sq :=
-  (path.flatMap (capAt b sd)).eraseDups
+  dedup (path.flatMap (capAt b sd))
 
 /-- The move of the piece `p` from `s` along `path`. -/
 def mkMove (R : Rules) (b : Board) (s : Sq) (p : Piece) (path : List Sq) : GMove :=

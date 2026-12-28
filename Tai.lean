@@ -14,3 +14,7 @@ import Tai.Board
 import Tai.MoveGen
 import Tai.Game
 import Tai.Start
+import Tai.Proofs.Lists
+import Tai.Proofs.Generators
+import Tai.Proofs.Theorems
+import Tai.Proofs.Emperor
