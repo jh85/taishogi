@@ -289,7 +289,7 @@ def properties93 : List String := [
 ]
 
 /-- The version in the title. -/
-def version : String := "v0.2"
+def version : String := "v0.3"
 
 /-- §4 "Under the option": kinds that do not promote there, kinds with a `+XX` notation, the notations named as among them. -/
 def optionCounts : Nat × Nat × List String := (57, 36, ["+DV", "+DS"])
@@ -300,8 +300,11 @@ def optionRoyals : List String := ["EM", "CP", "+DE"]
 /-- §7.5: perft of the initial position at depths 1 to 3, as stated. -/
 def perftStated : List Nat := [304, 92675, 28481873]
 
-/-- §8.2 "Counting moves": Shogitter's moves and positions in the initial position, its documented depth 2, the positions counted at depth 2. -/
-def shogitterCounts : Nat × Nat × Nat × Nat := (307, 304, 92676, 92675)
+/-- §8.2 "Counting moves", depths 1 and 2: Shogitter's perft command, the moves of this specification, this specification by path, the different positions behind Shogitter's lists, the figures of Shogitter's documentation. -/
+def shogitterCounts : List (Nat × Nat) := [(307, 94508), (304, 92675), (307, 94508), (304, 92675), (304, 92676)]
+
+/-- §8.2: the positions reachable in one move from the initial position under both definitions. -/
+def shogitterBoth : Nat := 304
 
 /-- §8.2: positions, games and moves of the comparison with the engine, as stated. -/
 def shogitterGames : Nat × Nat × Nat := (5815, 12, 1441754)
@@ -333,5 +336,34 @@ def rows95 : List (String × String × String × String) := [
   ("W7", "Third field and move number", "A reader ignores both", "7.1"),
   ("W8", "Shogitter's Emperor rule not confirmed by running", "Confirmed", "8.2, 9.2")
 ]
+
+/-- §9.6: findings of the first pass said to be settled; contradictions, mismatches and wording points of the second pass. -/
+def counts96 : Nat × Nat × Nat × Nat := (18, 1, 1, 8)
+
+/-- §9.6: (finding, point, decision, where). -/
+def rows96 : List (String × String × String × String) := [
+  ("C1", "The example \"any capture by a piece that cannot promote\" has no `+` contradicted 5.6", "The example was wrong. A piece that cannot promote still converts, and that move has a `+`", "7.5"),
+  ("M6", "`shogitter_move_text` was `null` in `kinds` and absent in `promoted_only`", "`null` in both where there is no departure", "JSON"),
+  ("W9", "\"In check for as long as the opponent has an Emperor\" was too strong", "Check is determined anew in every position", "6"),
+  ("W10", "The counts of 8.2", "Stated by path and by position; the figures of Shogitter's documentation are not reproduced by its engine", "8.2"),
+  ("W11", "\"The board always has an empty square\"", "True in play; said so", "5.5"),
+  ("W12", "Move limit and the move number of an SFEN", "The limit counts the plies of the game; the move number of a starting SFEN plays no part", "6"),
+  ("W13", "Separator of the SFEN fields", "Single spaces", "7.1"),
+  ("W14", "\"Every square … at a later landing\"", "Every other square; the start square is the exception", "5.5"),
+  ("W15", "When the order of capture matters", "Stated exactly", "5.6"),
+  ("W16", "7.3 did not mention the 57 kinds of the option", "Added", "7.3")
+]
+
+/-- §5.5: "at most … pieces on … squares". -/
+def inPlay55 : Nat × Nat := (354, 625)
+
+/-- §7.3: kinds on which `+` is an error, by default and under the option. -/
+def noPlus73 : Nat × Nat := (5, 57)
+
+/-- §7.5: the examples of the trailing `+`, as (mover, captured, piece after). The sentence is matched word for word by `gen_data.py`; the notations are those of the pieces it names. -/
+def plusExamples75 : List (String × String × String) := [("+DV", "DV", "+DV"), ("DK", "PA", "DK"), ("DH", "DS", "+DS")]
+
+/-- Sentences of v0.3 that `gen_data.py` requires word for word (it stops if one is missing): §5.5 rule 4, §5.6 order of capture, §6 move limit and SFEN, §6 check, §7.1 separator, §7.5 examples. -/
+def sentencesV03 : Nat := 6
 
 end Tai.Doc

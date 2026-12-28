@@ -1,5 +1,5 @@
 /-
-Tai shogi: a Lean 4 model of the provisional specification v0.1
+Tai shogi: a Lean 4 model of the provisional specification (v0.3)
 (`tai_spec_en.md`, with `tai_pieces.json` and `tai_startpos.sfen`).
 
 * `Basic`, `Pieces`, `Board`, `MoveGen`, `Game`, `Start` — the executable model
@@ -26,3 +26,4 @@ import Tai.Checks.Emperor
 import Tai.Checks.Canonical
 import Tai.Checks.Stalemate
 import Tai.Checks.SecondPass
+import Tai.Checks.ThirdPass

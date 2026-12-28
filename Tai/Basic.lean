@@ -2,7 +2,7 @@
 Tai shogi — basic types: sides, squares, directions, board geometry, and the
 record types that the generated data files fill in.
 
-Spec references are to `tai_spec_en.md` (provisional specification v0.1).
+Spec references are to `tai_spec_en.md` (provisional specification v0.3; no rule has changed since v0.1).
 -/
 namespace Tai
 

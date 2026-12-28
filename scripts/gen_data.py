@@ -160,7 +160,7 @@ def movespec(m):
 KIND_KEYS = {"sfen", "kanji", "name", "count", "move_text", "promotes_to", "royal", "shogitter_id",
              "shogitter_move_text"}
 PROMO_KEYS = {"kanji", "name", "same_move_as", "notation"}
-ONLY_KEYS = {"kanji", "name", "written_as", "move_text", "also_initial_kind"}
+ONLY_KEYS = {"kanji", "name", "written_as", "move_text", "also_initial_kind", "shogitter_move_text"}
 TOP_KEYS = {"kinds", "promoted_only", "promotion_option_en_wikipedia", "startpos", "board", "special", "notes"}
 
 
@@ -175,8 +175,8 @@ def gen_pieces(data):
     # a promoted-only form is found by the notation it is written as
     index_of_notation = {}
     for j, e in enumerate(only):
-        # shogitter_move_text is given only where the move departs from Shogitter (notes)
-        if set(e.keys()) - {"shogitter_move_text"} != ONLY_KEYS:
+        # v0.3: shogitter_move_text is present in every entry, null where there is no departure
+        if set(e.keys()) != ONLY_KEYS:
             die("promoted_only[%d]: unexpected keys" % j)
         for w in e["written_as"]:
             if w in index_of_notation:
@@ -212,7 +212,7 @@ def gen_pieces(data):
                 "none" if sh is None else "(some %s)" % movespec(parse_move(sh, "kinds.%s.shogitter_move_text" % c)),
                 movespec(parse_move(k["move_text"], "kinds.%s.move_text" % c))))
     for j, e in enumerate(only):
-        sh = e.get("shogitter_move_text")
+        sh = e["shogitter_move_text"]
         rows.append(
             "  { name := %s, kanji := %s, sfen := none, count := 0,\n"
             "    moveText := %s, royalRaw := false,\n"
@@ -579,21 +579,30 @@ def gen_specdoc(md):
     out.append("/-- §7.5: perft of the initial position at depths 1 to 3, as stated. -/")
     out.append("def perftStated : List Nat := %s\n" % lst([num(x) for x in m.groups()], nat))
 
-    # --- section 8.2: counts
+    # --- section 8.2: counts (reworded in v0.3)
     sec82t = " ".join(sec82)
-    m = one(r"In the initial position it lists (\d+) moves, which lead to (\d+) different positions\. "
-            r"Its documentation gives ([\d,]+) for depth 2; counting different positions from its own move lists "
-            r"gives ([\d,]+)", "section 8.2, counting moves", sec82t)
-    out.append("/-- §8.2 \"Counting moves\": Shogitter's moves and positions in the initial position, its "
-               "documented depth 2, the positions counted at depth 2. -/")
-    out.append("def shogitterCounts : Nat × Nat × Nat × Nat := (%s)\n" % ", ".join(str(num(x)) for x in m.groups()))
+    m = one(r"Shogitter counts by path and does not merge moves with the same result\. "
+            r"Its perft command gives ([\d,]+) and ([\d,]+) at depths 1 and 2, "
+            r"where this specification has ([\d,]+) and ([\d,]+) moves\. "
+            r"Counted by path, this specification gives ([\d,]+) and ([\d,]+) too, "
+            r"and the different positions behind Shogitter's move lists number ([\d,]+) and ([\d,]+)\. "
+            r"The figures ([\d,]+) and ([\d,]+) in the engine's documentation", "section 8.2, counting moves", sec82t)
+    g = [num(x) for x in m.groups()]
+    out.append("/-- §8.2 \"Counting moves\", depths 1 and 2: Shogitter's perft command, the moves of this "
+               "specification, this specification by path, the different positions behind Shogitter's lists, "
+               "the figures of Shogitter's documentation. -/")
+    out.append("def shogitterCounts : List (Nat × Nat) := [%s]\n"
+               % ", ".join("(%d, %d)" % (g[i], g[i + 1]) for i in range(0, 10, 2)))
+    m = one(r"Both give ([\d,]+) positions\.", "section 8.2, positions after one move", sec82t)
+    out.append("/-- §8.2: the positions reachable in one move from the initial position under both definitions. -/")
+    out.append("def shogitterBoth : Nat := %d\n" % num(m.group(1)))
     m = one(r"on ([\d,]+) positions of (\d+) games \(([\d,]+) moves\)", "section 8.2, games", sec82t)
     out.append("/-- §8.2: positions, games and moves of the comparison with the engine, as stated. -/")
     out.append("def shogitterGames : Nat × Nat × Nat := (%s)\n" % ", ".join(str(num(x)) for x in m.groups()))
 
     # --- section 9.3: the sentence on the status
     sec93t = " ".join(sec93)
-    m = one(r"All (\w+) hold for v0\.1 .*?\. (\w+) are proved in general.*?a game of (\d+) plies",
+    m = one(r"All (\w+) hold for v0\.1 and for v0\.2 .*?\. (\w+) are proved in general.*?a game of (\d+) plies",
             "section 9.3, status", sec93t)
     words = {"Eight": 8, "twelve": 12}
     if m.group(1) not in words or m.group(2) not in words:
@@ -602,7 +611,7 @@ def gen_specdoc(md):
     out.append("def status93 : Nat × Nat × Nat := (%d, %d, %s)\n" % (words[m.group(1)], words[m.group(2)], m.group(3)))
 
     # --- section 9.5: the decisions
-    sec95 = section(lines, r"^### 9\.5 ", r"^## ")
+    sec95 = section(lines, r"^### 9\.5 ", r"^### 9\.6 ")
     m = one(r"found no contradiction, (\d+) gaps \(G\), (\d+) mismatches between document and data \(M\) "
             r"and (\d+) wording points \(W\)", "section 9.5", " ".join(sec95))
     out.append("/-- §9.5: the numbers of gaps, mismatches and wording points stated. -/")
@@ -614,6 +623,68 @@ def gen_specdoc(md):
     out.append("/-- §9.5: (finding, point, decision, where). -/")
     out.append("def rows95 : List (String × String × String × String) := [\n%s\n]\n" % ",\n".join(
         "  (%s, %s, %s, %s)" % tuple(s(x) for x in c) for c in rows95))
+
+    # ---------------------------------------------------------- added in v0.3
+    # --- section 9.6: the decisions after the second pass
+    sec96 = section(lines, r"^### 9\.6 ", r"^## ")
+    m = one(r"confirmed that all (\d+) findings of the first pass were settled\. In the text that v0\.2 had added "
+            r"it found (\d+) contradiction \(C\), (\d+) mismatch \(M\) and (\d+) wording points \(W\)",
+            "section 9.6", " ".join(sec96))
+    out.append("/-- §9.6: findings of the first pass said to be settled; contradictions, mismatches and wording "
+               "points of the second pass. -/")
+    out.append("def counts96 : Nat × Nat × Nat × Nat := (%s, %s, %s, %s)\n" % m.groups())
+    rows96 = table_rows(sec96)
+    for c in rows96:
+        if len(c) != 4:
+            die("section 9.6: unexpected row %r" % (c,))
+    out.append("/-- §9.6: (finding, point, decision, where). -/")
+    out.append("def rows96 : List (String × String × String × String) := [\n%s\n]\n" % ",\n".join(
+        "  (%s, %s, %s, %s)" % tuple(s(x) for x in c) for c in rows96))
+
+    # --- section 5.5: the board in play
+    sec55 = " ".join(section(lines, r"^### 5\.5 ", r"^### 5\.6 "))
+    m = one(r"In play the board always has an empty square \(at most (\d+) pieces on (\d+) squares\)",
+            "section 5.5, pieces and squares", sec55)
+    out.append("/-- §5.5: \"at most … pieces on … squares\". -/")
+    out.append("def inPlay55 : Nat × Nat := (%s, %s)\n" % m.groups())
+
+    # --- section 7.3: the kinds that cannot carry `+`
+    sec73 = " ".join(section(lines, r"^### 7\.3 ", r"^### 7\.4 "))
+    m = one(r"A `\+` on any of the (\d+) kinds that cannot promote \(section 4\) is an error\. "
+            r"Under the English Wikipedia option it is (\d+) kinds \(section 4\)\.", "section 7.3", sec73)
+    out.append("/-- §7.3: kinds on which `+` is an error, by default and under the option. -/")
+    out.append("def noPlus73 : Nat × Nat := (%s, %s)\n" % m.groups())
+
+    # --- section 7.5: the examples of the trailing `+`
+    sec75 = " ".join(section(lines, r"^### 7\.5 ", r"^## 8\. "))
+    one(r"A capture that leaves the piece as it was has no `\+`: a Teaching king that captures a Deva, for example, "
+        r"or a Dragon king that captures a Pawn\. A piece that cannot promote still converts \(5\.6\), and that "
+        r"move has a `\+`: a Dragon horse that captures a Dark spirit becomes a Buddhist spirit\.",
+        "section 7.5, examples of the trailing +", sec75)
+    out.append("/-- §7.5: the examples of the trailing `+`, as (mover, captured, piece after). The sentence is "
+               "matched word for word by `gen_data.py`; the notations are those of the pieces it names. -/")
+    out.append("def plusExamples75 : List (String × String × String) := "
+               "[(\"+DV\", \"DV\", \"+DV\"), (\"DK\", \"PA\", \"DK\"), (\"DH\", \"DS\", \"+DS\")]\n")
+
+    # --- section 6: the move limit and a starting SFEN; section 7.1: the separator
+    sec6 = " ".join(section(lines, r"^## 6\. ", r"^## 7\. "))
+    one(r"A game set up from an SFEN starts there: the move number of the SFEN plays no part\.",
+        "section 6, move limit and SFEN", sec6)
+    one(r"Check is determined anew in every position: a move of either side can give the royal a protector "
+        r"or take one away\.", "section 6, check", sec6)
+    sec71 = " ".join(section(lines, r"^### 7\.1 ", r"^### 7\.2 "))
+    one(r"The fields are separated by single spaces\. A reader requires exactly four fields",
+        "section 7.1, separator", sec71)
+    one(r"This happens exactly when one of the two squares holds a Deva or a Teaching king, the other a Dark spirit "
+        r"or a Buddhist spirit, and the moving piece is not a royal or a Drunk elephant\. In no other case does "
+        r"the order of capture matter\.", "section 5.6, order of capture",
+        " ".join(section(lines, r"^### 5\.6 ", r"^### 5\.7 ")))
+    one(r"every other square that a lion move or a line multi-step move reaches at a later landing, it also reaches "
+        r"as its only landing\. The one exception is the piece's own start square, and the Emperor is never there\.",
+        "section 5.5, rule 4", sec55)
+    out.append("/-- Sentences of v0.3 that `gen_data.py` requires word for word (it stops if one is missing): "
+               "§5.5 rule 4, §5.6 order of capture, §6 move limit and SFEN, §6 check, §7.1 separator, §7.5 examples. -/")
+    out.append("def sentencesV03 : Nat := 6\n")
 
     out.append("end Tai.Doc")
     return "\n".join(out) + "\n"

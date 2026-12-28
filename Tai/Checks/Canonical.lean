@@ -158,17 +158,23 @@ def perftByPath (R : Rules) (pos : Position) : Nat × Nat :=
   let first := (legalMovesRaw R pos).eraseDups
   (first.length, first.foldl (fun acc m => acc + ((legalMovesRaw R (pos.play R m)).eraseDups).length) 0)
 
-/-- (native_decide) §7.5 and §8.2 "Counting moves" of v0.2. The perft values
-stated in §7.5 are the model's at depths 1 and 2 (depth 3 is compared by
-`scripts/make_golden.py`). Counted by path, as Shogitter's engine counts, the
-initial position has 307 and 94 508; `scripts/compare_shogitter.py --perft`
-gets the same two numbers from the engine's own perft command. The last line
-pins the numbers that §8.2 quotes from the comparison of games to what
+/-- (native_decide) §7.5 and §8.2 "Counting moves" (reworded in v0.3). The
+perft values stated in §7.5 are the model's at depths 1 and 2 (depth 3 is
+compared by `scripts/make_golden.py`). Counted by path, as Shogitter's engine
+counts, the initial position has 307 and 94 508; `scripts/compare_shogitter.py
+--perft` gets the same two numbers from the engine's own perft command, and
+304 and 92 675 different positions from its move lists. §8.2 now states the
+five pairs in this order: the engine's perft command, the moves of this
+specification, this specification by path, the positions behind the engine's
+lists, the figures of the engine's documentation. "Both give 304 positions":
+see also `shogitter_differences_initial_position`. The last line pins the
+numbers that §8.2 quotes from the comparison of games to what
 `scripts/compare_shogitter.py --games 12 --plies 500` prints. -/
 theorem perft_stated_and_by_path :
     Doc.perftStated = [304, 92675, 28481873]
     ∧ perftByPath .std startPositionFast = (307, 94508)
-    ∧ Doc.shogitterCounts = (307, 304, 92676, 92675)
+    ∧ Doc.shogitterCounts = [(307, 94508), (304, 92675), (307, 94508), (304, 92675), (304, 92676)]
+    ∧ Doc.shogitterBoth = 304
     ∧ Doc.shogitterGames = (5815, 12, 1441754) := by
   native_decide
 

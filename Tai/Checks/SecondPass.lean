@@ -141,8 +141,7 @@ def d16 : List String :=
     "9.5: the numbers of findings stated and the rows of the table"
   ++ note (Doc.rows95.map (·.1) == ["G1", "G2", "G3", "G4", "G5", "M1", "M2", "M3", "M4", "M5",
       "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"]) "9.5: the findings listed"
-  ++ note (Doc.version == "v0.2" && ((notesRaw.lookup "version").map (·.startsWith "0.2")) == some true)
-    "version of the document and of the JSON"
+  -- the version is checked in `d17` (Checks/ThirdPass.lean)
 
 theorem d16_ok : d16 = [] := by native_decide
 
