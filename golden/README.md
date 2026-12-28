@@ -1,10 +1,14 @@
 # Golden data for a Tai Shogi move generator
 
-Test data for the next step (the engine), for the rules of `tai_spec_en.md` v0.2 and `tai_pieces.json` (v0.2). The data was made for v0.1 under the readings of the first report; v0.2 states those readings as rules (its section 9.5), and no expected value changed. One game and three SFEN strings were added for sentences that are new in v0.2. The few places where the model still has to read the text are named under "Rules and readings that the data depends on" below.
+Test data for the engine, for the rules of `tai_spec_en.md` v0.3 and `tai_pieces.json` (v0.3). The data was made for v0.1 under the readings of the first report; v0.2 and v0.3 state those readings as rules (sections 9.5 and 9.6 of the specification), and no expected value changed. One game and three SFEN strings were added for sentences that were new in v0.2. For step 4 (the engine), files for the English Wikipedia promotion table were added; the files of the default table are byte for byte what they were.
+
+**Two promotion tables.** The specification has a default promotion table (88 kinds promote) and an option, the table of the English Wikipedia (36 kinds promote; section 4, "Option"). The table is a setting of the program and is not written in an SFEN, so every file here belongs to one table and must be used with that table only. The files with `enwiki` in their name belong to the option, all others to the default table.
 
 Every expected value was printed by the Lean model (`lake exe tai`) and compared, line by line, with an independent Python implementation of the rules (`scripts/crosscheck.py`). A file is written only if the two agree on all of it. `scripts/make_golden.py` regenerates the directory; its output is deterministic.
 
 ## Files
+
+Default promotion table:
 
 | File | Content |
 | --- | --- |
@@ -12,11 +16,30 @@ Every expected value was printed by the Lean model (`lake exe tai`) and compared
 | `special.txt` | 45 hand-picked positions, one or more for every special rule, with all legal moves (11,228), all other valid move strings (1,186), and 131 strings that must be refused |
 | `positions-games-NN.txt.gz` | 350 positions from 15 pseudo-random games of 40, 120, 300 and 700 plies, with all legal moves |
 | `positions-random-NN.txt.gz` | 280 positions of randomly placed pieces, with all legal moves |
-| `positions-enwiki-NN.txt.gz` | 50 positions of randomly placed pieces under the English Wikipedia promotion table (spec 4, "Option"), with all legal moves |
 | `games.txt` | 21 games for the end of the game: repetition with each outcome, royal capture, a move cut short, no legal move, conversion in play, the move limit |
 | `sfen.txt` | 39 SFEN strings that a reader must accept or reject |
 
-The `.gz` files are plain text compressed with gzip, 25 positions to a file: 4.3 MB in all, 183 MB when unpacked (the board after every move is written out). Read them as a stream, for example `gzip -dc golden/positions-games-*.txt.gz | ./your_test`.
+English Wikipedia promotion table (the option):
+
+| File | Content |
+| --- | --- |
+| `perft-enwiki.txt` | Perft of the initial position under the option, depths 1 to 3, in the form of `perft.txt`. The counts are those of the default table; they differ from depth 4 (see "Perft") |
+| `special-enwiki.txt` | 13 hand-picked positions for what the option changes, with all legal moves (2,351), all other valid move strings (315), and 44 strings that must be refused |
+| `positions-enwiki-games-NN.txt.gz` | 300 positions from 12 pseudo-random games of 40, 120, 300 and 700 plies played under the option, with all legal moves (93,225) |
+| `positions-enwiki-NN.txt.gz` (`01`, `02`) | 50 positions of randomly placed pieces, with all legal moves (47,887) |
+| `games-enwiki.txt` | 20 games: 8 for what the option changes, 9 games of `games.txt` that promote nothing and end in the same way, and 3 pseudo-random games of 150 to 300 plies from the initial position with many captures |
+| `sfen-enwiki.txt` | 18 SFEN strings that a reader must accept or reject under the option |
+
+The `.gz` files are plain text compressed with gzip, 25 positions to a file: 5.4 MB in all, 251 MB when unpacked (the board after every move is written out). Read them as a stream, for example `gzip -dc golden/positions-games-*.txt.gz | ./your_test`. Note that the pattern `positions-enwiki-*` matches both groups of the option, and that `positions-*` mixes the two tables.
+
+With the engine of this repository (`engine/README.md`):
+
+```sh
+tai-engine verify golden/special.txt                                             # default table
+gzip -dc golden/positions-games-*.txt.gz golden/positions-random-*.txt.gz | tai-engine verify -
+tai-engine --promotion enwiki verify golden/special-enwiki.txt                   # the option
+gzip -dc golden/positions-enwiki-*.txt.gz | tai-engine --promotion enwiki verify -
+```
 
 ## Conventions
 
@@ -51,7 +74,7 @@ end
 - `alias`: a valid move string that is not canonical, followed by the canonical string of the move it denotes. `aliases` lists every such string of the position. A reader of moves must accept each of them and take it for that move.
 - `reject`: a string that is not a move in this position. These are examples chosen by hand, not a complete list. Many of them are a legal move with the wrong `+`.
 
-Position ids: `gameGG-plyNNNN` is the position before ply `NNNN` of game `GG`. `random-all-PPP-KK` is a placement of up to `PPP` pieces drawn from all 181 notations (93 unpromoted, 88 promoted) for either side on random squares, plus one royal each (`EM`, `CP` or `+DE`). `random-special-PPP-KK` is the same with pieces drawn from the special pieces only (lion move, line multi-step move, hook move, flying slide, the two Great dragons, Deva and Dark spirit, the royals, and pieces that can be left without a move). `enwiki-…` are placements under the English Wikipedia promotion table, where only 36 kinds have a `+XX` notation.
+Position ids: `gameGG-plyNNNN` is the position before ply `NNNN` of game `GG`; `enwiki-gameGG-plyNNNN` is the same for a game played under the option. `random-all-PPP-KK` is a placement of up to `PPP` pieces drawn from all 181 notations (93 unpromoted, 88 promoted) for either side on random squares, plus one royal each (`EM`, `CP` or `+DE`). `random-special-PPP-KK` is the same with pieces drawn from the special pieces only (lion move, line multi-step move, hook move, flying slide, the two Great dragons, Deva and Dark spirit, the royals, and pieces that can be left without a move). `enwiki-…` are placements under the English Wikipedia promotion table, where only 36 kinds have a `+XX` notation.
 
 Together the 630 positions of the default table contain every one of the 181 notations for both sides. Of their 348,709 moves, 8,002 promote or convert, 19,177 capture and 140 end the game. The positions from games stay close to the initial position (the games are short for this board and nearly all their moves are quiet); the captures, promotions and game ends are mostly in the random placements.
 
@@ -78,6 +101,23 @@ Together the 630 positions of the default table contain every one of the 181 not
 | A piece with no move left; no legal move (4, 6) | `no-move-pieces`, `no-legal-move`, `no-legal-move-no-check` |
 
 Unless a position needs something else, a Sente Crown prince stands on `25y` and a Gote Crown prince on `25a`.
+
+### What `special-enwiki.txt` covers
+
+Use these positions with the option only. Under the default table most of their expected lines are wrong, which is the point of them: `tai-engine verify golden/special-enwiki.txt` without `--promotion enwiki` reports 16 mismatches.
+
+| What the option changes | Positions |
+| --- | --- |
+| The initial position: the same 304 moves | `enwiki-initial` |
+| A capture by a kind that does not promote under the option: no `+`, the piece stays what it is | `enwiki-pawn-captures`, `enwiki-kinds-that-do-not-promote` |
+| A capture by a kind that promotes under both tables | `enwiki-kinds-that-promote` |
+| `+OR` is a Wizard stork (a Bat by default); `+KR` is a Great dragon under both tables | `enwiki-old-rat`, `enwiki-kirin` |
+| Conversion (5.6) applies to the kinds that do not promote, and the move has a `+`; the royals do not convert | `enwiki-conversion`, `enwiki-royals-do-not-convert`, `enwiki-eagle-two-captures` |
+| "Same move, whichever piece" (7.5) for two pieces that by default would each promote | `enwiki-two-eagles-igui` |
+| The last royal captured inside a multi-landing move, by a piece that does not promote and by one that does | `enwiki-last-royal-no-promotion`, `enwiki-last-royal-promotion` |
+| Promoted pieces do not change when they capture | `enwiki-promoted-pieces` |
+
+The Free bear, the only piece with a flying slide, does not exist under the option (the Blind bear does not promote there), so no position of the option has one; `+BB` is refused in `sfen-enwiki.txt`.
 
 ## `games.txt`
 
@@ -128,6 +168,19 @@ Rules applied (spec 6), in this order: a side without royals has lost. Otherwise
 | `move-limit-and-repetition`, `move-limit-and-royal-capture` | The other end conditions are looked at first |
 | `move-limit-and-move-number` | The limit counts the plies of the game, whatever the move number of the starting SFEN (added for v0.2) |
 
+`games-enwiki.txt`, for the option:
+
+| Game | Shows |
+| --- | --- |
+| `enwiki-captures-without-promotion`, `enwiki-lance-takes-the-royal` | Captures by kinds that do not promote under the option: no `+`, also when the capture ends the game |
+| `enwiki-plus-is-not-a-move`, `enwiki-missing-plus-is-not-a-move` | The string of the other table is not a move: `13m13l+` for a Pawn, `13m13e` for a Rook |
+| `enwiki-conversion-in-play` | A Pawn and a Lance convert to Teaching king |
+| `enwiki-old-rat-in-play` | An Old rat becomes a Wizard stork and moves as one |
+| `enwiki-eagle-ends-the-game` | A move that would go on after the capture of the last royal is not a move |
+| `enwiki-move-limit-with-captures` | The move limit after captures |
+| `enwiki-repetition-draw` … `enwiki-move-limit-and-repetition` (9 games) | Games of `games.txt` without promotion: every line is the same under the option |
+| `enwiki-random-game-1` to `-3` | 150, 300 and 268 plies from the initial position with many captures; the third ends by capture of the last royal |
+
 ## `perft.txt`
 
 ```text
@@ -160,30 +213,27 @@ reject <SFEN>
 
 A reader must load the `accept` lines and refuse the `reject` lines (spec 7.1, 7.3): wrong number of ranks or squares, unknown code, `+` on a kind that cannot promote, a side without a royal, a leading zero in a count of empty squares, digits that run together, a number of fields other than four. The content of the third field and of the move number is ignored. Positions that cannot arise in play for other reasons are accepted.
 
-## Rules and readings that the data depends on
+## Rules that the data depends on
 
-In v0.1 these were readings of the model. v0.2 states each of them as a rule; the section is given.
+In v0.1 these were readings of the model. v0.2 and v0.3 state each of them as a rule; the section is given. Nothing is left to a reading.
 
-| Rule | Spec v0.2 | Where it shows |
+| Rule | Spec v0.3 | Where it shows |
 | --- | --- | --- |
-| A piece that captures the last royal inside a multi-landing move promotes or converts as after any move | 6 "End of the game" | `<plus>` and the board after the move on move lines with `<ends>` = 1; `last-royal`, `lion-two-royals`; game `last-royal-inside-a-move` |
+| A piece that captures the last royal inside a multi-landing move promotes or converts as after any move | 6 "End of the game" | `<plus>` and the board after the move on move lines with `<ends>` = 1; `last-royal`, `lion-two-royals`; game `last-royal-inside-a-move`; `enwiki-last-royal-promotion` |
 | `+` is written exactly when the piece after the move is not the piece before it: a Teaching king that captures a Deva or a Teaching king, and a Buddhist spirit that captures a Dark spirit or a Buddhist spirit, have no `+` | 5.6, 7.5 | `conversion-cases` (`17m17l`), and any such move in the random placements |
+| A piece that cannot promote and captures one of the four pieces of 5.6 converts, and its move has a `+`; a royal does not convert | 5.6, 7.5 | `conversion-cases` (`7m7l+`, `10m10l+`), `enwiki-conversion`, `enwiki-royals-do-not-convert`, and any such move in the random placements |
 | A Deva that captures a Dark spirit becomes a Buddhist spirit, and a Dark spirit that captures a Deva a Teaching king | 5.6 | `conversion-cases` (`22m21l+`) |
 | The Emperor's test applies when the captured piece is the last royal | 5.5 rule 3 | `emperor-last-royal` |
-| The move limit is counted in plies, and the other end conditions come first | 6 | the `move-limit` games |
-| Under the English Wikipedia table a `+` on one of the 57 kinds that do not promote there is an error, and conversion still applies to every piece | 4 | `positions-enwiki-*` |
-
-Three places are still read by the model (REPORT.md, findings C1, W12, W13):
-
-| Reading | Where it shows |
-| --- | --- |
-| A piece that cannot promote and captures one of the four pieces of 5.6 converts, and its move has a `+` (5.6; the example in 7.5 says otherwise) | `conversion-cases` (`7m7l+`, `10m10l+`), and any such move in the random placements |
-| The move limit counts the plies of the game record; the move number of the starting SFEN plays no part | game `move-limit-and-move-number` |
-| The fields of an SFEN are separated by single spaces | none of the lines of `sfen.txt` has two spaces in a row |
+| The move limit is counted in plies of the game, the move number of the starting SFEN plays no part, and the other end conditions come first | 6 | the `move-limit` games |
+| The fields of an SFEN are separated by single spaces | 7.1 | `sfen.txt`: "five fields" (and no accepted line has two spaces in a row) |
+| Under the English Wikipedia table a `+` on one of the 57 kinds that do not promote there is an error, and conversion still applies to every piece | 4, 7.3 | `sfen-enwiki.txt`, `special-enwiki.txt`, `positions-enwiki-*` |
 
 ## Regenerating
 
 ```sh
 lake build tai
 python3 scripts/make_golden.py                  # perft 3 takes most of the time; --no-perft3 leaves it out
+python3 scripts/make_golden.py --only-enwiki    # only the files added for the option
 ```
+
+The files of the option use their own random numbers, so the files of the default table do not depend on them: adding to the option does not change a byte of the others.
