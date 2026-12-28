@@ -152,4 +152,21 @@ theorem perft_initial :
     perft .std startPositionFast 1 = 304 ∧ perft .std startPositionFast 2 = 92675 := by
   native_decide
 
+/-- The number of sequences of `d` valid move strings (one per path, moves
+with the same result not merged), for `d` = 1 and 2. -/
+def perftByPath (R : Rules) (pos : Position) : Nat × Nat :=
+  let first := (legalMovesRaw R pos).eraseDups
+  (first.length, first.foldl (fun acc m => acc + ((legalMovesRaw R (pos.play R m)).eraseDups).length) 0)
+
+/-- (native_decide) §7.5 and §8.2 "Counting moves" of v0.2. The perft values
+stated in §7.5 are the model's at depths 1 and 2 (depth 3 is compared by
+`scripts/make_golden.py`). Counted by path, as Shogitter's engine counts, the
+initial position has 307 and 94 508; `scripts/compare_shogitter.py --perft`
+gets the same two numbers from the engine's own perft command. -/
+theorem perft_stated_and_by_path :
+    Doc.perftStated = [304, 92675, 28481873]
+    ∧ perftByPath .std startPositionFast = (307, 94508)
+    ∧ Doc.shogitterCounts = (307, 304, 92676, 92675) := by
+  native_decide
+
 end Tai.Check

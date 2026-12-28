@@ -23,6 +23,10 @@ or against a piece with the lion move is counted under "lion". Everything else
 that differs from the `shogitter` list is printed: it is a difference that
 8.2 does not list.
 
+With `--perft` the script prints the engine's own perft of the initial
+position at depths 1 and 2, the number of different positions behind it, and
+the same two counts from crosscheck.py.
+
 With `--cases` the script prints, for a list of hand-made positions, what the
 engine and the specification say about the moves that the text of the
 specification leaves open.
@@ -41,7 +45,6 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import crosscheck as cc
 
-SHOGITTER_FIEND = "lion ; F3 B3 L3 R3 FL3 FR3 BL3 BR3"   # spec 8.2, the row of +LI
 LION_NOTATIONS = {"LI", "+EB", "+LI", "+DS"}
 
 
@@ -56,7 +59,12 @@ def shogitter_table():
                 p = k2["promotes_to"]
                 if p is not None and p["same_move_as"] == code:
                     table["+" + c2] = new
-    table["+LI"] = cc.Move_(SHOGITTER_FIEND)
+    for e in cc.DATA["promoted_only"]:                # the Furious fiend +LI (spec 8.2)
+        if e.get("shogitter_move_text"):
+            for w in e["written_as"]:
+                table[w] = cc.Move_(e["shogitter_move_text"])
+    if table["+LI"] is cc.MOVE_DEFAULT["+LI"]:
+        sys.exit("the JSON has no shogitter_move_text for +LI")
     return table
 
 
@@ -230,16 +238,53 @@ def run_cases(exe):
     return 0
 
 
+def position_key(their_json):
+    pos = json.loads(their_json)
+    pos = pos.get("position", pos)
+    return json.dumps([pos["sideToMove"], sorted((tuple(p["at"]), p["piece"], p["color"], str(p.get("origin")))
+                                                  for p in pos["pieces"])])
+
+
+def run_perft(exe):
+    """Spec 8.2 "Counting moves": the engine counts by path."""
+    start_json = engine(exe, "startpos", "")
+    own = [json.loads(engine(exe, "perft", start_json, ["--depth", str(d)]))["nodes"] for d in (1, 2)]
+    print("engine, its own perft command:           depth 1 = %d, depth 2 = %d" % tuple(own))
+    children = {}
+    for mv in json.loads(engine(exe, "moves", start_json)):
+        st = engine(exe, "apply", start_json, ["--move", json.dumps(mv)])
+        children.setdefault(position_key(st), st)
+    total = 0
+    for st in children.values():
+        out = json.loads(engine(exe, "oracle", json.dumps(json.loads(st)) + "\n"))
+        total += len({position_key(json.dumps(t)) for t in out["transitions"]})
+    print("engine, different positions:             depth 1 = %d, depth 2 = %d" % (len(children), total))
+    with open(os.path.join(cc.ROOT, "tai_startpos.sfen"), encoding="utf-8") as f:
+        board, turn = cc.parse_sfen(f.read().strip())
+    first = cc.valid_moves(board, turn)
+    paths2 = sum(len(cc.valid_moves(cc.apply(board, m), cc.other(turn))) for m in first)
+    print("specification, valid strings (by path):  depth 1 = %d, depth 2 = %d" % (len(first), paths2))
+    moves1 = cc.legal_moves(board, turn)
+    moves2 = sum(len(cc.legal_moves(cc.apply(board, m), cc.other(turn))) for m in moves1)
+    print("specification, moves (7.5):              depth 1 = %d, depth 2 = %d" % (len(moves1), moves2))
+    ok = own == [len(first), paths2] and [len(children), total] == [len(moves1), moves2]
+    print("agree" if ok else "DIFFER")
+    return 0 if ok else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("exe")
     ap.add_argument("--cases", action="store_true", help="the hand-made cases instead of the games")
+    ap.add_argument("--perft", action="store_true", help="perft 1 and 2 of the initial position, by path and by position")
     ap.add_argument("--games", type=int, default=6)
     ap.add_argument("--plies", type=int, default=300)
     ap.add_argument("--seed", type=int, default=63)
     args = ap.parse_args()
     if args.cases:
         return run_cases(args.exe)
+    if args.perft:
+        return run_perft(args.exe)
     rng = random.Random(args.seed)
     with open(os.path.join(cc.ROOT, "tai_startpos.sfen"), encoding="utf-8") as f:
         start = f.read().strip()

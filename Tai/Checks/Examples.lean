@@ -104,7 +104,7 @@ theorem emperor_moves :
 
 /-- The Emperor's test applies also when the captured piece is the last enemy
 royal, although the game would end with the capture and no recapture could
-follow (REPORT.md, G2). A Crown prince protects like any other piece. -/
+follow (§5.5 rule 3, stated in v0.2). A Crown prince protects like any other piece. -/
 theorem emperor_cannot_take_protected_last_royal :
     let pos := P .sente [("13y", "EM"), ("13a", "cp"), ("12a", "go")]
     isLegal pos "13y13a" = false ∧ isLegal pos "13y12a" = false
@@ -428,7 +428,8 @@ theorem perpetual_check_by_emperor :
 
 /-- The move limit is a parameter of `status`. With a limit of 5 the game is a
 draw after 5 plies and no sixth move can be played; a limit equal to the ply
-of a fourth occurrence gives the repetition result (REPORT.md, G3). -/
+of a fourth occurrence gives the repetition result (§6 "Order of the end
+conditions", v0.2). -/
 theorem move_limit :
     statusAfter posR2 (some 5) (cycleR2 ++ ["1w2w"]) = some (.draw .moveLimit)
     ∧ statusAfter posR2 (some 5) cycleR2 = some .ongoing
@@ -494,8 +495,8 @@ theorem sfen_reader :
     ∧ sfenOk ("12cp12/" ++ emptyRanks 23 ++ "/12Cp12 b - 1") = false
     ∧ sfenOk ("12cp12/" ++ emptyRanks 23 ++ "/12CP12 x - 1") = false := by native_decide
 
-/-- What the text does not settle and the model accepts (REPORT.md, readings):
-a third field other than `-`, and any move number. -/
+/-- §7.1 (v0.2): a reader ignores the content of the third field and of the
+move number. -/
 theorem sfen_reader_lenient :
     sfenOk ("12cp12/" ++ emptyRanks 23 ++ "/12CP12 b 5e 1") = true
     ∧ sfenOk ("12cp12/" ++ emptyRanks 23 ++ "/12CP12 w - 999") = true := by native_decide

@@ -310,6 +310,10 @@ SFEN_TESTS = [
     ("a `+` before a count", "reject", rows_sfen({1: "12cp12", 13: "+25", 25: "12CP12"})),
     ("a bad side to move", "reject", rows_sfen({1: "12cp12", 25: "12CP12"}, turn="x")),
     ("three fields", "reject", rows_sfen({1: "12cp12", 25: "12CP12"}, tail="-")),
+    # added for v0.2 of the specification (7.1: exactly four fields; the third field and the move number are ignored)
+    ("five fields", "reject", rows_sfen({1: "12cp12", 25: "12CP12"}, tail="- 1 x")),
+    ("a third field other than `-`: ignored", "accept", rows_sfen({1: "12cp12", 25: "12CP12"}, tail="5e 1")),
+    ("a move number that is not a number: ignored", "accept", rows_sfen({1: "12cp12", 25: "12CP12"}, tail="- x")),
 ]
 
 
@@ -377,6 +381,10 @@ GAMES = [
      ROOK_CHECK, 12, ["1x1y", "13y13x", "1y1x", "13x13y"] * 3, "sente_wins perpetual_check"),
     ("move-limit-and-royal-capture", "A limit of 1 and a capture of the last royal at ply 1: the capture decides",
      sfen_of("b", {"5m": "LA", "5c": "cp"}), 1, ["5m5c+"], "sente_wins royals_captured"),
+    # added for v0.2 of the specification (6: the limit counts plies from the start of the game; 7.1: the move
+    # number of the SFEN is ignored)
+    ("move-limit-and-move-number", "The limit counts the plies of the game; the move number of the starting SFEN "
+     "plays no part", ROOK_QUIET[:-1] + "100", 5, ["1w2w", "13y13x", "2w1w", "13x13y", "1w2w"], "draw move_limit"),
 ]
 
 

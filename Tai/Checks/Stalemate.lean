@@ -27,7 +27,7 @@ check there (the Emperor could capture the unprotected Crown prince), so
 Shogitter's rule (§8.2: a loss only when the side is not in check) differs
 from §6 in this position. No position occurs twice in the game. -/
 theorem stalemate_reachable :
-    Gen.stalemateGame.length = 468
+    Gen.stalemateGame.length = 468 ∧ Doc.status93 = (12, 8, 468)
     ∧ (stalemateEnd.map fun st => st.status .std none) = some (.won .gote .noLegalMove)
     ∧ (stalemateEnd.map fun st => st.pos.toSfen .std 469)
         = some "23IRCP/23PAKN/25/25/25/25/25/25/25/25/25/25/12em12/25/25/25/25/25/25/25/25/25/25/25/25 b - 469"

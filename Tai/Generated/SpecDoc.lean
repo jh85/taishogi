@@ -42,8 +42,8 @@ def rows31 : List Row31 := [
   ⟨"y", "TE", "Tengu", "天狗", 2, "F1 B1 L1 R1 ; FL^ FR^ BL^ BR^", (some "Gold general"), (some "GO")⟩,
   ⟨"y", "WD", "Wooden dove", "鳩槃", 2, "F2 B2 L2 R2 FL5 FR5 BL5 BR5", (some "Gold general"), (some "GO")⟩,
   ⟨"y", "RO", "Rook", "飛車", 2, "F* B* L* R*", (some "Gold general"), (some "GO")⟩,
-  ⟨"y", "DH", "Dragon horse", "竜馬", 2, "F1 B1 L1 R1 FL* FR* BL* BR*", none, none⟩,
-  ⟨"y", "DK", "Dragon king", "竜王", 2, "F* B* L* R* FL1 FR1 BL1 BR1", none, none⟩,
+  ⟨"y", "DH", "Dragon horse", "龍馬", 2, "F1 B1 L1 R1 FL* FR* BL* BR*", none, none⟩,
+  ⟨"y", "DK", "Dragon king", "龍王", 2, "F* B* L* R* FL1 FR1 BL1 BR1", none, none⟩,
   ⟨"y", "FK", "Free king", "奔王", 2, "F* B* L* R* FL* FR* BL* BR*", none, none⟩,
   ⟨"y", "GO", "Gold general", "金将", 2, "F1 B1 L1 R1 FL1 FR1", (some "Free gold"), none⟩,
   ⟨"y", "DV", "Deva", "提婆", 1, "L1 FL1 FR1 BR1", (some "Teaching king"), none⟩,
@@ -109,7 +109,7 @@ def rows31 : List Row31 := [
   ⟨"u", "CL", "Coiled serpent", "蟠蛇", 2, "F1 B1 BL1 BR1", (some "Free serpent"), none⟩,
   ⟨"u", "RD", "Reclining dragon", "臥龍", 2, "F1 B1 L1 R1 BL1 BR1", (some "Free dragon"), none⟩,
   ⟨"u", "CA", "Capricorn", "摩羯", 1, "FL^ FR^ BL^ BR^", (some "Gold general"), (some "GO")⟩,
-  ⟨"u", "DE", "Drunk elephant", "醉象", 1, "F1 L1 R1 FL1 FR1 BL1 BR1", (some "Crown prince"), (some "CP")⟩,
+  ⟨"u", "DE", "Drunk elephant", "酔象", 1, "F1 L1 R1 FL1 FR1 BL1 BR1", (some "Crown prince"), (some "CP")⟩,
   ⟨"u", "HM", "Hook mover", "鉤行", 1, "F^ B^ L^ R^", (some "Gold general"), (some "GO")⟩,
   ⟨"u", "VR", "Vermillion sparrow", "朱雀", 1, "F1 B* FL* FR* BL2 BR2", (some "Gold general"), (some "GO")⟩,
   ⟨"u", "RH", "Right chariot", "右車", 1, "F* B1 FR* BL*", (some "Gold general"), (some "GO")⟩,
@@ -286,6 +286,52 @@ def properties93 : List String := [
   "Whether a position with no legal move can actually occur.",
   "A side that loses by having its royals captured was in check immediately before.",
   "The initial position has 304 legal moves."
+]
+
+/-- The version in the title. -/
+def version : String := "v0.2"
+
+/-- §4 "Under the option": kinds that do not promote there, kinds with a `+XX` notation, the notations named as among them. -/
+def optionCounts : Nat × Nat × List String := (57, 36, ["+DV", "+DS"])
+
+/-- §4 "Under the option": the royal notations. -/
+def optionRoyals : List String := ["EM", "CP", "+DE"]
+
+/-- §7.5: perft of the initial position at depths 1 to 3, as stated. -/
+def perftStated : List Nat := [304, 92675, 28481873]
+
+/-- §8.2 "Counting moves": Shogitter's moves and positions in the initial position, its documented depth 2, the positions counted at depth 2. -/
+def shogitterCounts : Nat × Nat × Nat × Nat := (307, 304, 92676, 92675)
+
+/-- §8.2: positions, games and moves of the comparison with the engine, as stated. -/
+def shogitterGames : Nat × Nat × Nat := (5815, 12, 1441754)
+
+/-- §9.3: properties said to hold, said to be proved in general, plies of the game without a legal move. -/
+def status93 : Nat × Nat × Nat := (12, 8, 468)
+
+/-- §9.5: the numbers of gaps, mismatches and wording points stated. -/
+def counts95 : Nat × Nat × Nat := (5, 5, 8)
+
+/-- §9.5: (finding, point, decision, where). -/
+def rows95 : List (String × String × String × String) := [
+  ("G1", "Promotion when a multi-landing move captures the last royal", "The piece promotes or converts as after any move", "6, 8.2"),
+  ("G2", "The Emperor's test when the captured piece is the last royal", "The test applies", "5.5"),
+  ("G3", "Move limit: unit and order", "Plies in total; the other end conditions come first", "6"),
+  ("G4", "SFEN under the English Wikipedia option", "The table is an engine setting outside the SFEN; `+` on a kind that does not promote under the option is an error; conversion as by default", "4"),
+  ("G5", "Differences from Shogitter that 8.2 did not list", "Added: promotion on the last move, the `+` of a capture that does not change the kind, counting by path", "8.2"),
+  ("M1", "No Shogitter move string for the Furious fiend in the JSON", "Added to `promoted_only`", "JSON"),
+  ("M2", "Values of `board` in the JSON not described", "Described in `notes`", "JSON"),
+  ("M3", "\"Great dragon (promoted form)\" in the document, \"Great dragon\" in the JSON", "The JSON keeps the name and has `also_initial_kind`; `notes` explains it", "JSON"),
+  ("M4", "`notes.sfen` said that a converted piece is written by its origin code", "Corrected", "JSON"),
+  ("M5", "Kanji of `DH`, `DK`, `DE` differ from `jh85/taikyokushogi2`", "Changed to 龍馬, 龍王, 酔象 as there", "3.1, JSON"),
+  ("W1", "A Deva that captures a Dark spirit", "Becomes a Buddhist spirit; the bullets of 5.6 were reworded", "5.6"),
+  ("W2", "`+` when the kind does not change", "No `+`", "5.6, 7.5"),
+  ("W3", "\"Never promotes again\"", "A promoted piece can still convert", "4"),
+  ("W4", "\"A later landing\" in the Emperor's test", "Shortened; a later landing never adds anything", "5.5"),
+  ("W5", "Check by an Emperor", "Stated", "6"),
+  ("W6", "Digits in the SFEN", "Digits that follow each other are one number", "7.1"),
+  ("W7", "Third field and move number", "A reader ignores both", "7.1"),
+  ("W8", "Shogitter's Emperor rule not confirmed by running", "Confirmed", "8.2, 9.2")
 ]
 
 end Tai.Doc

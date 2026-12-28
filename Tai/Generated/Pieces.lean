@@ -54,13 +54,13 @@ def kindTable : Vector KindInfo 119 := #v[
     writtenAs := [], alsoInitial := false, shogitterId := (some "ag"), shogitterMoveText := none,
     shogitterMove := none,
     move := { slides := [(Dir.F, 99), (Dir.B, 99), (Dir.L, 99), (Dir.R, 99)], leaps := [], fly := [], hook := [], line := [], lion := false, emperor := false } },
-  { name := "Dragon horse", kanji := "竜馬", sfen := (some "DH"), count := 2,
+  { name := "Dragon horse", kanji := "龍馬", sfen := (some "DH"), count := 2,
     moveText := "F1 B1 L1 R1 FL* FR* BL* BR*", royalRaw := false,
     promoName := none, promoKanji := none, promoSameMoveAs := none, promoNotation := none,
     writtenAs := [], alsoInitial := false, shogitterId := (some "am"), shogitterMoveText := none,
     shogitterMove := none,
     move := { slides := [(Dir.F, 1), (Dir.B, 1), (Dir.L, 1), (Dir.R, 1), (Dir.FL, 99), (Dir.FR, 99), (Dir.BL, 99), (Dir.BR, 99)], leaps := [], fly := [], hook := [], line := [], lion := false, emperor := false } },
-  { name := "Dragon king", kanji := "竜王", sfen := (some "DK"), count := 2,
+  { name := "Dragon king", kanji := "龍王", sfen := (some "DK"), count := 2,
     moveText := "F* B* L* R* FL1 FR1 BL1 BR1", royalRaw := false,
     promoName := none, promoKanji := none, promoSameMoveAs := none, promoNotation := none,
     writtenAs := [], alsoInitial := false, shogitterId := (some "an"), shogitterMoveText := none,
@@ -456,7 +456,7 @@ def kindTable : Vector KindInfo 119 := #v[
     writtenAs := [], alsoInitial := false, shogitterId := (some "iu"), shogitterMoveText := none,
     shogitterMove := none,
     move := { slides := [], leaps := [], fly := [], hook := [Dir.FL, Dir.FR, Dir.BL, Dir.BR], line := [], lion := false, emperor := false } },
-  { name := "Drunk elephant", kanji := "醉象", sfen := (some "DE"), count := 1,
+  { name := "Drunk elephant", kanji := "酔象", sfen := (some "DE"), count := 1,
     moveText := "F1 L1 R1 FL1 FR1 BL1 BR1", royalRaw := false,
     promoName := (some "Crown prince"), promoKanji := (some "太子"), promoSameMoveAs := (some "CP"), promoNotation := (some "+DE"),
     writtenAs := [], alsoInitial := false, shogitterId := (some "cf"), shogitterMoveText := none,
@@ -639,8 +639,8 @@ def kindTable : Vector KindInfo 119 := #v[
   { name := "Furious fiend", kanji := "奮迅", sfen := none, count := 0,
     moveText := "lion ; F&3 B&3 L&3 R&3 FL&3 FR&3 BL&3 BR&3", royalRaw := false,
     promoName := none, promoKanji := none, promoSameMoveAs := none, promoNotation := none,
-    writtenAs := ["+LI"], alsoInitial := false, shogitterId := none, shogitterMoveText := none,
-    shogitterMove := none,
+    writtenAs := ["+LI"], alsoInitial := false, shogitterId := none, shogitterMoveText := (some "lion ; F3 B3 L3 R3 FL3 FR3 BL3 BR3"),
+    shogitterMove := (some { slides := [(Dir.F, 3), (Dir.B, 3), (Dir.L, 3), (Dir.R, 3), (Dir.FL, 3), (Dir.FR, 3), (Dir.BL, 3), (Dir.BR, 3)], leaps := [], fly := [], hook := [], line := [], lion := true, emperor := false }),
     move := { slides := [], leaps := [], fly := [], hook := [], line := [(Dir.F, 3), (Dir.B, 3), (Dir.L, 3), (Dir.R, 3), (Dir.FL, 3), (Dir.FR, 3), (Dir.BL, 3), (Dir.BR, 3)], lion := true, emperor := false } },
   { name := "Fragrant elephant", kanji := "香象", sfen := none, count := 0,
     moveText := "F2 B2 L2 R2 FL* FR* BL2 BR2", royalRaw := false,
@@ -936,6 +936,6 @@ def boardRaw : List (String × String) := [
 ]
 
 /-- `notes`, as written (key, value). -/
-def notesRaw : List (String × String) := [("directions", "F B L R FL FR BL BR as seen by the owner; Gote pieces are rotated 180 degrees"), ("move_text", "F3 = up to 3 squares, F* = unlimited, F!2 = leap to the 2nd square, !(x,y) = leap right x / forward y, F~ = slide jumping over any number of pieces, F^ = hook move, F&2 / F&3 = line multi-step move (spec 5.2), lion = lion move, emperor = Emperor move (spec 5.5)"), ("sfen", "ranks a..y; files 25..1; two-letter codes; + marks a promoted or converted piece by its origin code"), ("shogitter_move_text", "present only where this specification departs from the Shogitter reference engine")]
+def notesRaw : List (String × String) := [("directions", "F B L R FL FR BL BR as seen by the owner; Gote pieces are rotated 180 degrees"), ("move_text", "F3 = up to 3 squares, F* = unlimited, F!2 = leap to the 2nd square, !(x,y) = leap right x / forward y, F~ = slide jumping over any number of pieces, F^ = hook move, F&2 / F&3 = line multi-step move (spec 5.2), lion = lion move, emperor = Emperor move (spec 5.5)"), ("sfen", "ranks a..y; files 25..1; two-letter codes; + marks a promoted piece by the code it had before promotion; a converted piece is +DV or +DS whatever it was"), ("shogitter_move_text", "present, in kinds and in promoted_only, only where this specification departs from the Shogitter reference engine"), ("version", "0.2 (2026-12-28), with tai_spec_en.md v0.2"), ("board", "square -> code for a Sente piece, gote:code for a Gote piece; only occupied squares are listed"), ("promoted_only", "also_initial_kind is true for the Great dragon promoted from a Kirin (+KR): it has the name and kanji of the initial kind GD but a different move"), ("kanji", "the kanji of DH, DK and DE follow jh85/taikyokushogi2 (龍馬, 龍王, 酔象); other sources write 竜馬, 竜王, 醉象")]
 
 end Tai.Gen

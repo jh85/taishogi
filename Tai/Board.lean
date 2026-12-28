@@ -91,7 +91,8 @@ a run of empty squares is a decimal number; a piece is two letters, upper case
 for Sente and lower case for Gote, with `+` in front if promoted.
 
 A maximal string of digits is read as one number, so two runs of empty squares
-cannot follow each other (REPORT.md, W-sfen). -/
+cannot follow each other (§7.1, v0.2: "Digits that follow each other are one
+number"). -/
 
 inductive SfenTok where
   | empties (n : Nat)

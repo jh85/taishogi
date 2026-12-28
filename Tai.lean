@@ -25,3 +25,4 @@ import Tai.Checks.Examples
 import Tai.Checks.Emperor
 import Tai.Checks.Canonical
 import Tai.Checks.Stalemate
+import Tai.Checks.SecondPass

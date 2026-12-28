@@ -2,8 +2,7 @@
 Consistency of the data files with each other and with the document.
 
 Every check is a function returning the list of problems it finds, and a
-theorem stating what that list is: empty, or the one mismatch that REPORT.md
-records. The theorems are proved by `native_decide` (they compare strings,
+theorem stating that the list is empty. The theorems are proved by `native_decide` (they compare strings,
 which the kernel cannot evaluate in reasonable time); run `#eval` on a check to
 see what it reports.
 
@@ -173,8 +172,9 @@ def lineTableOk (n : Nat) (t : List (List Nat)) : Bool :=
 
 theorem j9_line_tables : lineTableOk 2 line2 = true ∧ lineTableOk 3 line3 = true := by decide +kernel
 
-/-- J10. `notes` has the four keys the script read. -/
-theorem j10_notes : notesRaw.map (·.1) = ["directions", "move_text", "sfen", "shogitter_move_text"] := by
+/-- J10. `notes` has the four keys the script read, and the four that v0.2 added. -/
+theorem j10_notes : notesRaw.map (·.1) = ["directions", "move_text", "sfen", "shogitter_move_text",
+    "version", "board", "promoted_only", "kanji"] := by
   native_decide
 
 /-! ## S: the initial position -/
@@ -186,7 +186,7 @@ theorem s1_startpos : startposFile = startposJson ∧ (parseSfen .std startposFi
 /-- S2. JSON `board` describes the same position: every entry is a square of
 the board, equal to what the SFEN puts there, and the number of entries is the
 number of pieces. A Gote piece is written `gote:XX` and a Sente piece `XX`
-with no prefix; `notes` does not describe the values (REPORT.md, M2). -/
+with no prefix, as `notes.board` says since v0.2. -/
 def s2 : List String :=
   note (boardRaw.length == (startBoard.pieces .std).length) "board: number of entries differs from the number of pieces"
   ++ (boardRaw.flatMap fun (sq, v) =>
@@ -403,9 +403,9 @@ def d11 : List String :=
     note (k.info.shogitterMoveText.isNone || (Doc.rows82.any fun r => r.2.1 == k.info.name))
       s!"8.2: {k.info.name} has a shogitter_move_text and no row")
 
-/-- §8.2 has six rows and the JSON five Shogitter moves: the Furious fiend
-`+LI` is a promoted form, and `promoted_only` has no field for it (REPORT.md, M1). -/
-theorem d11_result : d11 = ["8.2 +LI: the JSON has no shogitter_move_text for this piece"] := by native_decide
+/-- §8.2 has six rows and the JSON six Shogitter moves. (In v0.1 the Furious
+fiend `+LI` had none: finding M1 of the first report, settled in v0.2.) -/
+theorem d11_ok : d11 = [] := by native_decide
 
 /-- D12. §8.3: where the "Adopted" cell is a move string, it is the move of
 the piece named in the first cell. -/

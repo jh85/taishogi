@@ -52,7 +52,7 @@ theorem p2_notations :
 
 /-- (native_decide) The piece a `+XX` stands for depends on the promotion table
 in one case: `+OR` is a Bat under the default table and a Wizard stork under
-the option. The SFEN does not say which table is in force (REPORT.md, G-option). -/
+the option. The table in force is an engine setting outside the SFEN (§4, v0.2). -/
 theorem plus_or_depends_on_table :
     ((kindOfNotation? .std "+OR").map (·.info.name), (kindOfNotation? .enWiki "+OR").map (·.info.name))
       = (some "Bat", some "Wizard stork")

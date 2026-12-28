@@ -175,7 +175,8 @@ def gen_pieces(data):
     # a promoted-only form is found by the notation it is written as
     index_of_notation = {}
     for j, e in enumerate(only):
-        if set(e.keys()) != ONLY_KEYS:
+        # shogitter_move_text is given only where the move departs from Shogitter (notes)
+        if set(e.keys()) - {"shogitter_move_text"} != ONLY_KEYS:
             die("promoted_only[%d]: unexpected keys" % j)
         for w in e["written_as"]:
             if w in index_of_notation:
@@ -211,15 +212,18 @@ def gen_pieces(data):
                 "none" if sh is None else "(some %s)" % movespec(parse_move(sh, "kinds.%s.shogitter_move_text" % c)),
                 movespec(parse_move(k["move_text"], "kinds.%s.move_text" % c))))
     for j, e in enumerate(only):
+        sh = e.get("shogitter_move_text")
         rows.append(
             "  { name := %s, kanji := %s, sfen := none, count := 0,\n"
             "    moveText := %s, royalRaw := false,\n"
             "    promoName := none, promoKanji := none, promoSameMoveAs := none, promoNotation := none,\n"
-            "    writtenAs := %s, alsoInitial := %s, shogitterId := none, shogitterMoveText := none,\n"
-            "    shogitterMove := none,\n"
+            "    writtenAs := %s, alsoInitial := %s, shogitterId := none, shogitterMoveText := %s,\n"
+            "    shogitterMove := %s,\n"
             "    move := %s }" % (
                 s(e["name"]), s(e["kanji"]), s(e["move_text"]), lst(e["written_as"]),
-                boolean(e["also_initial_kind"]),
+                boolean(e["also_initial_kind"]), opt(sh),
+                "none" if sh is None else "(some %s)" % movespec(
+                    parse_move(sh, "promoted_only[%d].shogitter_move_text" % j)),
                 movespec(parse_move(e["move_text"], "promoted_only[%d].move_text" % j))))
     total = n_init + n_only
     out.append("/-- `kinds` of the JSON in file order (%d entries), then `promoted_only` (%d entries). -/"
@@ -543,6 +547,73 @@ def gen_specdoc(md):
     props = [ln[2:] for ln in sec93 if ln.startswith("- ")]
     out.append("/-- §9.3: the properties, as written. -/")
     out.append("def properties93 : List String := [\n%s\n]\n" % ",\n".join("  " + s(p) for p in props))
+
+    # ---------------------------------------------------------- added in v0.2
+    def num(x):
+        return int(x.replace(",", ""))
+
+    def one(pat, where, text=None):
+        m = re.search(pat, md if text is None else text)
+        if not m:
+            die("%s: sentence not found" % where)
+        return m
+
+    m = one(r"^# Tai Shogi Provisional Specification (v[0-9.]+) ", "title")
+    out.append("/-- The version in the title. -/")
+    out.append("def version : String := %s\n" % s(m.group(1)))
+
+    # --- section 4, "Under the option:"
+    sec4 = " ".join(section(lines, r"^## 4\. ", r"^## 5\. "))
+    m = one(r"A `\+` on any of the (\d+) kinds that do not promote there is an error for a reader\. "
+            r"Only (\d+) kinds have a `\+XX` notation; (.*?) are among them\.", "section 4, option", sec4)
+    out.append("/-- §4 \"Under the option\": kinds that do not promote there, kinds with a `+XX` notation, "
+               "the notations named as among them. -/")
+    out.append("def optionCounts : Nat × Nat × List String := (%s, %s, %s)\n"
+               % (m.group(1), m.group(2), lst(re.findall(r"`(\+[A-Z]{2})`", m.group(3)))))
+    m = one(r"The royals are the same three notations: (.*?)\.", "section 4, royals under the option", sec4)
+    out.append("/-- §4 \"Under the option\": the royal notations. -/")
+    out.append("def optionRoyals : List String := %s\n" % lst(re.findall(r"`(\+?[A-Z]{2})`", m.group(1))))
+
+    # --- section 7.5: perft
+    m = one(r"Perft of the initial position is ([\d,]+), ([\d,]+) and ([\d,]+) at depths 1 to 3\.", "section 7.5, perft")
+    out.append("/-- §7.5: perft of the initial position at depths 1 to 3, as stated. -/")
+    out.append("def perftStated : List Nat := %s\n" % lst([num(x) for x in m.groups()], nat))
+
+    # --- section 8.2: counts
+    sec82t = " ".join(sec82)
+    m = one(r"In the initial position it lists (\d+) moves, which lead to (\d+) different positions\. "
+            r"Its documentation gives ([\d,]+) for depth 2; counting different positions from its own move lists "
+            r"gives ([\d,]+)", "section 8.2, counting moves", sec82t)
+    out.append("/-- §8.2 \"Counting moves\": Shogitter's moves and positions in the initial position, its "
+               "documented depth 2, the positions counted at depth 2. -/")
+    out.append("def shogitterCounts : Nat × Nat × Nat × Nat := (%s)\n" % ", ".join(str(num(x)) for x in m.groups()))
+    m = one(r"on ([\d,]+) positions of (\d+) games \(([\d,]+) moves\)", "section 8.2, games", sec82t)
+    out.append("/-- §8.2: positions, games and moves of the comparison with the engine, as stated. -/")
+    out.append("def shogitterGames : Nat × Nat × Nat := (%s)\n" % ", ".join(str(num(x)) for x in m.groups()))
+
+    # --- section 9.3: the sentence on the status
+    sec93t = " ".join(sec93)
+    m = one(r"All (\w+) hold for v0\.1 .*?\. (\w+) are proved in general.*?a game of (\d+) plies",
+            "section 9.3, status", sec93t)
+    words = {"Eight": 8, "twelve": 12}
+    if m.group(1) not in words or m.group(2) not in words:
+        die("section 9.3: unexpected number words")
+    out.append("/-- §9.3: properties said to hold, said to be proved in general, plies of the game without a legal move. -/")
+    out.append("def status93 : Nat × Nat × Nat := (%d, %d, %s)\n" % (words[m.group(1)], words[m.group(2)], m.group(3)))
+
+    # --- section 9.5: the decisions
+    sec95 = section(lines, r"^### 9\.5 ", r"^## ")
+    m = one(r"found no contradiction, (\d+) gaps \(G\), (\d+) mismatches between document and data \(M\) "
+            r"and (\d+) wording points \(W\)", "section 9.5", " ".join(sec95))
+    out.append("/-- §9.5: the numbers of gaps, mismatches and wording points stated. -/")
+    out.append("def counts95 : Nat × Nat × Nat := (%s, %s, %s)\n" % m.groups())
+    rows95 = table_rows(sec95)
+    for c in rows95:
+        if len(c) != 4:
+            die("section 9.5: unexpected row %r" % (c,))
+    out.append("/-- §9.5: (finding, point, decision, where). -/")
+    out.append("def rows95 : List (String × String × String × String) := [\n%s\n]\n" % ",\n".join(
+        "  (%s, %s, %s, %s)" % tuple(s(x) for x in c) for c in rows95))
 
     out.append("end Tai.Doc")
     return "\n".join(out) + "\n"
