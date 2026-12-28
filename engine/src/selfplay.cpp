@@ -127,6 +127,7 @@ int runSelfplay(const Rules& R, const std::vector<std::string>& argv) {
 }
 
 // replay GAME_SEED [--avoid] [--no-mate] [--limit L]: the game of that seed in the format `game` reads.
+// With --at N[,N...]: only the positions after N plies.
 int runReplay(const Rules& R, const std::vector<std::string>& argv) {
     Args a = parseArgs(argv);
     if (a.positional.empty()) {
@@ -135,6 +136,29 @@ int runReplay(const Rules& R, const std::vector<std::string>& argv) {
     }
     GameOptions opt = gameOptions(a);
     GameRecord g = playGame(R, std::stoull(a.positional[0]), opt, true);
+    if (a.has("--at")) {
+        // only the positions after the given numbers of plies (comma separated), one SFEN per line;
+        // a number beyond the end of the game gives the final position
+        std::vector<uint64_t> at;
+        std::stringstream ss(a.get("--at", ""));
+        for (std::string item; std::getline(ss, item, ',');) at.push_back(std::stoull(item));
+        Position pos(R);
+        loadSfen(kStartSfen, pos);
+        MoveList legal;
+        Undo u;
+        for (uint64_t k = 0; k <= g.plies; ++k) {
+            for (uint64_t want : at)
+                if (want == k || (k == g.plies && want > k)) std::cout << toSfen(pos, addToNumber("1", k)) << '\n';
+            if (k == g.plies) break;
+            generateLegal(pos, legal);
+            const Move* found = nullptr;
+            for (const Move& m : legal)
+                if (moveString(m) == g.moves[k]) found = &m;
+            if (!found) return 1;
+            makeMove(pos, *found, u);
+        }
+        return 0;
+    }
     std::cout << kStartSfen << '\n';
     for (const std::string& m : g.moves) std::cout << m << '\n';
     const char* winner = winnerName(g.winner);

@@ -22,7 +22,7 @@ static const char* kUsage =
     "  bench [FILE]             speed on the initial position and on FILE's positions\n"
     "  genpos [options]         SFENs sampled from games\n"
     "  selfplay [options]       the game-length experiment, CSV output\n"
-    "  replay GAME_SEED [--avoid] [--no-mate]   one game of the experiment with all its moves\n"
+    "  replay GAME_SEED [--avoid] [--no-mate] [--at N,...]   one game of the experiment with all its moves\n"
     "FILE may be - for standard input. --promotion (default: default) is the promotion table of spec\n"
     "section 4; --enwiki is short for --promotion enwiki. --limit is the move limit in plies.\n";
 
