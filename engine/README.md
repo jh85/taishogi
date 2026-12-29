@@ -9,8 +9,9 @@ and the data files are not changed by anything here. [REPORT.md](REPORT.md) is t
 step 4, written on v0.3; what v0.4 changed (the move limit became a rule) is in
 [`../REPORT-v0.4.md`](../REPORT-v0.4.md). v0.5 changes wording only.
 
-**The move limit** of the rules is 10,000 plies (spec section 6; `kMoveLimit` in `src/tai.h`,
-checked against `move_limit_plies` of the JSON when the tables are compiled). `selfplay` and
+**The move limit** of the rules is 10,000 plies (spec section 6). The engine reads it from
+`move_limit_plies` of the JSON: `gen_tables.py` puts the number into `src/piece_data.inc`, and
+`kMoveLimit` (`src/tai.h`) is defined from there; the number is written nowhere else in the sources. `selfplay` and
 `replay` use it when no `--limit` is given. `game` replays a given record without a limit unless
 `--limit N` or `--limit rule` is given, so that a record can be replayed whatever its length.
 

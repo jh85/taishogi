@@ -7,10 +7,10 @@
 #include "movegen_impl.h"
 #include "piece_data.inc"
 
-static_assert(tai::kMoveLimit == kMoveLimitPliesData,
-              "kMoveLimit in tai.h is not move_limit_plies of tai_pieces.json");
-
 namespace tai {
+
+// Spec 6: the move limit of the rules, from the generated table file (move_limit_plies of the JSON).
+const int64_t kMoveLimit = kMoveLimitPliesData;
 
 //                     F   B   L   R  FL  FR  BL  BR      (as seen by Sente; x grows to Sente's right)
 const int kDx[8] = {0, 0, -1, 1, -1, 1, -1, 1};

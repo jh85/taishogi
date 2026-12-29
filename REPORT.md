@@ -2,6 +2,8 @@
 
 2026-12-29. Checked: `tai_spec_en.md` v0.5, `tai_pieces.json` (`notes.version` 0.5), `tai_startpos.sfen` (unchanged). The three input files were not changed. Earlier reports: `REPORT-v0.4.md` to `REPORT-v0.1.md`, and `engine/REPORT.md`.
 
+**After this report** (2026-12-29): F1 was decided by changing the engine, not the sentence. The engine now takes the move limit from the generated table file: `scripts/gen_tables.py` puts `move_limit_plies` into `engine/src/piece_data.inc`, `kMoveLimit` is defined from that number in `tables.cpp`, and the number is written nowhere else in the engine's sources. A copy of the engine built with 9,000 in the generated file ends the same game after 9,000 plies. §9.8 of v0.5 is true as it stands, and the specification stays at v0.5. `ctest`: 16 of 16.
+
 ## Result
 
 **Settled.** v0.5 changes wording only, and both programs confirm it: no rule, no table and no expected value changed. I found no contradiction and no gap. One sentence says a little more than the engine does (F1 below); it changes no result.

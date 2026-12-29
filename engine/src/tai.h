@@ -16,10 +16,12 @@ constexpr int NCODE = 93;          // two-letter codes
 constexpr int NNOT = 2 * NCODE;    // notations of one side: code * 2 + (1 if it carries `+`)
 constexpr int NPIECE = 1 + 2 * NNOT;
 
-// The move limit of the rules (section 6): a game that reaches 10,000 plies is a draw. The same for
-// both promotion tables. The number is checked against move_limit_plies of tai_pieces.json when
-// tables.cpp is compiled.
-constexpr int64_t kMoveLimit = 10000;
+// The move limit of the rules in plies (section 6): a game that reaches it is a draw. The same for
+// both promotion tables. The number is not written in the engine's sources: it is
+// move_limit_plies of tai_pieces.json, which scripts/gen_tables.py puts into the generated table
+// file piece_data.inc; tables.cpp defines the constant from there (constant initialization, so it
+// is set before any code runs).
+extern const int64_t kMoveLimit;
 
 // A square is y * N + x, with x = 25 - file (0 is file 25) and y = rank - 1 (0 is rank a).
 // This is the order in which SFEN writes the board. Sente moves towards y = 0.

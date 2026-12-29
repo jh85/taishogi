@@ -25,7 +25,7 @@ static const char* kUsage =
     "  replay GAME_SEED [--avoid] [--no-mate] [--at N,...]   one game of the experiment with all its moves\n"
     "FILE may be - for standard input. --promotion (default: default) is the promotion table of spec\n"
     "section 4; --enwiki is short for --promotion enwiki. --limit is a move limit in plies; `rule` is the\n"
-    "limit of spec section 6 (10,000). selfplay and replay use the limit of the rules when none is given;\n"
+    "limit of spec section 6. selfplay and replay use the limit of the rules when none is given;\n"
     "game replays a record without a limit when none is given.\n";
 
 int main(int argc, char** argv) {

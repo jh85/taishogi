@@ -211,8 +211,8 @@ def generate():
         out.append("static const char* const k%s[] = {%s};" % (name.capitalize(), ", ".join(cstr(x) for x in seqs)))
         out.append("constexpr int kN%s = %d;" % (name.capitalize(), len(seqs)))
     out.append("")
-    out.append("// Spec 6: the move limit in plies (move_limit_plies). tai.h has the constant kMoveLimit that the")
-    out.append("// engine uses; tables.cpp fails to compile if the two differ.")
+    out.append("// Spec 6: the move limit in plies (move_limit_plies). The engine's constant kMoveLimit (tai.h) is")
+    out.append("// defined from this number in tables.cpp; the number is written nowhere else in the engine.")
     out.append("constexpr long long kMoveLimitPliesData = %d;" % limit)
     out.append("")
     if data["startpos"] != start:

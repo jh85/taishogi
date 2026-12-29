@@ -253,8 +253,8 @@ constexpr int kNLine2 = 4;
 static const char* const kLine3[] = {"1", "10", "12", "121", "123", "13", "2", "21", "23", "3"};
 constexpr int kNLine3 = 10;
 
-// Spec 6: the move limit in plies (move_limit_plies). tai.h has the constant kMoveLimit that the
-// engine uses; tables.cpp fails to compile if the two differ.
+// Spec 6: the move limit in plies (move_limit_plies). The engine's constant kMoveLimit (tai.h) is
+// defined from this number in tables.cpp; the number is written nowhere else in the engine.
 constexpr long long kMoveLimitPliesData = 10000;
 
 static const char kStartSfenData[] =
