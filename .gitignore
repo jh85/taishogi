@@ -1,6 +1,9 @@
 # Lean build output
 .lake/
 
+# C++ build output (engine/build by CMake or build.sh, and variants such as engine/build-fixed)
+engine/build*/
+
 # Python caches
 __pycache__/
 *.py[cod]
@@ -8,16 +11,20 @@ __pycache__/
 # Editor and OS files
 *~
 *.swp
+*.swo
+.#*
+\#*#
 .vscode/
 .idea/
 .DS_Store
-
-# C++ build output
-engine/build*/
 
 # Raw per-game data of the game-length experiment (284 MB for the four variants).
 # Regenerate with engine/scripts/run_experiment.sh: the same seed gives the same games. See engine/README.md.
 engine/data/games_*.csv
 
-# Lean outputs kept by engine/scripts/check_perft4.py --save (one file per first move)
+# Lean's outputs kept by engine/scripts/check_perft4.py --save (one file per first move, 5 MB).
+# The tables of the two runs are engine/data/perft4_default.md and engine/data/perft4_enwiki.md.
 engine/data/perft4_lean/
+
+# An archive of an earlier step; not part of the repository.
+tai-shogi-step2-build.zip

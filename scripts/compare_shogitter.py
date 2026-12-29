@@ -276,8 +276,10 @@ def run_perft(exe):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("exe")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("exe", help="path of the binary haitaka_cli of Shogitter's engine, built with the feature "
+                                "`taishogi` from https://github.com/na2hiro/haitaka-variants (commit 4cb91f0); "
+                                "the engine is not part of this repository")
     ap.add_argument("--cases", action="store_true", help="the hand-made cases instead of the games")
     ap.add_argument("--perft", action="store_true", help="perft 1 and 2 of the initial position, by path and by position")
     ap.add_argument("--games", type=int, default=6)
