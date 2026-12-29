@@ -7,7 +7,7 @@ only. Results and open points: [REPORT.md](REPORT.md).
 The rules are those of `../tai_spec_en.md` v0.5 and `../tai_pieces.json` v0.5. The specification
 and the data files are not changed by anything here. [REPORT.md](REPORT.md) is the report of
 step 4, written on v0.3; what v0.4 changed (the move limit became a rule) is in
-[`../REPORT-v0.4.md`](../REPORT-v0.4.md). v0.5 changes wording only.
+[`../docs/REPORT-v0.4.md`](../docs/REPORT-v0.4.md). v0.5 changes wording only.
 
 **The move limit** of the rules is 10,000 plies (spec section 6). The engine reads it from
 `move_limit_plies` of the JSON: `gen_tables.py` puts the number into `src/piece_data.inc`, and

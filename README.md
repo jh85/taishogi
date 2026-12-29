@@ -63,7 +63,7 @@ record belongs to the table it was made under.
 | `golden/` | test data for a move generator; format in [`golden/README.md`](golden/README.md) |
 | `engine/` | the C++ engine core; see [`engine/README.md`](engine/README.md) |
 | `engine/data/` | results of the experiment (`summary.md`), move records of a few games (`records/`), the tables of the perft 4 check |
-| `REPORT*.md`, `engine/REPORT.md` | the reports, listed below |
+| `docs/` | the reports of the Lean check, one for each version of the specification, listed below |
 
 ## Build and check
 
@@ -164,11 +164,11 @@ data that later versions settled; the last pass found no contradiction and no ga
 
 | report | content |
 | --- | --- |
-| [`REPORT.md`](REPORT.md) | the check of v0.5, which changes wording only: settled, with one finding on a sentence about the move limit, decided by a change of the engine |
-| [`REPORT-v0.4.md`](REPORT-v0.4.md) | v0.4: the move limit as a rule, the numbers of section 9.7 against the data, perft 4 confirmed by Lean below every first move |
-| [`REPORT-v0.3.md`](REPORT-v0.3.md) | the third pass, on v0.3: how the revision settles the points of the second pass, and what is new in the reworded sentences |
-| [`REPORT-v0.2.md`](REPORT-v0.2.md) | the second pass, on v0.2: the findings of the first pass against the revised text |
-| [`REPORT-v0.1.md`](REPORT-v0.1.md) | the first pass, on v0.1: gaps, mismatches between document and data, the status of each property of section 9.3, the readings the model had to choose, the comparison with Shogitter's engine |
+| [`docs/REPORT.md`](docs/REPORT.md) | the check of v0.5, which changes wording only: settled, with one finding on a sentence about the move limit, decided by a change of the engine |
+| [`docs/REPORT-v0.4.md`](docs/REPORT-v0.4.md) | v0.4: the move limit as a rule, the numbers of section 9.7 against the data, perft 4 confirmed by Lean below every first move |
+| [`docs/REPORT-v0.3.md`](docs/REPORT-v0.3.md) | the third pass, on v0.3: how the revision settles the points of the second pass, and what is new in the reworded sentences |
+| [`docs/REPORT-v0.2.md`](docs/REPORT-v0.2.md) | the second pass, on v0.2: the findings of the first pass against the revised text |
+| [`docs/REPORT-v0.1.md`](docs/REPORT-v0.1.md) | the first pass, on v0.1: gaps, mismatches between document and data, the status of each property of section 9.3, the readings the model had to choose, the comparison with Shogitter's engine |
 | [`engine/REPORT.md`](engine/REPORT.md) | the C++ engine, written on v0.3: agreement with the golden data and with Lean, speed, the mate checker, the game-length experiment, the suggested move limit |
 
 ## Data that is not in the repository

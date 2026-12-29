@@ -1,13 +1,13 @@
 # Step 4 report: C++ engine core, the promotion table as an option, mate checker, random player, game length
 
 2026-12-28. Build and usage: [README.md](README.md). The report on specification v0.3 (Part 0 of
-this step) is [`../REPORT-v0.3.md`](../REPORT-v0.3.md). What `golden/` holds for each promotion table:
+this step) is [`../docs/REPORT-v0.3.md`](../docs/REPORT-v0.3.md). What `golden/` holds for each promotion table:
 [`../golden/README.md`](../golden/README.md).
 
 **After this report** (follow-up of the same day): the five points of section 9 were decided, and
 specification v0.4 makes the move limit of 10,000 plies a rule. This report is kept as it was
 written, on v0.3; only the references to the report on v0.3 were renamed. What changed with v0.4,
-and the check of the whole of perft 4 by Lean, is in [`../REPORT-v0.4.md`](../REPORT-v0.4.md).
+and the check of the whole of perft 4 by Lean, is in [`../docs/REPORT-v0.4.md`](../docs/REPORT-v0.4.md).
 
 Rules: `tai_spec_en.md` v0.3, `tai_pieces.json` v0.3, `tai_startpos.sfen`. The three files were
 not changed. "Default" is the promotion table of the specification (Shogitter's; 88 kinds
@@ -56,7 +56,7 @@ promote), "enwiki" or "the option" is the English Wikipedia table (36 kinds prom
 ## 0. Parts 0 and 1, in short
 
 - **Part 0.** The Lean project was rebuilt on v0.3 with regenerated data. C1, M6 and W9 to W16
-  are settled; `../REPORT-v0.3.md` gives the sentence that settles each. One new sentence is wider
+  are settled; `../docs/REPORT-v0.3.md` gives the sentence that settles each. One new sentence is wider
   than its rule (W17: "A piece that cannot promote still converts" in 7.5, but royals never
   convert), and there are three smaller remarks. After regeneration no existing file of
   `golden/` changed by a byte.
@@ -721,7 +721,7 @@ the specification leaves room; the alternative is given.
   royals on the board that is rare, since only a lion move or a line multi-step move takes two
   pieces. No game of the experiment ended by perpetual check.
 
-From the report on v0.3 (`../REPORT-v0.3.md`), for completeness: W17 (the sentence of 7.5 on pieces
+From the report on v0.3 (`../docs/REPORT-v0.3.md`), for completeness: W17 (the sentence of 7.5 on pieces
 that cannot promote is wider than 5.6; the engine, like the model, never converts a royal), and
 the remarks R1 to R3. R3 matters for the engine in one way: under the option 17 of the 26
 promoted-only kinds never occur, the Free bear among them, so there is no flying slide (5.4)
@@ -757,7 +757,7 @@ first moves only (section 1).
 ## 9. What you must decide
 
 1. **The move limit.** Suggested: 10,000 plies for both tables (section 6).
-2. **W17** of `../REPORT-v0.3.md`: the wording of the sentence in 7.5 ("A piece that cannot promote
+2. **W17** of `../docs/REPORT-v0.3.md`: the wording of the sentence in 7.5 ("A piece that cannot promote
    still converts"). Suggested: add "unless it is a royal". No behaviour depends on it.
 3. **Readings E1 and E2**: whether the player should do something else when a win in 3 meets a
    repetition. Neither case decided a game in the experiment.
