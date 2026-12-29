@@ -85,8 +85,11 @@ strings, game replays and perft counts in the format of `golden/`:
 .lake/build/bin/tai golden FILE         # legal moves of every SFEN line
 .lake/build/bin/tai strings FILE        # every other valid move string with its canonical string
 .lake/build/bin/tai game FILE           # replay games
-.lake/build/bin/tai perft tai_startpos.sfen 3
+.lake/build/bin/tai perft tai_startpos.sfen 2    # 304 and 92675, with the count below every first move
 ```
+
+The Lean program is a reference and is slow: depth 2 takes a few seconds, depth 3 about a quarter
+of an hour. The engine counts depth 4 in 15 seconds on 16 cores.
 
 Compare the Lean model with the independent Python implementation (Python 3, standard library):
 
