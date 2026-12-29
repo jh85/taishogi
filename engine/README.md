@@ -97,6 +97,8 @@ for f in special games sfen perft; do engine/build/tai-engine verify golden/$f.t
 gzip -dc golden/positions-games-*.txt.gz golden/positions-random-*.txt.gz | engine/build/tai-engine verify -
 for f in special games sfen perft; do engine/build/tai-engine --promotion enwiki verify golden/$f-enwiki.txt; done
 gzip -dc golden/positions-enwiki-*.txt.gz | engine/build/tai-engine --promotion enwiki verify -
+engine/build/tai-engine verify golden/perft.txt 4                             # with depth 4: 8 s on 16 cores
+engine/build/tai-engine --promotion enwiki verify golden/perft-enwiki.txt 4
 ```
 
 Compare with Lean (after `lake build tai`):
@@ -107,13 +109,14 @@ python3 engine/scripts/compare_lean.py golden positions.sfen
 python3 engine/scripts/compare_lean.py strings positions.sfen
 python3 engine/scripts/compare_lean.py --promotion enwiki golden positions-enwiki.sfen
 python3 engine/scripts/compare_lean.py [--promotion enwiki] [--limit N|rule] game games.txt
-python3 engine/scripts/check_perft4.py [--promotion enwiki]    # perft 3 after 58 first moves; Lean needs 13 minutes of one core for each
+python3 engine/scripts/check_perft4.py [--promotion enwiki]    # perft 3 after 58 first moves; Lean needs 13 minutes of one idle core for each
 python3 engine/scripts/check_perft4.py [--promotion enwiki] --all --save engine/data/perft4_lean --golden
                                                                # after all 304: the whole of perft 4
 ```
 
-`check_perft4.py` prints a Markdown table; the runs over all 304 first moves are kept as
-`engine/data/perft4_default.md` and `engine/data/perft4_enwiki.md`. `--save DIR` keeps Lean's
+`check_perft4.py` prints a Markdown table; the runs over all 304 first moves (2026-12-29, no
+disagreement under either table) are kept as `engine/data/perft4_default.md` and
+`engine/data/perft4_enwiki.md`. `--save DIR` keeps Lean's
 output for every first move, so that an interrupted run goes on where it stopped; `--golden`
 writes the lines of depth 4 into `golden/perft.txt` or `golden/perft-enwiki.txt` when everything
 agrees.

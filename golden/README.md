@@ -1,10 +1,10 @@
 # Golden data for a Tai Shogi move generator
 
-Test data for the engine, for the rules of `tai_spec_en.md` v0.4 and `tai_pieces.json` (v0.4). The data was made for v0.1 under the readings of the first report; v0.2 and v0.3 state those readings as rules (sections 9.5 and 9.6 of the specification), and no expected value changed. One game and three SFEN strings were added for sentences that were new in v0.2. For step 4 (the engine), files for the English Wikipedia promotion table were added; the files of the default table are byte for byte what they were. v0.4 sets the move limit of the rules at 10,000 plies: for it, one game per table that ends by this limit was added (`games-limit.txt`, `games-limit-enwiki.txt`). No line that existed was changed.
+Test data for the engine, for the rules of `tai_spec_en.md` v0.4 and `tai_pieces.json` (v0.4). The data was made for v0.1 under the readings of the first report; v0.2 and v0.3 state those readings as rules (sections 9.5 and 9.6 of the specification), and no expected value changed. One game and three SFEN strings were added for sentences that were new in v0.2. For step 4 (the engine), files for the English Wikipedia promotion table were added; the files of the default table are byte for byte what they were. v0.4 sets the move limit of the rules at 10,000 plies: for it, one game per table that ends by this limit was added (`games-limit.txt`, `games-limit-enwiki.txt`), and depth 4 was added to the two perft files. No line that existed was changed.
 
 **Two promotion tables.** The specification has a default promotion table (88 kinds promote) and an option, the table of the English Wikipedia (36 kinds promote; section 4, "Option"). The table is a setting of the program and is not written in an SFEN, so every file here belongs to one table and must be used with that table only. The files with `enwiki` in their name belong to the option, all others to the default table.
 
-Every expected value was printed by the Lean model (`lake exe tai`) and compared, line by line, with an independent Python implementation of the rules (`scripts/crosscheck.py`). A file is written only if the two agree on all of it. `scripts/make_golden.py` regenerates the directory; its output is deterministic.
+Every expected value was printed by the Lean model (`lake exe tai`) and compared, line by line, with an independent Python implementation of the rules (`scripts/crosscheck.py`). A file is written only if the two agree on all of it. The one exception is depth 4 of the two perft files, which is too large for Python: there the Lean model was compared with the C++ engine (see "`perft.txt`"). `scripts/make_golden.py` regenerates the directory; its output is deterministic.
 
 ## Files
 
@@ -12,7 +12,7 @@ Default promotion table:
 
 | File | Content |
 | --- | --- |
-| `perft.txt` | Perft of the initial position, Sente to move, depths 1 to 3, with the count below every first move at depths 2 and 3 |
+| `perft.txt` | Perft of the initial position, Sente to move, depths 1 to 4, with the count below every first move at depths 2, 3 and 4 |
 | `special.txt` | 45 hand-picked positions, one or more for every special rule, with all legal moves (11,228), all other valid move strings (1,186), and 131 strings that must be refused |
 | `positions-games-NN.txt.gz` | 350 positions from 15 pseudo-random games of 40, 120, 300 and 700 plies, with all legal moves |
 | `positions-random-NN.txt.gz` | 280 positions of randomly placed pieces, with all legal moves |
@@ -24,7 +24,7 @@ English Wikipedia promotion table (the option):
 
 | File | Content |
 | --- | --- |
-| `perft-enwiki.txt` | Perft of the initial position under the option, depths 1 to 3, in the form of `perft.txt`. The counts are those of the default table; they differ from depth 4 (see "Perft") |
+| `perft-enwiki.txt` | Perft of the initial position under the option, depths 1 to 4, in the form of `perft.txt`. At depths 1 to 3 the counts are those of the default table; at depth 4 they differ below 25 first moves (see "`perft.txt`") |
 | `special-enwiki.txt` | 13 hand-picked positions for what the option changes, with all legal moves (2,351), all other valid move strings (315), and 44 strings that must be refused |
 | `positions-enwiki-games-NN.txt.gz` | 300 positions from 12 pseudo-random games of 40, 120, 300 and 700 plies played under the option, with all legal moves (93,225) |
 | `positions-enwiki-NN.txt.gz` (`01`, `02`) | 50 positions of randomly placed pieces, with all legal moves (47,887) |
@@ -194,7 +194,7 @@ perft <depth> <count>
 divide <depth> <move> <count>
 ```
 
-`perft <d> <n>`: the initial position has `n` sequences of `d` legal moves. `divide <d> <move> <n>`: `n` of the sequences of length `d` begin with `<move>`; these lines are given for depths 2 and 3, and for each depth they add up to its count.
+`perft <d> <n>`: the initial position has `n` sequences of `d` legal moves. `divide <d> <move> <n>`: `n` of the sequences of length `d` begin with `<move>`; these lines are given for depths 2, 3 and 4, and for each depth they add up to its count.
 
 Definition used (spec 7.5): perft(position, 0) = 1. For d ≥ 1, perft(position, d) is 0 if either side has no royal (the game is over), and otherwise the sum of perft(position after m, d − 1) over the legal moves m of the position, each move counted once in the sense of spec 7.5. Repetition and the move limit are not looked at.
 
@@ -203,12 +203,15 @@ Definition used (spec 7.5): perft(position, 0) = 1. For d ≥ 1, perft(position,
 | 1 | 304 | Lean (also as a theorem, `perft_initial`) and Python |
 | 2 | 92,675 | Lean (also as a theorem) and Python, below every first move |
 | 3 | 28,481,873 | Lean and Python, below every first move |
+| 4 | 8,756,798,986 under the default table, 8,756,794,560 under the option | Lean and the C++ engine, below every first move; not Python |
 
-No game is over within the first three plies from the initial position, so the counts do not depend on how an ended game is treated.
+No game is over within the first three plies from the initial position: after each of the 28,481,873 sequences of three moves both sides still have a royal, under either table. The counts of depths 1 to 4 therefore do not depend on how an ended game is treated. A royal can be captured from ply 2 on (279 of the 92,675 second moves capture Sente's Emperor), but each side starts with two royals.
 
 **Under the option** (`perft-enwiki.txt`) the counts of depths 1 to 3 are the same, below every first move, and they must be. The table in force matters only once a piece other than an Emperor has captured. From the initial position that happens at ply 2 at the earliest, when a Gote piece captures Sente's Emperor on rank h or i, and the kind this piece then is shows only at ply 4, when it moves again; at ply 3 Sente's moves do not depend on it, because Sente's Emperor is gone.
 
-**Depth 4** is not in the files. The engine counts 8,756,798,986 under the default table and 8,756,794,560 under the option. The two differ below 25 first moves of the Emperor (`13y1h` to `13y7h`, `13y9h` to `13y17h`, `13y19h` to `13y25h`, `13y8i`, `13y18i`), by 4,426 in all. `engine/REPORT.md` section 1 says below which first moves the Lean executable has confirmed the engine's counts; `engine/scripts/check_perft4.py` repeats the check.
+**Depth 4** is 8,756,798,986 under the default table and 8,756,794,560 under the option. The two differ below 25 first moves of the Emperor (`13y1h` to `13y7h`, `13y9h` to `13y17h`, `13y19h` to `13y25h`, `13y8i`, `13y18i`), by 4,426 in all. Below each of the 25 the whole difference follows one second move, the capture of the Emperor by the Pawn or the Go-between in front of it (`13g13h+` under the default table, `13g13h` under the option): the Pawn becomes a Gold general and the Go-between a Free goer under the default table, and both stay what they were under the option.
+
+The lines of depth 4 were not made as the rest of the directory, because Python is too slow for them. `engine/scripts/check_perft4.py --all --golden` takes the position after each of the 304 first moves, lets the Lean executable count perft 3 of it with the count below every second move, and compares Lean's whole output with the C++ engine's and the count with the engine's `divide 4`. The lines were written, with Lean's numbers, after all 304 first moves had agreed under both tables; with them the two programs agree below every one of the 92,675 beginnings of two moves (2026-12-29; 171 and 168 hours of processor time for Lean, 15 seconds for the engine). The tables of the two runs are `engine/data/perft4_default.md` and `engine/data/perft4_enwiki.md`. `scripts/make_golden.py` does not compute depth 4: it keeps the lines of depth 4 that are in the files, after checking that they name the 304 first moves and add up.
 
 Shogitter's engine counts by path and does not merge moves with the same result. Its own perft command gives 307 and 94,508 at depths 1 and 2, which are the numbers of sequences of valid move strings of this specification; the different positions behind them number 304 and 92,675 (`scripts/compare_shogitter.py --perft`).
 
@@ -241,7 +244,8 @@ In v0.1 these were readings of the model. v0.2 and v0.3 state each of them as a 
 
 ```sh
 lake build tai
-python3 scripts/make_golden.py                  # perft 3 takes most of the time; --no-perft3 leaves it out
+python3 scripts/make_golden.py                  # perft 3 takes most of the time; --no-perft3 leaves it out; depth 4 is kept as it is
+python3 engine/scripts/check_perft4.py [--promotion enwiki] --all --save engine/data/perft4_lean --golden   # depth 4, a night on 16 cores
 python3 scripts/make_golden.py --only-enwiki    # only the files added for the option
 ```
 
