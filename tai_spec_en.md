@@ -1,6 +1,6 @@
-# Tai Shogi Provisional Specification v0.4 (English)
+# Tai Shogi Provisional Specification v0.5 (English)
 
-Date: 2026-12-28. Version 0.4 takes in the findings of the two passes of the Lean 4 check, on v0.1 and on v0.2 (sections 9.5 and 9.6), and the results of the engine step (section 9.7). No rule of v0.1 is changed. The text now states the readings that the check had to choose, and v0.4 sets the move limit, which earlier versions left open, at 10,000 plies. Companion files: `tai_pieces.json` (machine-readable piece data) and `tai_startpos.sfen` (initial position).
+Date: 2026-12-29. Version 0.5 takes in the findings of the Lean 4 checks of v0.1 to v0.4 (sections 9.5 to 9.8) and the results of the engine step (section 9.7). No rule of v0.1 is changed. The text now states the readings that the checks had to choose, and since v0.4 the move limit, which earlier versions left open, is 10,000 plies. Companion files: `tai_pieces.json` (machine-readable piece data) and `tai_startpos.sfen` (initial position).
 
 ## 1. Scope of this document
 
@@ -492,7 +492,7 @@ A script confirmed that Gote's ranks are Sente's ranks rotated by 180 degrees, t
 | `<from><landing squares…>` | The lion move and the line multi-step move. The squares landed on are listed in order. When the piece returns to its starting square, that square is written last | `13t13s13t` |
 | Trailing `+` | The moving piece changes kind at the end of the move, by promotion or by conversion | `13j13i+` |
 
-The examples only show the form. Promotion and conversion are compulsory, so the `+` is determined by the rest of the move: a generator writes it exactly when the piece after the move is not the piece before it, and a reader rejects a string whose `+` does not match. A capture that leaves the piece as it was has no `+`: a Teaching king that captures a Deva, for example, or a Dragon king that captures a Pawn. A piece that cannot promote still converts unless it is a royal (5.6), and that move has a `+`: a Dragon horse that captures a Dark spirit becomes a Buddhist spirit. A hook move does not record its corner, because different paths to the same square give the same result.
+The examples only show the form. Promotion and conversion are compulsory, so the `+` is determined by the rest of the move: a generator writes it exactly when the piece after the move is not the piece before it, and a reader rejects a string whose `+` does not match. A capture that leaves the piece as it was has no `+`: a Teaching king that captures a Deva, for example, or a Dragon king that captures a Pawn. A piece that cannot promote still converts unless it is a royal (5.6), and that move has a `+` when the piece changes: a Dragon horse that captures a Dark spirit becomes a Buddhist spirit. A hook move does not record its corner, because different paths to the same square give the same result.
 
 Different landing sequences can give the same result. Two moves are the same move when they lead to the same position (the board and the side to move). A move generator lists each move once, written with its canonical string: the fewest landings, and among those the string that comes first in ASCII order. A reader accepts every valid string for the move. Move counts (perft) count moves in this sense.
 
@@ -505,7 +505,7 @@ The following conventions are taken over from the Taikyoku shogi project, where 
 
 Perft of the initial position is 304, 92,675 and 28,481,873 at depths 1 to 3, under both promotion tables. The Lean model and an independent Python implementation agree on these counts below every first move.
 
-Depth 4 is the first depth at which the two promotion tables differ: the C++ engine gives 8,756,798,986 under the default table and 8,756,794,560 under the English Wikipedia option. The difference of 4,426 lies below 25 first moves, all of them moves of the Emperor. The Lean model has confirmed the counts of depth 4 below 58 of the 304 first moves under each table, among them all 25 where the tables differ. The other first moves are still to be checked by Lean.
+Depth 4 is the first depth at which the two promotion tables differ: the C++ engine gives 8,756,798,986 under the default table and 8,756,794,560 under the English Wikipedia option. The difference of 4,426 lies below 25 first moves, all of them moves of the Emperor. Below each of them it follows one second move, the capture of the Emperor by the Pawn or Go-between in front of it. The Lean model has confirmed the counts of depth 4 below every one of the 304 first moves, under each table. Depth 4 rests on the Lean model and the engine; the Python implementation confirms depths 1 to 3 only.
 
 ## 8. Decisions and differences between sources
 
@@ -616,7 +616,7 @@ Shogitter's Emperor rule (the test on the position before the move) was first re
 
 ### 9.3 Properties to check in Lean
 
-All twelve hold for v0.1, v0.2 and v0.3 (reports of 2026-12-28). Eight are proved in general, among them the Emperor property; the others are finite facts decided by evaluation. A position with no legal move can occur: a game of 468 plies from the initial position reaches one.
+All twelve hold for every version that was checked, v0.1 to v0.4 (reports of 2026-12-28 and 2026-12-29). Eight are proved in general, among them the Emperor property; the others are finite facts decided by evaluation. A position with no legal move can occur: a game of 468 plies from the initial position reaches one.
 
 - The initial setup has 25 squares in every rank and 177 pieces per side, and Gote's setup is Sente's rotated by 180 degrees.
 - The 93 codes are unique, and each `+XX` notation determines exactly one piece.
@@ -693,15 +693,29 @@ A C++ engine was written from v0.3: legal move generator, game state, a mate che
 | English Wikipedia | no | 800,000 | 1,376 | 1,448 | 3,127 | 5,906 | 0 |
 | English Wikipedia | yes | 360,000 | 2,757 | 2,810 | 5,208 | 320,563 | 89 |
 
-Every game that was not a draw by repetition ended by the capture of all royals, and Sente won 49.97 to 50.10 % of the games. Under the default table 47 % of the captures change the capturing piece, mostly into a Gold general; under the option 16 % do. Games under the option are 10 % shorter without the flag and 14 % shorter with it, and 7 to 15 more pieces are left on the board at the end.
+Every game that was not a draw by repetition ended by the capture of all royals, and Sente won 49.97 to 50.10 % of the games. Without the flag, 47 % of the captures change the capturing piece under the default table and 16 % under the option; with the flag it is 45 % and 15 %. Of the moves that change the piece, 70 % give a Gold general under the default table and 42 % under the option. Games under the option are 10 % shorter without the flag and 14 % shorter with it, and 7 to 15 more pieces are left on the board at the end.
 
 | # | Point | Decision | Where |
 | --- | --- | --- | --- |
 | L1 | Value of the move limit | 10,000 plies, for both promotion tables. It cuts none of the 1,600,000 games without the flag. With the flag it cuts 25 and 32 decided games of 360,000 (0.007 % and 0.009 %), and the 265 games that ended as draws by repetition, which are draws either way | 6 |
 | W17 | "A piece that cannot promote still converts" was wider than the rule: royals never convert | "Unless it is a royal" added | 7.5 |
-| P4 | Perft at depth 4 | Given for both tables; Lean has confirmed a part and is to confirm the rest | 7.5 |
+| P4 | Perft at depth 4 | Given for both tables; the Lean model has confirmed both below every first move (9.8) | 7.5 |
 | R1 | "The moving piece is not a royal or a Drunk elephant" in 5.6 is true but never applies: none of them captures two pieces in one move | The sentence stays | 5.6 |
 | R2 | "In play the board always has an empty square" does not cover a game set up from an SFEN with a full board | "In a game from the initial position", and the exception is named | 5.5 |
 | R3 | Under the option 17 of the 26 promoted forms never occur, the Free bear among them | Said in the list under the option | 4 |
 
 The setting of the promotion table is chosen at run time in the engine. Measured against a table fixed at compile time it costs nothing (perft at depth 3: 0.429 s against 0.431 s).
+
+### 9.8 Decisions after the follow-up to the engine step (2026-12-29)
+
+The check of v0.4 found no contradiction and no gap. Every number of 9.7 agreed with the data of the experiment. The move limit of 10,000 plies is a rule of the Lean model and of the engine, both of which read it from `move_limit_plies` in `tai_pieces.json`. No expected value of the test data changed. The test data gained one game for each promotion table that ends as a draw at the move limit, and perft at depth 4 with the count below every first move.
+
+**Perft at depth 4.** The Lean model counted below all 304 first moves under each table and agrees with the engine on every one: 8,756,798,986 under the default table and 8,756,794,560 under the option. The two programs also agree below each of the 92,675 beginnings of two moves. No game is over within the first three plies under either table, so these counts do not depend on how an ended game is counted.
+
+| # | Point | Decision | Where |
+| --- | --- | --- | --- |
+| P4 | Perft at depth 4 was confirmed by Lean only in part | Confirmed in full; the sentences were replaced, and the place of the difference between the tables is named | 7.5 |
+| N1 | "That move has a `+`" is not true of a Teaching king that captures a Deva or a Teaching king, or of a Buddhist spirit that captures a Dark spirit or a Buddhist spirit | "When the piece changes" added | 7.5 |
+| N2 | The 47 % and 16 % of 9.7 did not say which variant of the experiment they belong to | Both variants are given, and "mostly into a Gold general" is replaced by the measured shares | 9.7 |
+| N3 | The introduction spoke of two passes of the check | It now covers all of them | title |
+| N4 | The sentence on the versions for which the twelve properties hold was one version behind | Reworded | 9.3 |

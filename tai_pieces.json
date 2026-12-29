@@ -2265,7 +2265,7 @@
   "move_text": "F3 = up to 3 squares, F* = unlimited, F!2 = leap to the 2nd square, !(x,y) = leap right x / forward y, F~ = slide jumping over any number of pieces, F^ = hook move, F&2 / F&3 = line multi-step move (spec 5.2), lion = lion move, emperor = Emperor move (spec 5.5)",
   "sfen": "ranks a..y; files 25..1; two-letter codes; + marks a promoted piece by the code it had before promotion; a converted piece is +DV or +DS whatever it was",
   "shogitter_move_text": "in kinds and in promoted_only: the move string of the Shogitter reference engine where this specification departs from it, null elsewhere",
-  "version": "0.4 (2026-12-28), with tai_spec_en.md v0.4",
+  "version": "0.5 (2026-12-29), with tai_spec_en.md v0.5",
   "move_limit": "10,000 plies (spec 6); the key move_limit_plies holds the number",
   "board": "square -> code for a Sente piece, gote:code for a Gote piece; only occupied squares are listed",
   "promoted_only": "also_initial_kind is true for the Great dragon promoted from a Kirin (+KR): it has the name and kanji of the initial kind GD but a different move",
