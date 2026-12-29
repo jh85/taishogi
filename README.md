@@ -64,7 +64,6 @@ record belongs to the table it was made under.
 | `engine/` | the C++ engine core; see [`engine/README.md`](engine/README.md) |
 | `engine/data/` | results of the experiment (`summary.md`), move records of a few games (`records/`), the tables of the perft 4 check |
 | `REPORT*.md`, `engine/REPORT.md` | the reports, listed below |
-| `tai_*_prompt*.md`, `tai_engine_followup.md`, `tai_v05_note.md` | the task descriptions that the work followed, kept for the record |
 
 ## Build and check
 
@@ -185,14 +184,3 @@ makes them again (see [`engine/README.md`](engine/README.md)).
 ## License
 
 MIT, see [LICENSE](LICENSE).
-
-## NOTICE
-
-The piece moves and the default promotion table follow Shogitter's engine, and
-`tai_pieces.json` carries its piece identifiers and, where the specification departs from it,
-its move strings:
-
-- [haitaka-variants](https://github.com/na2hiro/haitaka-variants), MIT License, Copyright (c) 2025 Hans Geuns-Meyer
-
-No code or data file of that engine is in this repository. The specification lists all sources
-that were read and what was taken from each (section 1, "Sources").

@@ -1,6 +1,6 @@
 # Tai Shogi provisional specification v0.4 — report on the follow-up to step 4
 
-2026-12-28, completed 2026-12-29 with the result of the perft check. Checked: `tai_spec_en.md` v0.4, `tai_pieces.json` (`notes.version` 0.4), `tai_startpos.sfen` (unchanged). Lean 4.36.0, no external libraries; the engine is C++20. The three input files were not changed. Earlier reports: `REPORT-v0.3.md`, `REPORT-v0.2.md`, `REPORT-v0.1.md`, and `engine/REPORT.md` for step 4. This report covers only what v0.4 changed and the work of `tai_engine_followup.md`.
+2026-12-28, completed 2026-12-29 with the result of the perft check. Checked: `tai_spec_en.md` v0.4, `tai_pieces.json` (`notes.version` 0.4), `tai_startpos.sfen` (unchanged). Lean 4.36.0, no external libraries; the engine is C++20. The three input files were not changed. Earlier reports: `REPORT-v0.3.md`, `REPORT-v0.2.md`, `REPORT-v0.1.md`, and `engine/REPORT.md` for step 4. This report covers only what v0.4 changed and the work of the follow-up to step 4.
 
 ## 1. Summary
 
