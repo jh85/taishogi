@@ -7,7 +7,7 @@ this step) is [`../REPORT-v0.3.md`](../REPORT-v0.3.md). What `golden/` holds for
 **After this report** (follow-up of the same day): the five points of section 9 were decided, and
 specification v0.4 makes the move limit of 10,000 plies a rule. This report is kept as it was
 written, on v0.3; only the references to the report on v0.3 were renamed. What changed with v0.4,
-and the check of the whole of perft 4 by Lean, is in [`../REPORT.md`](../REPORT.md).
+and the check of the whole of perft 4 by Lean, is in [`../REPORT-v0.4.md`](../REPORT-v0.4.md).
 
 Rules: `tai_spec_en.md` v0.3, `tai_pieces.json` v0.3, `tai_startpos.sfen`. The three files were
 not changed. "Default" is the promotion table of the specification (Shogitter's; 88 kinds

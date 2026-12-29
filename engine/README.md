@@ -4,10 +4,10 @@ A legal move generator, game-state tracking, a 3-ply mate checker, a random play
 game-length experiment, for both promotion tables of the specification. C++20, standard library
 only. Results and open points: [REPORT.md](REPORT.md).
 
-The rules are those of `../tai_spec_en.md` v0.4 and `../tai_pieces.json` v0.4. The specification
+The rules are those of `../tai_spec_en.md` v0.5 and `../tai_pieces.json` v0.5. The specification
 and the data files are not changed by anything here. [REPORT.md](REPORT.md) is the report of
 step 4, written on v0.3; what v0.4 changed (the move limit became a rule) is in
-[`../REPORT.md`](../REPORT.md).
+[`../REPORT-v0.4.md`](../REPORT-v0.4.md). v0.5 changes wording only.
 
 **The move limit** of the rules is 10,000 plies (spec section 6; `kMoveLimit` in `src/tai.h`,
 checked against `move_limit_plies` of the JSON when the tables are compiled). `selfplay` and
@@ -153,7 +153,8 @@ The first script plays the four variants (each table, without and with `--avoid`
 `engine/data/games_<table>_<plain|avoid>.csv` and `finals_<table>_<plain|avoid>.tsv`. The second
 writes `engine/data/summary.md` (`scripts/analyze_games.py`, `scripts/limit_positions.py`,
 `scripts/final_material.py`) and `engine/data/records/`. `scripts/promotion_kinds.py NAME=CSV ...`
-counts what the capturing pieces become (`engine/data/promotion_kinds.md`). The CSV files are not in the repository
+counts what the capturing pieces become (`engine/data/promotion_kinds.md` for the first 1,000
+games of each variant, `engine/data/promotion_kinds_10000.md` for the first 10,000). The CSV files are not in the repository
 (284 MB); the same seed gives the same games again, whatever the number of threads. With the
 defaults a variant takes about an hour on 32 threads.
 

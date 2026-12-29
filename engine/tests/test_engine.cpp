@@ -900,6 +900,40 @@ static void testBothTablesInOneProcess() {
     CHECK(&copy.rules() == &b.rules());
 }
 
+// ---------------------------------------------------------------- the first three plies
+
+// Spec 9.8: "No game is over within the first three plies under either table, so these counts
+// [perft at depth 4] do not depend on how an ended game is counted."
+static void walkPlies(Position& pos, int ply, int maxPly, long* sequences, long* over, long* royalCaptures) {
+    ++sequences[ply];
+    if (pos.gameOver()) {
+        ++over[ply];
+        return;
+    }
+    if (ply == maxPly) return;
+    MoveList legal;
+    generateLegal(pos, legal);
+    Undo u;
+    for (size_t i = 0; i < legal.size(); ++i) {
+        if (royalsCaptured(pos, legal[i]) > 0) ++royalCaptures[ply + 1];
+        makeMove(pos, legal[i], u);
+        walkPlies(pos, ply + 1, maxPly, sequences, over, royalCaptures);
+        unmakeMove(pos, u);
+    }
+}
+
+static void testFirstThreePlies() {
+    for (PromotionTable t : kTables) {
+        long sequences[4] = {}, over[4] = {}, royalCaptures[4] = {};
+        Position pos = startPosition(rulesFor(t));
+        walkPlies(pos, 0, 3, sequences, over, royalCaptures);
+        CHECK(sequences[1] == 304 && sequences[2] == 92675 && sequences[3] == 28481873);
+        CHECK(over[0] == 0 && over[1] == 0 && over[2] == 0 && over[3] == 0);
+        // a royal can be captured from ply 2 on: Sente's Emperor, on a square it moved to
+        CHECK(royalCaptures[1] == 0 && royalCaptures[2] == 279 && royalCaptures[3] == 85988);
+    }
+}
+
 int main() {
     struct Test {
         const char* name;
@@ -914,6 +948,7 @@ int main() {
         {"mate checker", testMate},
         {"random player", testPlayer},
         {"both tables in one process", testBothTablesInOneProcess},
+        {"the first three plies", testFirstThreePlies},
     };
     for (const Test& t : tests) {
         long before = g_checks, failed = g_failures;

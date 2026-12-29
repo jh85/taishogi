@@ -609,7 +609,8 @@ def gen_specdoc(md):
 
     # --- section 9.3: the sentence on the status
     sec93t = " ".join(sec93)
-    m = one(r"All (\w+) hold for v0\.1, v0\.2 and v0\.3 .*?\. (\w+) are proved in general.*?a game of (\d+) plies",
+    m = one(r"All (\w+) hold for every version that was checked, v0\.1 to v0\.4 .*?\. (\w+) are proved in general.*?"
+            r"a game of (\d+) plies",
             "section 9.3, status", sec93t)
     words = {"Eight": 8, "twelve": 12}
     if m.group(1) not in words or m.group(2) not in words:
@@ -670,7 +671,8 @@ def gen_specdoc(md):
     one(r"A capture that leaves the piece as it was has no `\+`: a Teaching king that captures a Deva, for example, "
         r"or a Dragon king that captures a Pawn\. A piece that cannot promote still converts unless it is a royal "
         r"\(5\.6\), and that "
-        r"move has a `\+`: a Dragon horse that captures a Dark spirit becomes a Buddhist spirit\.",
+        r"move has a `\+` when the piece changes: a Dragon horse that captures a Dark spirit becomes a Buddhist "
+        r"spirit\.",
         "section 7.5, examples of the trailing +", sec75)
     out.append("/-- §7.5: the examples of the trailing `+`, as (mover, captured, piece after). The sentence is "
                "matched word for word by `gen_data.py`; the notations are those of the pieces it names. -/")
@@ -702,7 +704,7 @@ def gen_specdoc(md):
     m6 = one(r"\*\*Move limit\*\*: A game that reaches the move limit is a draw\. The limit counts plies, that is "
              r"moves by either side in total, from the start of the game\. A game set up from an SFEN starts there: "
              r"the move number of the SFEN plays no part\. The limit is ([\d,]+) plies\.", "section 6, move limit", sec6)
-    m0 = one(r"v0\.4 sets the move limit, which earlier versions left open, at ([\d,]+) plies\.", "introduction")
+    m0 = one(r"since v0\.4 the move limit, which earlier versions left open, is ([\d,]+) plies\.", "introduction")
     m81 = one(r"\n\| Move limit \| ([\d,]+) plies, set from random-play experiments", "section 8.1, move limit",
               md)
     m91 = one(r"\*\*Move limit\*\*: The unit and the order against the other end conditions are in section 6\. "
@@ -727,7 +729,7 @@ def gen_specdoc(md):
     out.append("def perft4Stated : Nat × Nat × Nat × Nat := (%s)\n" % ", ".join(str(num(x)) for x in m.groups()))
 
     # --- section 9.7: the decisions after the engine step
-    sec97 = section(lines, r"^### 9\.7 ", r"^## ")
+    sec97 = section(lines, r"^### 9\.7 ", r"^### 9\.8 ")
     rows97 = [c for c in table_rows(sec97) if len(c) == 4]
     out.append("/-- §9.7: (point, text, decision, where). -/")
     out.append("def rows97 : List (String × String × String × String) := [\n%s\n]\n" % ",\n".join(
@@ -735,6 +737,44 @@ def gen_specdoc(md):
     m = one(r"\n\| L1 \| Value of the move limit \| ([\d,]+) plies, for both promotion tables\.", "section 9.7, L1")
     out.append("/-- §9.7, L1: the move limit in plies. -/")
     out.append("def moveLimit97 : Nat := %d\n" % num(m.group(1)))
+
+    # ---------------------------------------------------------- added in v0.5
+    # --- section 7.5: perft at depth 4, the sentences that follow the counts
+    one(r"all of them moves of the Emperor\. Below each of them it follows one second move, the capture of the "
+        r"Emperor by the Pawn or Go-between in front of it\. The Lean model has confirmed the counts of depth 4 "
+        r"below every one of the 304 first moves, under each table\. Depth 4 rests on the Lean model and the "
+        r"engine; the Python implementation confirms depths 1 to 3 only\.", "section 7.5, perft at depth 4 (v0.5)",
+        sec75)
+
+    # --- section 9.7: the shares of the captures
+    m = one(r"Without the flag, (\d+) % of the captures change the capturing piece under the default table and "
+            r"(\d+) % under the option; with the flag it is (\d+) % and (\d+) %\. Of the moves that change the "
+            r"piece, (\d+) % give a Gold general under the default table and (\d+) % under the option\.",
+            "section 9.7, shares of the captures", " ".join(sec97))
+    out.append("/-- §9.7 (v0.5), per cent: captures that change the piece without the flag (default table, option), "
+               "with the flag (default table, option); moves that change the piece and give a Gold general "
+               "(default table, option). The data is that of the engine's experiment "
+               "(`engine/data/summary.md`, `engine/data/promotion_kinds.md`), not of the model. -/")
+    out.append("def shares97 : List Nat := %s\n" % lst([num(x) for x in m.groups()], nat))
+
+    # --- section 9.8: the decisions after the follow-up
+    sec98 = section(lines, r"^### 9\.8 ", r"^## ")
+    sec98t = " ".join(sec98)
+    rows98 = [c for c in table_rows(sec98) if len(c) == 4]
+    out.append("/-- §9.8: (point, text, decision, where). -/")
+    out.append("def rows98 : List (String × String × String × String) := [\n%s\n]\n" % ",\n".join(
+        "  (%s, %s, %s, %s)" % tuple(s(x) for x in c) for c in rows98))
+    m = one(r"The Lean model counted below all (\d+) first moves under each table and agrees with the engine on "
+            r"every one: ([\d,]+) under the default table and ([\d,]+) under the option\. The two programs also "
+            r"agree below each of the ([\d,]+) beginnings of two moves\. No game is over within the first three "
+            r"plies under either table", "section 9.8, perft at depth 4", sec98t)
+    out.append("/-- §9.8: first moves, perft at depth 4 under the default table and under the option, "
+               "beginnings of two moves. -/")
+    out.append("def perft98 : Nat × Nat × Nat × Nat := (%s)\n" % ", ".join(str(num(x)) for x in m.groups()))
+    m = one(r"The move limit of ([\d,]+) plies is a rule of the Lean model and of the engine, both of which read "
+            r"it from `move_limit_plies` in `tai_pieces\.json`\.", "section 9.8, move limit", sec98t)
+    out.append("/-- §9.8: the move limit in plies. -/")
+    out.append("def moveLimit98 : Nat := %d\n" % num(m.group(1)))
 
     out.append("end Tai.Doc")
     return "\n".join(out) + "\n"

@@ -1,7 +1,7 @@
 /-
 Checks added for version 0.4 of the specification: the move limit as a rule
 (§6), and the sentences that the revision added or changed after the engine
-step (§9.7). REPORT.md names the theorems. `scripts/gen_data.py` requires the
+step (§9.7). REPORT-v0.4.md names the theorems. `scripts/gen_data.py` requires the
 reworded sentences of §5.5, §6 and §7.5 word for word and stops if one is
 missing.
 -/
@@ -114,8 +114,6 @@ def d18 : List String :=
   ++ note (Doc.status93 == (12, 8, 468)) "9.3: the status sentence"
   ++ note (Doc.inPlay55 == (354, 625)) "5.5: at most 354 pieces on 625 squares"
   ++ note (Doc.rows97.map (·.1) == ["L1", "W17", "P4", "R1", "R2", "R3"]) "9.7: the points listed"
-  ++ note (Doc.version == "v0.4" && ((notesRaw.lookup "version").map (·.startsWith "0.4")) == some true)
-    "version of the document and of the JSON"
   ++ note ((notesRaw.lookup "move_limit").isSome) "JSON: notes.move_limit"
 
 theorem d18_ok : d18 = [] := by native_decide

@@ -289,7 +289,7 @@ def properties93 : List String := [
 ]
 
 /-- The version in the title. -/
-def version : String := "v0.4"
+def version : String := "v0.5"
 
 /-- §4 "Under the option": kinds that do not promote there, kinds with a `+XX` notation, the notations named as among them. -/
 def optionCounts : Nat × Nat × List String := (57, 36, ["+DV", "+DS"])
@@ -379,7 +379,7 @@ def perft4Stated : Nat × Nat × Nat × Nat := (8756798986, 8756794560, 4426, 25
 def rows97 : List (String × String × String × String) := [
   ("L1", "Value of the move limit", "10,000 plies, for both promotion tables. It cuts none of the 1,600,000 games without the flag. With the flag it cuts 25 and 32 decided games of 360,000 (0.007 % and 0.009 %), and the 265 games that ended as draws by repetition, which are draws either way", "6"),
   ("W17", "\"A piece that cannot promote still converts\" was wider than the rule: royals never convert", "\"Unless it is a royal\" added", "7.5"),
-  ("P4", "Perft at depth 4", "Given for both tables; Lean has confirmed a part and is to confirm the rest", "7.5"),
+  ("P4", "Perft at depth 4", "Given for both tables; the Lean model has confirmed both below every first move (9.8)", "7.5"),
   ("R1", "\"The moving piece is not a royal or a Drunk elephant\" in 5.6 is true but never applies: none of them captures two pieces in one move", "The sentence stays", "5.6"),
   ("R2", "\"In play the board always has an empty square\" does not cover a game set up from an SFEN with a full board", "\"In a game from the initial position\", and the exception is named", "5.5"),
   ("R3", "Under the option 17 of the 26 promoted forms never occur, the Free bear among them", "Said in the list under the option", "4")
@@ -387,5 +387,23 @@ def rows97 : List (String × String × String × String) := [
 
 /-- §9.7, L1: the move limit in plies. -/
 def moveLimit97 : Nat := 10000
+
+/-- §9.7 (v0.5), per cent: captures that change the piece without the flag (default table, option), with the flag (default table, option); moves that change the piece and give a Gold general (default table, option). The data is that of the engine's experiment (`engine/data/summary.md`, `engine/data/promotion_kinds.md`), not of the model. -/
+def shares97 : List Nat := [47, 16, 45, 15, 70, 42]
+
+/-- §9.8: (point, text, decision, where). -/
+def rows98 : List (String × String × String × String) := [
+  ("P4", "Perft at depth 4 was confirmed by Lean only in part", "Confirmed in full; the sentences were replaced, and the place of the difference between the tables is named", "7.5"),
+  ("N1", "\"That move has a `+`\" is not true of a Teaching king that captures a Deva or a Teaching king, or of a Buddhist spirit that captures a Dark spirit or a Buddhist spirit", "\"When the piece changes\" added", "7.5"),
+  ("N2", "The 47 % and 16 % of 9.7 did not say which variant of the experiment they belong to", "Both variants are given, and \"mostly into a Gold general\" is replaced by the measured shares", "9.7"),
+  ("N3", "The introduction spoke of two passes of the check", "It now covers all of them", "title"),
+  ("N4", "The sentence on the versions for which the twelve properties hold was one version behind", "Reworded", "9.3")
+]
+
+/-- §9.8: first moves, perft at depth 4 under the default table and under the option, beginnings of two moves. -/
+def perft98 : Nat × Nat × Nat × Nat := (304, 8756798986, 8756794560, 92675)
+
+/-- §9.8: the move limit in plies. -/
+def moveLimit98 : Nat := 10000
 
 end Tai.Doc
